@@ -113,6 +113,25 @@ Every instance needs **at least one** security group, and every VPC gets a defau
 
 Why this works: the **main** route table applies to any subnet *without* an explicit association — that's `sub-pb`, so it gets the internet route. `sub-pr` is explicitly tied to `bcit-demo-rt`, which only has the built-in **local** route (`10.0.0.0/16`), so it stays private but can still talk to the rest of the VPC.
 
+### 8. More details from `chpater10` and `aws-vpc.md`
+
+- **The VPC service is the network backbone for many AWS services**; its best-known use is connecting EC2 instances to each other, other services, other networks and the internet.
+- **Default VPCs** get a **default subnet in every AZ**, so you can launch EC2 without configuring networking. **Every EC2 instance lives in a subnet.**
+- **CIDR** is usually pronounced **"cider"**. Example ranges from the chapter: `10.0.0.0/16` (10.0.0.0–10.0.255.255), `192.168.0.0/24` (…0–…255), `172.16.0.0/28` (172.16.0.0–172.16.0.15). A subnet example inside the default VPC: **`172.31.16.0/20`**.
+- **IPv6:** AWS can assign a VPC an IPv6 block — a **global unicast `/56`**.
+- A subnet gives **logical separation** inside a VPC (e.g. web servers reachable from the internet, application servers not).
+- **Internet gateway:** the VPC resource that lets instances **get a public IP** and reach the internet.
+- **Auto-assigned public IPs can't be reassigned** to another instance. Elastic IPs can, and they stay until you **deallocate** them.
+- **Security group outbound:** every SG starts with an **outbound rule allowing all**. When an instance sends traffic out, **replies are allowed back in** regardless of inbound rules. **Every VPC** (not just the default one) has a **default SG** you can modify.
+- **NACL:** each VPC has a default NACL that can be associated with **one or more subnets**.
+- **VPC peering** lets instances in one VPC reach resources in another (for example, an instance or a **Network Load Balancer**). The VPCs **don't need internet access** to peer.
+- **VPN:** the customer gateway can be a physical or virtual **router or firewall** (AWS has tested Cisco, Juniper, Palo Alto Networks and Check Point). Routing can be **static** or use **BGP** (Border Gateway Protocol).
+- **Direct Connect** reaches your VPC **and public AWS services like S3 and Glacier** without the internet. It's sold through **AWS Partner Network (APN) partners**. **Hosted** connections come in **50, 100, 200, 300, 400 or 500 Mbps**.
+- **Lab VPC settings:** the lab enables **DNS hostnames** (Actions → Edit VPC Settings). The CLI version in Week 5 enables `--enable-dns-support` and `--enable-dns-hostnames`. These matter for Route 53 private hosted zones (Week 13).
+- **Chapter exam essentials:** know the VPC components (**subnet, SGs, NACLs, internet gateways**) and the ways to connect (**internet, Direct Connect, peering, VPN**).
+
+> **Route 53 and CloudFront** are in the same chapter. Route 53 is covered in the [Week 13 guide](week-13-dns-route53.md). CloudFront (CDN, 150+ edge locations on six continents, Web vs RTMP distributions, origins = web server or **public** S3 bucket) isn't assigned reading.
+
 ---
 
 ## Repository Tour

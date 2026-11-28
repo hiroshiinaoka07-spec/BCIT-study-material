@@ -1,0 +1,109 @@
+# Week 14 — Final Exam Review
+
+> **From `README.md`:** Fri **Dec 11, 10:00–11:00**, room **DTC 825**, **1 hour**. Worth **40%** of the course grade, the biggest single item.
+> **Scope:** the README doesn't say whether the final is cumulative. Expect **Weeks 9–13** (everything since the midterm) to be the focus, with Weeks 1–7 fair game. **Input variables (Week 11 optional reading) are explicitly not on the exam.**
+
+## How to study (one week out)
+
+1. Re-read the **Practical Takeaways** and **Key Concepts** of the Week 9–13 guides.
+2. Take [Practice Final 1](practice-final-1.md) **closed-book, 60 minutes**. Mark it with the key.
+3. Revisit the guide sections behind every question you missed.
+4. Take [Practice Final 2](practice-final-2.md) two or three days later, again timed.
+5. For Weeks 1–7, take the mock exam in [`../quizzes/final_comprehensive_review.md`](../quizzes/final_comprehensive_review.md).
+6. The night before: read the cram sheets below and the [Week 6](week-06-test-review.md) and [Week 8](week-08-midterm-review.md) pages.
+
+## Post-midterm guides
+
+| Week | Guide | Topics |
+| ---- | ----- | ------ |
+| 9 | [Load balancing & Auto Scaling](week-09-load-balancing-auto-scaling.md) | Horizontal vs vertical; LB benefits and algorithms; ELB types; ALB vs NLB; listeners, rules, target groups, health checks; ASG min/desired/max; launch template; the ALB lab |
+| 10 | [OpenTofu intro](week-10-opentofu-intro.md) | IaC; declarative + idempotent; install; IAM user with access keys; `aws configure`; providers; `~>`; `init`/`fmt`/`validate`/`plan`/`apply`/`destroy`; HCL; `data` vs `resource`; state file; the S3 + EC2 lab |
+| 11 | [Locals & outputs](week-11-opentofu-locals-outputs.md) | `locals` vs `local.`; when to use locals; `output` + `value`; `description` / `sensitive` / `depends_on`; outputs render on apply; `module.<name>.<output>` |
+| 12 | [DynamoDB](week-12-dynamodb.md) | Serverless NoSQL; tables / items / attributes; partition + sort key; hashing; GSI; data types; `S`/`N`/`B` in OpenTofu; billing modes; query vs scan; the comic lab |
+| 13 | [DNS & Route 53](week-13-dns-route53.md) | Name resolution; records (A, AAAA, CNAME, MX, TXT, NS, alias); TTL; registration vs hosting; public vs private hosted zones; routing policies; health checks; Traffic Flow |
+
+## Cram sheet — Weeks 9–13
+
+### Week 9
+
+| If the question says… | Answer |
+| --------------------- | ------ |
+| Add more servers | **Horizontal** (scale out) — fault tolerant, needs a load balancer |
+| Bigger server | **Vertical** (scale up) — simpler, hardware limit, may need downtime, single point of failure |
+| HTTP/HTTPS, paths, hosts, headers, web app, online store | **ALB** (layer 7, content-based, no static IP) |
+| TCP/UDP/TLS, static IP, millions of requests/s, gaming, IoT | **NLB** (layer 4, IP/port-based) |
+| Third-party firewall appliances | **Gateway Load Balancer** |
+| Fewest active connections | **Least connection** (dynamic) |
+| Each server in turn | **Round robin** (static; ALB default) |
+| Same client → same server based on its IP | **IP hash** |
+| Group never goes below / above | **Min / max** capacity |
+| Instance terminated → replaced | ASG **health monitoring** keeps **desired** capacity |
+| Template for ASG instances | **Launch template** |
+| Clean-up order for the ALB lab | **LB → target group → instances → SG** |
+
+### Week 10
+
+| Command | Does | Creates |
+| ------- | ---- | ------- |
+| `tofu init` | Install providers | `.terraform/`, `.terraform.lock.hcl` |
+| `tofu fmt` | Format code | — |
+| `tofu validate` | Check for errors | — |
+| `tofu plan` | Show changes (no changes made) | (`-out=file` saves a plan) |
+| `tofu apply` | Make changes, prompt `yes` | `terraform.tfstate` + `.backup` |
+| `tofu destroy` | Delete everything in state | — |
+
+- **Declarative** = describe the end state. **Idempotent** = re-running gives the same result.
+- `~> 6.0` = ≥ 6.0 and < 7.0.
+- `resource "TYPE" "NAME"` — TYPE is fixed by the provider; NAME is yours. Reference: `TYPE.NAME.attr`. Data: `data.TYPE.NAME.attr`.
+- Credentials: **not** in the provider block. Class = `aws configure` → `~/.aws/credentials`.
+- State = JSON; don't edit or delete it; keep it out of Git.
+- `tofu apply "plan-file"` → no prompt.
+- An OpenTofu-made security group has **no egress** until you add `aws_vpc_security_group_egress_rule` (`ip_protocol = "-1"`).
+
+### Week 11
+
+- Block `locals { }` (plural), reference `local.x` (singular). Scope: same module only.
+- Use locals for values **repeated** and **likely to change**; overuse hurts readability.
+- Output needs `value`; renders after **apply**, not plan. `sensitive = true` hides it on screen but **not** in state.
+- Function analogy: variables = arguments, outputs = return values, locals = local variables.
+
+### Week 12
+
+- Provision **tables**, not a database. Table = items; item = attributes; attribute = key-value pair.
+- Primary key = **partition key** (required, hashed → partition) + optional **sort key**.
+- GSI = query by a non-key attribute; maintained automatically.
+- OpenTofu `attribute` types: **`S`, `N`, `B` only**; declare key attributes only. `hash_key` = partition key; `key_type = "HASH"`.
+- `PROVISIONED` = predictable; `PAY_PER_REQUEST` = unpredictable; changeable later.
+- `query` (by key / index) beats `scan` (reads everything). Queries are case sensitive.
+
+### Week 13
+
+| Need | Routing policy |
+| ---- | -------------- |
+| One static value, default | **Simple** (no health checks) |
+| 20% / 80% split | **Weighted** |
+| Best performance by Region | **Latency** |
+| Primary + backup | **Failover** |
+| By continent / country / state | **Geolocation** |
+| All healthy records, random order | **Multivalue Answer** |
+| By physical distance (Traffic Flow only) | **Geoproximity** |
+
+- Public hosted zone = internet; **private** = associated VPCs only, any name, one zone can serve many VPCs.
+- Registration: 1–10 years; transfer adds ≥ 1 year; Route 53 = registrar **and** DNS host.
+- Health checks: **Endpoint** (HTTP/HTTPS/TCP), **CloudWatch alarm**, **Calculated**; every 10 or 30 s.
+- A = IPv4, AAAA = IPv6, CNAME = alias to another name, MX = mail, TXT = text, NS = name servers.
+
+## Cross-week connections examiners love
+
+| Connection | Weeks |
+| ---------- | ----- |
+| `169.254.169.254` metadata is **link-local**, the same range you can't use for a VPC CIDR | 4 ↔ 9 |
+| The ALB lab's cloud-init uses `$( )` and an **unquoted heredoc** to write the private IP | 5 ↔ 9 |
+| An ASG can mix **On-Demand and Spot** | 3 ↔ 9 |
+| Bash idempotency guards (`if aws … describe …`) vs OpenTofu's built-in idempotency | 5 ↔ 10 |
+| `data "aws_ami"` = the Week 5 `describe-images … sort_by()[-1]` lookup | 5 ↔ 10 |
+| New IAM user with **access keys** (no MFA, shown once) for OpenTofu | 2 ↔ 10 |
+| Public S3 bucket policy (`Principal = "*"`, `s3:GetObject`) vs "Block all public access" | 7 ↔ 10 |
+| Big media in **S3**, metadata in **DynamoDB** | 7 ↔ 12 |
+| Point a domain at an **ALB DNS name** (CNAME/alias) or an **Elastic IP** (A record) | 3, 9 ↔ 13 |
+| Private hosted zones need a **VPC** (with DNS hostnames enabled, as in the Week 4 lab) | 4 ↔ 13 |

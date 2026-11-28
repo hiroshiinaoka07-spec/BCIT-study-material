@@ -394,6 +394,26 @@ Notes that show up again in Week 7:
 - The imported key name **`bcitkey`** is reused by the Week 7 EFS lab. Do not delete it until that lab is done.
 - Clean up with `delete-aws-resources` (or delete leftover instances, SGs, VPCs, and EIPs by hand).
 
+### 12. More details from `aws-cli.md`
+
+- **Definition:** the AWS CLI is an **open-source** tool that lets you run commands in your shell with the **same functionality as the browser-based console**. It can **create and discover** resources.
+- **Version check:** at the time of the notes the current version was **2.37.4**. **Fedora 44** packages a recent v2; for other distros, install manually.
+- **Completion, other method:** instead of `complete -C aws_completer aws`, you can add the `bin/aws_bash_completer` file to a `bash_completion.d` directory (e.g. `/etc/bash_completion.d`).
+- **`aws login` flow:** if you're already logged in to the console in your browser it still works (that step is just done). The **upside** is that it's easy, needs no new credentials, and uses your IAM user's permissions. The **downside** is that you have to log in through the web console each session. The notes suggest **keeping the console open** at first to watch resources appear.
+- **Later credential options** the notes mention: **long-term credentials** (access keys) or an **IAM Identity Center user**. Week 10 does the long-term key option: a new IAM user, `aws configure`, and `~/.aws/credentials`.
+- **The delete-key walkthrough:** `describe-key-pairs --output yaml` shows `KeyName`, `KeyPairId`, `KeyFingerprint`, `KeyType: ed25519`, `CreateTime` and `Tags`. Deleting returns JSON like:
+
+```json
+{
+    "Return": true,
+    "KeyPairId": "key-03ae06856396559ae"
+}
+```
+
+- `describe-key-pairs` returns **nested data** (a mapping with a `KeyPairs` list), which is why queries start with `KeyPairs[…]`.
+- The key-import script writes AWS's response to a **`key_data`** file in the directory you run it from.
+- **Online help:** the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/) has the same information as `aws help`, with examples for each sub-command.
+
 ---
 
 ## Repository Tour

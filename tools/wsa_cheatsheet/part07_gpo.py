@@ -1,12 +1,12 @@
-"""Part 7: Group Policy and security policies (SG-26 to SG-28)."""
+"""Part 7: Group Policy and security policies (SG-27 to SG-29)."""
 
 
 def part7(s):
-    s.part("PART 7 — GROUP POLICY AND SECURITY POLICIES (SG-26 to SG-28)")
+    s.part("PART 7 — GROUP POLICY AND SECURITY POLICIES (SG-27 to SG-29)")
     s.src("Week 11 Module 10 GPO lecture (GPO.pdf); Account Lockout Policy discussion handout; Restricting Group Policy with WMI Filtering; Group Policy WMI filters for Windows; Office Administrative Templates handout (Ali Tajran); Map a shared folder handout; Week 12 Lab 8 (desktop wallpaper GPO, optional folder redirection); GPO lab video; Office ADMX import video; map-a-shared-folder video.")
 
     # ---------------- SG-26 ----------------
-    s.h2("SG-26  What is a GPO and why do we use it?")
+    s.h2("SG-27  What is a GPO and why do we use it?")
     s.p("A **Group Policy Object (GPO)** is a named collection of settings (security policy, registry-based Administrative Templates, scripts, software installation, folder redirection, firewall rules, preferences) that AD applies **automatically** to the **users and computers** in the **site, domain or OU** it's **linked** to. It's how one admin configures and enforces thousands of machines consistently.")
     s.table(["GPO part", "Applies to / when", "Examples"], [
         ["**Computer Configuration**", "Computer objects, at **startup** and every refresh", "Password and lockout policy, audit, user rights, firewall, startup scripts, BitLocker, Windows Update"],
@@ -199,7 +199,7 @@ Get-ADUserResultantPasswordPolicy -Identity admin1      # which PSO wins for thi
     ])
 
     # ---------------- SG-27 ----------------
-    s.h2("SG-27  Security policies: default values to memorize")
+    s.h2("SG-28  Security policies: default values to memorize")
     s.p("**Path:** Group Policy Management Editor → **Computer Configuration → Policies → Windows Settings → Security Settings** → *Account Policies* (Password, Account Lockout, Kerberos) · *Local Policies* (Audit Policy, **User Rights Assignment**, **Security Options**) · Event Log · Restricted Groups · System Services · Registry · File System · Windows Defender Firewall · Advanced Audit Policy Configuration. Locally: `secpol.msc`.")
     s.h3("Password Policy (Account Policies)")
     s.table(["Setting", "Default (Default Domain Policy)", "Stand-alone server default", "Notes"], [
@@ -235,7 +235,7 @@ Get-ADUserResultantPasswordPolicy -Identity admin1      # which PSO wins for thi
     s.box("memory", "**\"24-42-1-7, complexity on, lockout 0\"**: history 24, max age 42, min age 1, length 7, complex Enabled, reversible Disabled, threshold 0 (never). **Kerberos: 10 hours / 7 days / 5 minutes / 600 minutes.**")
 
     # ---------------- SG-28 ----------------
-    s.h2("SG-28  User Rights Assignment, Security Options, Security Templates, Audit Policy")
+    s.h2("SG-29  User Rights Assignment, Security Options, Security Templates, Audit Policy")
     s.h3("Settings the GPO lecture walks through")
     s.table(["Setting", "Path in the GPO editor"], [
         ["**Configure user Group Policy loopback processing mode**", "Computer Configuration → Policies → Administrative Templates → System → **Group Policy**. **Replace** = the computer's user settings replace the user's. **Merge** = both apply, and the computer's win on a conflict."],

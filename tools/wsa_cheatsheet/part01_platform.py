@@ -1,45 +1,45 @@
 """Front matter, Part 1 (platform: SG 1-3) and Part 2 (accounts & SIDs: SG 4-5)."""
 from lib import SUPP_TAG, EXTRA_TAG, MODEL_TAG
 
+# Nov 28, 2026 study guide. The printed guide skips item 23.
 STUDY_GUIDE_MAP = [
-    ("1", "Windows Server 2016 / 2019 / 2022 upgrade", "Part 1", "Partial + Supplemental"),
-    ("2", "New features: Linux Secure Boot, PowerShell Direct, Shielded VM / Host Guardian Service, ReFS", "Part 1", "Course"),
-    ("3", "Standard vs Datacenter edition", "Part 1", "Course"),
-    ("4", "Account types; built-in user accounts", "Part 2", "Partial + Supplemental"),
-    ("5", "Command to make a cloned machine generate its own SID", "Part 2", "Course"),
-    ("6", "What is a Domain Controller; how to deploy AD DS", "Part 3", "Course"),
-    ("7", "How many PDC Emulators are required", "Part 3", "Course + Supplemental"),
-    ("8", "AD DS database (partitions), site, trees, forests", "Part 3", "Course"),
-    ("9", "Global Catalog; recommended number of GCs", "Part 3", "Course"),
-    ("10", "FSMO roles: list and explain each", "Part 3", "Partial + Supplemental"),
+    ("1", "Windows Server 2022 / 2025 upgrade", "Part 1", "Course + extra paths"),
+    ("2", "2022/2025 features: Linux Secure Boot, PowerShell Direct, Shielded VM / HGS, ReFS, Hotpatching, hybrid cloud, Azure Arc, pay-as-you-go", "Part 1", "Course + extra"),
+    ("3", "Standard vs Datacenter (2022/2025)", "Part 1", "Course"),
+    ("4", "Account types; built-in user accounts", "Part 2", "Course + extra"),
+    ("5", "CLI: add local user, add to groups, sysprep, repadmin, ntdsutil, dcdiag", "Part 2", "Labs"),
+    ("6", "What is a Domain Controller; how to deploy AD DS", "Part 3", "Course + Lab 2A"),
+    ("7", "How many PDC Emulators are required", "Part 3", "Course"),
+    ("8", "AD DS database (partitions), site, trees, forests", "Part 3", "Course + Lab 2B"),
+    ("9", "Global Catalog; how many are recommended", "Part 3", "Course"),
+    ("10", "FSMO: why, each role, how to transfer", "Part 3", "Course + extra"),
     ("11", "Domain / forest functional levels; when to raise the DFL", "Part 3", "Course"),
     ("12", "Adding attributes to an AD object changes the schema", "Part 3", "Course"),
     ("13", "FQDN", "Part 3", "Course"),
-    ("14", "RODC: what, why, how to deploy", "Part 3", "Course + Supplemental"),
+    ("14", "RODC: what, why, how to deploy", "Part 3", "Course + extra"),
     ("15", "Domain local, global, universal, distribution groups; nesting", "Part 3", "Course"),
-    ("16", "IGDLA", "Part 3", "Course"),
-    ("17", "How to share a folder", "Part 4", "Course"),
-    ("18", "Nano Server: benefits, services, offline domain join (djoin), scenarios", "Part 4", "Supplemental"),
-    ("19", "How to create / deploy Nano Server", "Part 4", "Supplemental"),
-    ("20", "NTFS basic permissions (Full Control vs Modify, etc.)", "Part 4", "Course"),
-    ("21", "Assigning appropriate permissions", "Part 4", "Course"),
-    ("22", "IPv4 / IPv6; private vs public IP", "Part 5", "Course"),
-    ("23", "Storage pool; media types; parity vs two-way vs three-way mirror", "Part 6", "Course"),
-    ("24", "Block-level vs file-level storage", "Part 6", "Course"),
-    ("25", "RAID 0 / 1 / 5", "Part 6", "Course"),
-    ("26", "GPO and why we use it", "Part 7", "Course"),
-    ("27", "Security policies: default values", "Part 7", "Course"),
-    ("28", "User Rights Assignment, Security Options, Security Templates, Audit Policy", "Part 7", "Course + Supplemental"),
-    ("29", "DHCP, its services, scope", "Part 8", "Course"),
-    ("30", "DHCP lease generation (DORA)", "Part 8", "Course"),
-    ("31", "When clients renew", "Part 8", "Course"),
-    ("32", "Create a scope; DHCP proxy (relay); superscope", "Part 8", "Course"),
-    ("33", "DNS; zones", "Part 9", "Course"),
-    ("34", "Split DNS; DNS port", "Part 9", "Course"),
-    ("35", "Protecting DNS; records; nslookup", "Part 9", "Course"),
-    ("36", "Virtualization Type I vs Type II", "Part 10", "Course + Supplemental"),
-    ("37", "Virtual switch", "Part 10", "Course"),
-    ("38", "VPN protocols and ports", "Part 11", "Supplemental"),
+    ("16", "How to share a folder", "Part 4", "Lab (Week 7)"),
+    ("17", "Offline domain join (djoin.exe) and when you need it", "Part 4", "Course"),
+    ("18", "Hyper-V vs containers; virtual switch; checkpoints", "Part 10", "Lab 3"),
+    ("19", "NTFS basic permissions (Full Control vs Modify, etc.)", "Part 4", "Course"),
+    ("20", "Assign permissions; IGDLA", "Parts 3–4", "Lab"),
+    ("21", "IPv4 / IPv6; private vs public; static vs reserved", "Part 5", "Lab 5"),
+    ("22", "Storage pool; media; parity vs two-way vs three-way mirror", "Part 6", "Lab 4"),
+    ("24", "Enterprise storage (pros and cons); S2D", "Part 6", "Course"),
+    ("25", "Block-level vs file-level storage", "Part 6", "Course + iSCSI lab"),
+    ("26", "RAID 0 / 1 / 5", "Part 6", "Course"),
+    ("27", "GPO and why we use it", "Part 7", "Lab 8"),
+    ("28", "Security policies: default values", "Part 7", "Course"),
+    ("29", "User Rights, Security Options, Security Templates, Audit Policy", "Part 7", "Course"),
+    ("30", "DHCP, its services, scope", "Part 8", "Lab 7"),
+    ("31", "DHCP lease generation (DORA)", "Part 8", "Course"),
+    ("32", "When clients renew", "Part 8", "Course"),
+    ("33", "Create a scope; DHCP proxy (relay)", "Part 8", "Lab 7"),
+    ("34", "DNS; zones", "Part 9", "Lab 6"),
+    ("35", "Split DNS; DNS port", "Part 9", "Course"),
+    ("36", "Protect DNS; records; nslookup", "Part 9", "Lab 6"),
+    ("37", "VPN protocols and ports", "Part 11", "Supplemental"),
+    ("38", "Windows Server troubleshooting (labs)", "Part 12", "Labs"),
 ]
 
 
@@ -60,13 +60,13 @@ def front_matter(s):
     r.font.color.rgb = RGBColor.from_string("1F4E79")
     t3 = d.add_paragraph()
     t3.alignment = 1
-    r = t3.add_run("Windows Server 2016 / 2019 / 2022  •  AD DS  •  File Services  •  Storage  •  Group Policy  •  DHCP  •  DNS  •  Hyper-V  •  Remote Access")
+    r = t3.add_run("Updated to the Nov 28 study guide  •  Server 2022 / 2025  •  AD DS  •  Files  •  Storage / S2D  •  GPO  •  DHCP  •  DNS  •  Hyper-V  •  VPN  •  Lab troubleshooting")
     r.font.size = Pt(9)
     r.italic = True
 
-    s.p("Built from every file in `Window-server-admin`: the Final Exam Study Guide (the blueprint, so Parts 1–11 follow its 38 items in order), "
-        "the lecture slide decks, handouts and articles, the lab instructions and lab videos (transcribed, with on-screen text read from video frames), "
-        "and the weekly discussion prompts. Study-guide item numbers appear as **SG-n** in every heading.")
+    s.p("Rebuilt against the **November 28 Final Exam Study Guide**. Headings use that guide's item numbers (**SG-n**). "
+        "The printed guide skips number 23. Nano Server and superscopes are no longer numbered items; they stay in the sheet as extra lab context. "
+        "The instructor said a long cheat sheet means the exam will also ask for things you only know from doing the labs: each week below has the lab steps, the questions, and an orange troubleshooting box.")
 
     s.h3("How to read this document")
     s.table(
@@ -85,16 +85,25 @@ def front_matter(s):
         widths=(2.3, 5.2),
     )
 
-    s.h3("Course material not yet unlocked by the instructor")
-    s.p("These study-guide topics had no lecture, lab or video in the course folder when this sheet was built. They're still fully covered, but every such section carries the red tag. **Check them against the instructor's slides once they're released** and trust the instructor's version if anything differs.", size=9)
-    s.table(["Locked / missing material", "Study-guide items affected", "Where covered here"], [
-        ["Week 15 Maintenance, Monitoring and Hybrid Cloud (only discussion titles)", "— (discussion only)", "Part 12"],
-        ["Makeup: Server Hardening and Security bonus (titles only)", "— (discussion only)", "Part 7 (model answers)"],
-        ["Remote Access / VPN lecture", "SG-38", "Part 11"],
-        ["Nano Server lecture (slides only mention it)", "SG-18, SG-19", "Part 4"],
-        ["Detailed FSMO role explanations and account types (slides only list them)", "SG-4, SG-10 (partial)", "Parts 2–3"],
-        ["Exact in-place upgrade paths", "SG-1 (partial)", "Part 1"],
-    ], widths=(3.6, 1.9, 2.0), header_fill="B03A2E", zebra="FBE5E1")
+    s.h3("What changed on the November 28 study guide")
+    s.table(["New or rewritten item", "What to memorize", "Where"], [
+        ["SG-1, SG-2, SG-3", "Upgrade and editions are now **2022/2025**. Named features add **hotpatching, hybrid cloud, Azure Arc, pay-as-you-go**.", "Part 1"],
+        ["SG-5", "Not just Sysprep. Also **net user / local groups, repadmin, ntdsutil, dcdiag**.", "Part 2"],
+        ["SG-10", "Why FSMO exists, and **how to transfer** a role (console or PowerShell).", "Part 3"],
+        ["SG-17", "Offline domain join only. Nano Server is no longer a numbered item.", "Part 4"],
+        ["SG-18", "**Hyper-V vs containers**, virtual switches, checkpoints (Type I vs Type II is still the trap).", "Part 10"],
+        ["SG-21", "Private vs public **and static vs reserved**.", "Part 5"],
+        ["SG-24", "**Enterprise storage pros/cons and Storage Spaces Direct (S2D).**", "Part 6"],
+        ["SG-38", "Troubleshooting. The orange boxes plus the week-by-week index.", "Part 12"],
+    ], widths=(1.5, 4.3, 1.7), header_fill="1F4E79")
+    s.h3("Topics with no dedicated lecture in the folder")
+    s.p("These are still answered in full. Sections written from Microsoft documentation (because the folder had no lecture) carry the red supplemental tag.", size=9)
+    s.table(["Gap", "Study-guide items", "Where"], [
+        ["VPN lecture (topology mentions S2S only)", "SG-37", "Part 11"],
+        ["Hotpatch, Azure Arc, pay-as-you-go (named on the new guide; slides list them briefly)", "SG-2", "Part 1"],
+        ["Week 15 discussion titles only", "feeds SG-2 hybrid cloud", "Part 12"],
+        ["Nano Server (no longer on the guide)", "extra, next to SG-17", "Part 4"],
+    ], widths=(4.2, 1.6, 1.7), header_fill="B03A2E", zebra="FBE5E1")
 
     s.h3("Study Guide coverage map (exam blueprint order)")
     s.table(["SG #", "Study-guide topic", "Where", "Coverage"],
@@ -124,7 +133,7 @@ def part1(s):
     ])
 
     # ---------------- SG-1 ----------------
-    s.h2("SG-1  Windows Server 2016 / 2019 / 2022 — upgrading")
+    s.h2("SG-1  Windows Server 2022 / 2025 — upgrading")
     s.p("An **upgrade** replaces the OS but keeps roles, settings, files and apps. A **clean install** wipes the target volume. A **migration** moves roles and data from an old server to a new one, which is the preferred approach for domain controllers and production servers.")
     s.h3("What the course said")
     s.bullets([
@@ -151,12 +160,13 @@ def part1(s):
         "**Architecture:** x64 → x64 only. No 32-bit server since 2008.",
         "**Language:** must match the installed OS language.",
         "**How:** mount the ISO, run `setup.exe`, and pick \"Keep files, settings, and apps\" (upgrade) or \"Nothing\" (clean install).",
-        "**Domain controllers:** best practice is not to upgrade in place. Add a new DC, let it replicate, transfer the FSMO roles, then demote the old DC (`Uninstall-ADDSDomainController`) and raise the functional levels.",
+        "**2025 specifically:** an in-place upgrade to Windows Server 2025 is supported from **2012 R2, 2016, 2019 and 2022** (Microsoft relaxed the old two-version limit for 2025). Same edition or higher, same language, x64 only. Evaluation can be converted with DISM before or after.",
+        "**Domain controllers:** best practice is not to upgrade in place. Add a new DC, let it replicate, transfer the FSMO roles, then demote the old DC (`Uninstall-ADDSDomainController`) and raise the functional levels. A 2025 DC can use the **32K database page** size only after every DC is 2025 and you raise the functional level.",
         "**Migration tools:** Storage Migration Service (2019+, through Windows Admin Center), Windows Server Migration Tools, the DHCP export/import cmdlets, and ADMT for cross-forest moves.",
     ])
 
     # ---------------- SG-2 ----------------
-    s.h2("SG-2  New features: Linux Secure Boot, PowerShell Direct, Shielded VMs / HGS, ReFS")
+    s.h2("SG-2  2022 / 2025 features: Secure Boot, PowerShell Direct, Shielded VMs, ReFS, hotpatch, hybrid, Arc, pay-as-you-go")
     s.src("Module 2A slides (What's new in 2016/2019/2022); Hyper-V lecture slides and lecture video; Server Storage slides.")
     s.table(["Feature", "What it is / why it matters", "Key facts"], [
         ["**Linux Secure Boot** (2016)", "Gen 2 Linux VMs can boot with UEFI Secure Boot. The firmware checks the signatures of the boot loader and kernel drivers, which blocks rootkits and bootkits.",
@@ -174,12 +184,28 @@ def part1(s):
          "System Insights (predictive analytics)\nHybrid Azure: Azure Backup, File Sync, Azure Network Adapter (point-to-site VPN)\nWindows Admin Center\nDefender ATP\nStorage Migration Service\nKubernetes and Linux containers\nServer Core App Compatibility Feature on Demand\nWSL (Windows Subsystem for Linux)\nTwo-node cluster with a USB/file-share witness\nS2D up to 4 PB; ReFS dedup\nCore image 5 GB → 1.58 GB",
          "**Secured-core server:** TPM 2.0, DRTM (System Guard), DMA protection, VBS, HVCI, Credential Guard\nTLS 1.3 on by default\nDNS-over-HTTPS client\nSMB AES-256 encryption; SMB compression\nAzure Arc, hotpatch (Azure Edition)\nSMB over QUIC (Azure Edition)\nContainers about 40% smaller, faster start\nNested virtualization on AMD CPUs"],
     ], widths=(2.5, 2.5, 2.5), first_col_bold=False)
+    s.h3("The four features the updated guide added by name")
+    s.table(["Feature", "What to write on the exam", "Version trap"], [
+        ["**Hotpatching**", "Security updates applied **without a reboot**. A quarterly **baseline** update still reboots; the hotpatches between baselines do not. Needs **virtualization-based security (VBS)**.",
+         "**2022:** Datacenter **Azure Edition** only. **2025:** also on-premises Standard and Datacenter once the server is **Azure Arc-enabled**."],
+        ["**Hybrid cloud / Azure integration**", "On-premises Windows Server plus Azure, managed as one environment: **Azure Backup, Azure File Sync, Azure Site Recovery, Storage Migration Service, Windows Admin Center, Azure Network Adapter** (point-to-site VPN), and identity sync (**Entra Connect**: AD DS → Entra ID).",
+         "Hybrid is the design. The tools above are the Windows Server pieces. You can virtualize on-prem without being hybrid."],
+        ["**Azure Arc**", "An agent that projects an on-premises (or other-cloud) server into Azure as an **Arc-enabled server**. Azure can then apply **policy, Defender, Monitor, Update Manager, hotpatch and pay-as-you-go licensing** without moving the VM into Azure.",
+         "Arc is the connector. The server stays where it is. Outbound HTTPS to Azure is required."],
+        ["**Pay-as-you-go**", "A **2025 licensing option through Azure Arc**: the OS is billed by usage on an Azure subscription instead of buying perpetual core licenses up front. Suits burst, dev/test, or short-lived servers. You can move a server between pay-as-you-go and traditional licensing.",
+         "This is licensing, not a role. It does not replace AD, DHCP or DNS."],
+    ], widths=(1.35, 3.35, 2.8), size=8)
+    s.box("trap", [
+        "Hotpatch ≠ Windows Update. A hotpatch skips the reboot; the **baseline** month still reboots.",
+        "Azure Arc does not move the server into an Azure VM. It only attaches management and licensing.",
+        "Pay-as-you-go still needs the server **connected through Arc**. An offline server cannot be licensed that way.",
+    ])
     s.box("instructor", [
         "In the Hyper-V lecture video the instructor demonstrated PowerShell Direct from the host with `Enter-PSSession -VMName` and contrasted it with normal remoting (`Enter-PSSession -ComputerName DC2` from DC1), which needs the network and WinRM. **PowerShell Direct goes host → VM only; it cannot go VM → host or VM → VM.**",
     ])
 
     # ---------------- SG-3 ----------------
-    s.h2("SG-3  Standard vs Datacenter (and the other editions)")
+    s.h2("SG-3  Standard vs Datacenter on 2022 / 2025")
     s.src("Module 2A slide \"Standard vs Datacenter\" (p7), Editions slides; Week 1–2 discussion bonus scenarios.")
     s.table(["Feature (2022 slide)", "Standard", "Datacenter"], [
         ["Best for", "Physical or lightly virtualized environments", "Highly virtualized data centers and cloud"],
@@ -304,13 +330,13 @@ SLUI 4            # telephone activation""", title="Software Licensing Manager")
         ["What is NAT?", "Network Address Translation rewrites private source IPs (RFC 1918) to a public IP at the router or firewall, so many hosts share one public address. PAT/overload also tracks port numbers. It saves IPv4 addresses and hides internal addressing, but breaks end-to-end connectivity (port forwarding is needed for inbound traffic)."],
         ["Minimum requirements for Server 2016 to 2025?", "64-bit 1.4 GHz CPU with NX, SLAT and SSE4.2 (2025 also needs POPCNT/SSE4.2); RAM: Core 512 MB, Desktop Experience 2 GB; disk 32 GB; Gigabit NIC. 2025 recommends UEFI, Secure Boot and TPM 2.0."],
         ["What's new since 2019?", "2022: Secured-core, TLS 1.3, DoH, SMB AES-256 and compression, Azure Arc, hotpatch (Azure Edition), smaller containers. 2025: hotpatching through Azure Arc, AD 32K database pages and functional level 10, NVMe performance, SMB over QUIC in all editions, GPU partitioning, in-place upgrade from 2012 R2."],
-        ["Virtualization Type I vs Type II?", "See SG-36 (Part 10)."],
+        ["Virtualization Type I vs Type II?", "See SG-18 (Part 10). Hyper-V is Type 1. Containers are a separate isolation model, not a third hypervisor type."],
         ["What is a SID and its components?", "See SG-5 (Part 2)."],
     ], title=None)
 
 
 def part2(s):
-    s.part("PART 2 — ACCOUNTS, SIDs AND CLONING (SG-4, SG-5)")
+    s.part("PART 2 — ACCOUNTS AND THE COMMAND LINE (SG-4, SG-5)")
     s.src("SID-myth article (Russinovich); PsTools / PsGetSid lab video; Lab 1B Sysprep steps; VirtualBox clone note; Module 2A Sysprep slide; DHCP slide p12 (ADUC Users container groups); Lab 2A review questions.")
 
     s.h2("SG-4  Account types and built-in user accounts")
@@ -357,8 +383,46 @@ def part2(s):
         ["Why can adatum\\administrator log on to the bby.adatum.com DC, but bby\\administrator can't log on to the adatum.com DC?", "adatum\\administrator is an **Enterprise Admin**, a member of every domain's Administrators group in the forest (and there is a two-way transitive trust). bby\\administrator is only a Domain Admin of the child, with no rights on the parent's DCs."],
     ], title="Lab Questions & Answers (accounts)")
 
-    s.h2("SG-5  Making a clone generate its own SID: Sysprep")
-    s.p("**Answer the exam wants:** run **System Preparation (Sysprep) with Generalize** before you clone or capture the image:")
+    s.h2("SG-5  Command line: local users, groups, sysprep, repadmin, ntdsutil, dcdiag")
+    s.p("The updated guide replaced the old \"which command gives a clone its own SID\" question with this set. **Sysprep /generalize is still the SID answer.** The other five tools are what the labs actually run.")
+    s.h3("Add a local user and add that user to a group")
+    s.code("""REM  elevated command prompt  —  LOCAL accounts (SAM). These do NOT exist on a DC.
+net user student1 P@ssw0rd /add
+net user student1 /active:yes
+net user student1 *                 # prompt for the password
+net localgroup                      # list local groups
+net localgroup Administrators student1 /add
+net localgroup Administrators       # who is in it
+net user student1 /delete
+
+# PowerShell equivalent (member server or client, not a DC)
+$pw = Read-Host -AsSecureString
+New-LocalUser -Name student1 -Password $pw -FullName "Student One"
+Add-LocalGroupMember -Group "Administrators" -Member student1
+Get-LocalUser ; Get-LocalGroupMember Administrators
+Remove-LocalGroupMember -Group Administrators -Member student1""", title="Local user and local group (Lab-style)")
+    s.bullets([
+        "**On a domain controller there is no local SAM** for ordinary users. Use domain commands instead: `net user student1 P@ssw0rd /add /domain` and `net group \"Domain Admins\" student1 /add /domain`, or `New-ADUser` / `Add-ADGroupMember`.",
+        "`net user` without `/domain` always means the **local** account database. `/domain` means the domain of the machine you are logged on to.",
+        "Adding someone to **Administrators** (local) makes them an admin of **that one computer**. Adding them to **Domain Admins** makes them an admin of the domain.",
+    ])
+    s.h3("The five tools, one line each")
+    s.table(["Tool", "Exam answer", "The command you actually type"], [
+        ["**Sysprep**", "Gives a clone a **new machine SID**. Run it on the template **before** you clone.",
+         "`C:\\Windows\\System32\\Sysprep\\sysprep.exe /generalize /oobe /shutdown`"],
+        ["**dcdiag**", "Tests whether **this DC is healthy** (services, replication, DNS, SYSVOL). Run it after every promotion.",
+         "`dcdiag /v`   and   `dcdiag /test:dns`"],
+        ["**repadmin**", "Shows and **forces AD replication**. Start with the summary.",
+         "`repadmin /replsummary` then `/showrepl`, `/syncall /AdeP`, `/replicate dest source \"dc=adatum,dc=com\"`, `/kcc`"],
+        ["**ntdsutil**", "The AD database toolkit: **seize FSMO**, **metadata cleanup** of a dead DC, and **IFM** media.",
+         "`ntdsutil` → `roles` (seize) or `metadata cleanup` (delete a dead DC) or `activate instance ntds` → `ifm` → `create full C:\\ifm`"],
+    ], widths=(1.15, 2.7, 3.65), size=8)
+    s.box("trouble", [
+        "`net user /add` on a DC returns \"The user account cannot be found\" or creates nothing useful in the local SAM, because a DC has no ordinary local users. Create the account in **ADUC** or with `/domain`.",
+        "`dcdiag` fails DNS or Replication right after promotion: the client's (or the new DC's) DNS is not the domain DNS, or SYSVOL has not finished its first replication. Point DNS at a DC, wait, then `repadmin /syncall /AdeP` and run `dcdiag` again.",
+    ])
+    s.h3("Sysprep in detail (still the clone / SID answer)")
+    s.p("**Answer:** run **System Preparation (Sysprep) with Generalize** before you clone or capture the image:")
     s.code("""C:\\Windows\\System32\\Sysprep\\sysprep.exe /generalize /oobe /shutdown
 REM  GUI: System Cleanup Action = Enter System Out-of-Box Experience (OOBE), tick "Generalize", Shutdown Options = Shutdown
 REM  optional: /mode:vm  (VM-only generalize, faster; same hypervisor)   /unattend:C:\\unattend.xml""", title="Run from an elevated cmd in C:\\Windows\\System32\\Sysprep (Lab 1B)")

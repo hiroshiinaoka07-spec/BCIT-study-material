@@ -2,7 +2,7 @@
 
 
 def part3(s):
-    s.part("PART 3 — ACTIVE DIRECTORY DOMAIN SERVICES (SG-6 to SG-16)")
+    s.part("PART 3 — ACTIVE DIRECTORY DOMAIN SERVICES (SG-6 to SG-15, and SG-20 IGDLA)")
     s.src("Domain Controller lecture slides (p1–p48); SS64 group-scopes handout; AD DS vs Azure AD vs Azure AD DS handout; Repadmin handout; forced DC removal handout; Lab 2A, Lab 2B; videos: install AD DS, subdomain, domain tree, second DC, trust relationship; AD DS Issues slides; Week 3–4 discussion prompts.")
 
     s.h3("AD DS in one paragraph")
@@ -123,7 +123,7 @@ net share                                  # SYSVOL and NETLOGON must be shared"
         ["Can bby\\administrator log on to Svr1 (parent DC)?", "**No.** It's only a Domain Admin of bby and has no *Allow log on locally* right on the parent's DCs."],
         ["Second DC: which credentials and options?", "*Add a domain controller to an existing domain*, **domain admin** (not local) credentials, DNS + GC, Replicate from: Any DC. Then run `dcdiag /v` and test replication with `repadmin /replicate`."],
         ["Child vs tree: what's the difference?", "Child shares the parent's namespace (bby.adatum.com). Tree is a new namespace in the same forest (indy.com). Both get automatic two-way transitive trusts and share the schema and GC."],
-        ["Online vs offline domain join? (AD DS Issues slides)", "Online: the machine contacts a DC during the join. Offline: `djoin.exe /provision` on a DC-connected machine creates a blob, then `djoin /requestodj` applies it on the target with no DC connectivity (used for Nano Server, see SG-18)."],
+        ["Online vs offline domain join? (AD DS Issues slides)", "Online: the machine contacts a DC during the join. Offline: `djoin.exe /provision` on a DC-connected machine creates a blob, then `djoin /requestodj` applies it on the target with no DC connectivity (SG-17)."],
     ])
 
     # ---------------- SG-7 ----------------
@@ -220,8 +220,12 @@ nltest /dsgetdc:adatum.com /gc""", title="GC commands")
     s.tag("extra", "PowerShell lines above.")
 
     # ---------------- SG-10 ----------------
-    s.h2("SG-10  FSMO (Operations Master) roles: list and explain")
+    s.h2("SG-10  FSMO: why we need it, each role, how to transfer")
     s.p("Most AD changes are **multi-master** (made on any DC). Five operations are **single-master** to avoid conflicts. These are the **FSMO roles** (Flexible Single Master Operations). There are **2 forest-wide + 3 per domain**, so a forest with *n* domains has **2 + 3n role holders**.")
+    s.box("key", [
+        "**Why FSMO exists:** two DCs must not create the same SID, add the same domain name, or write the schema at the same time. Those few operations stay single-master. Everything else (users, groups, passwords, GPOs) is still multi-master.",
+        "**Transfer** when the current holder is online and healthy (you are moving the role on purpose). **Seize** only when that DC is permanently dead. Never seize RID, Schema or Domain Naming and then turn the old DC back on.",
+    ])
     s.table(["Role", "Scope (how many)", "What it does", "If it's down…", "Console to view / transfer"], [
         ["**Schema Master**", "Forest (1)", "The only DC that can **write schema changes** (new classes and attributes, `adprep /forestprep`, Exchange install).", "Can't extend the schema; otherwise unnoticed.", "**AD Schema** snap-in (`regsvr32 schmmgmt.dll` first) → right-click → Operations Master"],
         ["**Domain Naming Master**", "Forest (1)", "Adds or removes **domains** and application partitions in the forest; keeps domain names unique.", "Can't add or remove domains (e.g. Lab 2B child domain fails).", "**AD Domains and Trusts** → right-click root → Operations Master"],
@@ -231,6 +235,14 @@ nltest /dsgetdc:adatum.com /gc""", title="GC commands")
     ], widths=(1.2, 0.9, 2.3, 1.5, 1.6), size=8)
     s.tag("extra", "The course lists the roles and consoles. The function descriptions, transfer and seize steps, and placement rules come from Microsoft documentation and the Week 4 discussion topics.")
     s.box("memory", "**\"SD-RPI\": Schema, Domain naming (forest); RID, PDC, Infrastructure (domain).** Or \"**S**ome **D**omains **R**eally **P**refer **I**ndependence\".")
+    s.h3("Transfer one role in the GUI (what the lab consoles do)")
+    s.steps([
+        "Sign on to the DC that should **receive** the role (or target it). Confirm the current holder with `netdom query fsmo`.",
+        "**PDC, RID or Infrastructure:** ADUC → right-click the domain → **Operations Masters** → the role's tab → **Change**.",
+        "**Domain Naming Master:** AD Domains and Trusts → right-click the root → **Operations Master** → Change. You must be an Enterprise Admin.",
+        "**Schema Master:** `regsvr32 schmmgmt.dll` once, then MMC → Add **Active Directory Schema** → right-click → **Change Active Directory Domain Controller** (pick the destination) → **Operations Master** → Change. You must be a Schema Admin.",
+        "If Change is greyed out, you are looking at the current holder from itself and it is already the master, or you are not connected to the destination DC.",
+    ])
     s.code("""netdom query fsmo                                            # all 5 holders (Week 4 discussion: how to determine)
 Get-ADForest | Select SchemaMaster, DomainNamingMaster
 Get-ADDomain | Select PDCEmulator, RIDMaster, InfrastructureMaster
@@ -356,7 +368,7 @@ Set-ADForestMode -Identity adatum.com -ForestMode Windows2016Forest""")
     ])
 
     # ---------------- SG-16 ----------------
-    s.h2("SG-16  IGDLA (AGDLP / AGUDLP)")
+    s.h2("SG-20  IGDLA (implementing group management)")
     s.p("**I**dentities (user and computer accounts) → **G**lobal groups (by role or department) → **D**omain **L**ocal groups (by resource and access level) → **A**ccess / permissions assigned to the DL. In multi-domain forests, add **U**niversal groups between global and DL (**IGUDLA / AGUDLP**).")
     s.code("""Users: Ann, Bob  ->  G_Sales (Global)        \\
 Users: Cat       ->  G_Auditors (Global)     -->  ACL_Sales_Read (Domain Local)  -->  NTFS Read on \\\\SVR6\\Sales

@@ -1,12 +1,12 @@
-"""Part 10: Virtualization & Hyper-V (SG-36, SG-37).  Part 11: VPN (SG-38)."""
+"""Part 10: Hyper-V vs containers, switches, checkpoints (SG-18).  Part 11: VPN (SG-37)."""
 
 
 def part10(s):
-    s.part("PART 10 — VIRTUALIZATION AND HYPER-V (SG-36, SG-37)")
+    s.part("PART 10 — HYPER-V vs CONTAINERS, VIRTUAL SWITCHES, CHECKPOINTS (SG-18)")
     s.src("Hyper-V lecture slides + Hyper-V lecture video; Nested Virtualization handout; Hyper-V Snapshots vs VSS Snapshots article (Altaro); Hyper-V lab; VMware network video; Lab 1A/1B; Week 1–2 and Week 5 discussion prompts.")
 
     # ---------------- SG-36 ----------------
-    s.h2("SG-36  Virtualization: Type I vs Type II hypervisors")
+    s.h2("SG-18  Hyper-V vs containers, plus Type I vs Type II")
     s.p("**Virtualization** runs several isolated virtual machines (each with its own OS) on one physical host. A **hypervisor** (Virtual Machine Monitor) shares out CPU, RAM, storage and network. Why virtualize (lecture): hardware is very powerful (hosts support up to 48–64 TB of RAM), so consolidation cuts hardware, power, cooling and space costs and improves efficiency, isolation, provisioning speed, testing (checkpoints) and HA/DR. VMware is the market leader; V2V tools convert between platforms.")
     s.table(["", "Type I: bare-metal (native)", "Type II: hosted"], [
         ["Runs on", "**Directly on the hardware**; the hypervisor *is* the lowest layer", "**On top of a host OS** (Windows, macOS, Linux) as an application"],
@@ -19,6 +19,19 @@ def part10(s):
     s.box("trap", [
         "**Hyper-V is a Type 1 hypervisor, even when you add it as a role on Windows Server or enable it on Windows 10/11.** Once installed, the hypervisor loads *beneath* Windows, and the original Windows install becomes the privileged **parent (root) partition**. The instructor said Hyper-V \"is type 2 and also type 1\", meaning it *looks* hosted because you install it inside Windows. For a strict definition question, answer **Type 1**.",
         "Microsoft's free **Hyper-V Server** (no GUI, sconfig-style menu) is Type 1. The last free release was **2019**, even though the slide is titled 2022.",
+    ])
+    s.h3("Hyper-V VM vs container (the question the updated guide asks)")
+    s.table(["", "Hyper-V virtual machine", "Windows Server container", "Hyper-V container"], [
+        ["Isolation", "Own virtual hardware and **own kernel**", "**Process** isolation. Shares the **host kernel**", "Each container runs in a **lightweight VM** with its own kernel"],
+        ["Boot / size", "Minutes, gigabytes of RAM", "Seconds, megabytes", "Slower and larger than a process container, still smaller than a full VM"],
+        ["What you run", "A full OS and traditional roles (AD DS, DHCP, file server)", "An app or service built for containers. The image must match the host's Windows kernel family", "Untrusted or multi-tenant code that must not share the host kernel"],
+        ["Density", "Lowest", "Highest", "High"],
+        ["Licensing (SG-3)", "Standard: **2 VMs** per license. Datacenter: **unlimited**", "**Unlimited** on Standard and Datacenter", "Counted like VMs: **2** on Standard, **unlimited** on Datacenter"],
+        ["Lab reality", "Week 5 lab: Hyper-V role on Svr6, Gen 2 VM, external switch", "Not built in the labs. Docker / the Containers feature", "Not built in the labs"],
+    ], widths=(1.15, 2.05, 2.15, 2.15), size=8)
+    s.box("key", [
+        "A container is **not** a Type III hypervisor. It is a different way to isolate an application. Use a **VM** when you need a different OS, a domain controller, or a full server. Use a **container** when you need many copies of one app on one kernel.",
+        "Nano Server today is a **container base image**, not a VM install option (Part 4 extra).",
     ])
     s.h3("What's new in Hyper-V (lecture)")
     s.table(["Host features (2016+)", "VM features (2016+)"], [
@@ -104,7 +117,7 @@ Get-VMSnapshot VM1 ; Restore-VMSnapshot -Name "Before KB update" -VMName VM1 -Co
     ])
 
     # ---------------- SG-37 ----------------
-    s.h2("SG-37  Hyper-V virtual switches")
+    s.h2("SG-18  Virtual switches")
     s.table(["Switch type", "VM ↔ VM (same host)", "VM ↔ host", "VM ↔ physical network / other hosts", "Notes"], [
         ["**External**", "Yes", "Yes (if *Allow management OS to share this adapter* is on)", "**Yes**", "**Bound to one physical NIC (one External switch per NIC)**; the host IP moves to a vEthernet adapter. Use for production and Internet access"],
         ["**Internal**", "Yes", "**Yes**", "No", "Isolated lab with the host; the host gets a vEthernet adapter (add NAT for Internet: `New-NetNat`)"],
@@ -139,15 +152,15 @@ Set-VMNetworkAdapter -VMName CA-VAN-VM1 -DhcpGuard On -RouterGuard On ; Get-VMSw
         ["What is the Host Guardian Service?", "A Windows Server role (Datacenter) that **attests** Hyper-V hosts and **releases keys** only to healthy guarded hosts so they can run shielded VMs (TPM, host-key or admin-trusted attestation)."],
         ["What is live migration?", "Moving a **running** VM from one Hyper-V host to another with **no noticeable downtime**: memory pages copy iteratively, then a brief final switchover. Variants: clustered (shared storage / CSV), **shared-nothing** (2012+, moves storage too), storage live migration. Needs compatible CPUs (or *processor compatibility mode*), a migration network and Kerberos or CredSSP authentication. Compare **Quick migration** (save, move, restore, so there's a short outage) and **Hyper-V Replica** (asynchronous DR copy)."],
         ["Benefits of a hypervisor?", "Consolidation and lower cost (hardware, power, space), isolation, fast provisioning from templates, checkpoints for safe changes, live migration and HA, DR replication, legacy OS support, dev/test labs."],
-        ["External vs internal vs private switch?", "See SG-37: External = VMs + host + physical network; Internal = VMs + host; Private = VMs only."],
+        ["External vs internal vs private switch?", "SG-18: External = VMs + host + physical network; Internal = VMs + host; Private = VMs only."],
         ["What is a shielded VM?", "A Gen 2 VM with vTPM and BitLocker that only runs on HGS-attested guarded hosts, protecting it from compromised or malicious fabric admins and from disk theft."],
     ], title=None)
 
 
 def part11(s):
-    s.part("PART 11 — REMOTE ACCESS AND VPN (SG-38)")
+    s.part("PART 11 — REMOTE ACCESS AND VPN (SG-37)")
     s.tag("supp", "No VPN lecture or lab was in the course folder. The course only mentions site-to-site (S2S) VPN in the network topology, the Azure Network Adapter point-to-site VPN (2019), and RRAS (used for the DHCP relay).")
-    s.h2("SG-38  VPN protocols and ports")
+    s.h2("SG-37  VPN protocols and ports")
     s.p("A **VPN (Virtual Private Network)** builds an encrypted **tunnel** across an untrusted network (the Internet). **Remote-access (point-to-site / client-to-site)** VPN connects individual users. **Site-to-site** VPN joins whole networks, e.g. a branch, or on-premises to Azure through a VPN gateway. On Windows Server the VPN server is **RRAS**: the **Remote Access** role, role service **DirectAccess and VPN (RAS)** (+ Routing, Web Application Proxy).")
     s.table(["Protocol", "Ports / IP protocols to open", "Encryption / authentication", "Notes"], [
         ["**PPTP**", "**TCP 1723** + **GRE (IP protocol 47)**", "MPPE, MS-CHAPv2", "Oldest and fastest to set up, but **insecure (MS-CHAPv2 is crackable). Avoid it.** GRE often blocked by NAT"],

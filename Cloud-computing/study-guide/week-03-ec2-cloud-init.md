@@ -141,6 +141,48 @@ curl http://52.89.72.172        # from your machine: should return your HTML
 
 > Most cloud-init failures are **YAML formatting errors** — wrong indentation, tabs instead of spaces, or a missing `|` for multi-line content.
 
+### 8. More details from `chapter 7.md` and `aws-ec2.md`
+
+**AMIs:**
+
+- Quick Start Linux AMIs are mostly **LTS (long-term support)** releases, with security and feature updates for **at least five years**, so you rebuild production servers less often.
+- **Open-source OSes** (Ubuntu, CentOS, Debian) are **always free**; **Windows Server and RHEL** carry **licensing charges** billed through your AWS account.
+- Each Quick Start listing shows the **OS and release, volume type (SSD), AMI ID and architecture** (64-bit x86 or 64-bit ARM).
+- **Marketplace** pricing is **software + EC2**. The chapter's example is the Barracuda firewall: $1.68/h software + $0.192/h for an M5 Extra Large = **$1.872/h**. Marketplace AMIs often offer **free trials**, and some come in a **BYOL** (bring your own licence) version (Exercise 7.1's RapidMiner example).
+- **Community AMIs:** some come from recognized vendors (e.g. Canonical), others "as is" from users. Always check whether an AMI adds **extra charges**.
+- An AMI can include an **OS** and a **software stack**, but **not** an instance type or network configuration.
+
+**Instance types:** `t2.micro` = 1 vCPU on a 2.5 GHz Xeon, 1 GB RAM. `c5d.18xlarge` = 72 vCPUs on 3 GHz Xeon Platinum, 144 GB RAM. Dedicated instances and hosts cost **extra per hour** and work with **On-Demand, Reserved or Spot** pricing.
+
+**Storage:** EC2 volumes are **virtual partitions** of much larger physical drives shared with other customers. **Some instance types support only EBS, some only instance store, some both.** `aws-ec2.md` says instance store data is deleted when you **stop, hibernate or terminate**.
+
+**Pricing details:**
+
+- On-Demand ranges from about **$0.0058/h (`t2.nano`)** to **$24.48/h (`p3.16xlarge`)**. Running On-Demand 24/7 for a workload that needs only a couple of hours a day wastes money.
+- Reserved: if a workload runs **more than a month** without interruption, Reserved is usually cheaper, though terms are **12 or 36 months**. You can buy reservations from **AWS or from other customers** selling unused ones. **More upfront = cheaper overall.**
+- Spot can be automated with a **spot fleet**.
+
+**Exercise 7.2 — Apache with a Bash user-data script** (the other kind of user data, besides `#cloud-config`):
+
+```bash
+#!/bin/bash
+yum install httpd -y
+systemctl start httpd
+```
+
+- Amazon Linux, **`t2.micro`**, default **8 GB** storage.
+- Add a security group rule for **HTTP (port 80)** from **`0.0.0.0/0, ::/0`** (any IPv4 and IPv6 address).
+- Paste the instance's **public IPv4** into a browser to see the Apache test page.
+- **Terminate** it afterwards (Actions → Instance State → Terminate). The Free Tier covers **750 hours/month** in the first year.
+
+**Key pairs and security groups (`aws-ec2.md` glossary):** AWS stores the **public** key and you store the **private** key. A security group is a **virtual firewall** that controls **protocols, ports and source IP ranges** that can reach the instance, and the **destination** ranges it can connect to.
+
+**Elastic IP, the extra detail:** you can put an Elastic IP **in a DNS record** so your domain points at the instance (Week 13). You can also give an instance **without a public IPv4** internet reachability by associating an Elastic IP.
+
+**cloud-init docs:** the lab points to the cloud-init docs section **"Writing out arbitrary files"** for the `write_files` multi-line `content: |` examples. cloud-init is **installed and running by default** on most cloud images.
+
+> **Later weeks reuse this:** the Week 9 ALB lab's cloud-init adds `package_update: true` and writes an executable (`'0755'`) script, and the Week 10 lab passes cloud-init through OpenTofu's `templatefile()`.
+
 ---
 
 ## Repository Tour

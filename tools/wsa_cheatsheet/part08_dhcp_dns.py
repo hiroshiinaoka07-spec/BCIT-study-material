@@ -1,12 +1,12 @@
-"""Part 8: DHCP (SG-29 to SG-32).  Part 9: DNS (SG-33 to SG-35)."""
+"""Part 8: DHCP (SG-30 to SG-33).  Part 9: DNS (SG-34 to SG-36)."""
 
 
 def part8(s):
-    s.part("PART 8 — DHCP (SG-29 to SG-32)")
+    s.part("PART 8 — DHCP (SG-30 to SG-33)")
     s.src("Module 9 DHCP slides (p1–p29); DHCP Lease Time article; DHCP Superscope handout; Lab \"Deploy a DHCP Server\"; DHCP Relay Agent topology + video; DHCP Policy lab doc; DHCP Failover video; Week 10 discussion prompts.")
 
     # ---------------- SG-29 ----------------
-    s.h2("SG-29  DHCP: what it is, its services, scopes")
+    s.h2("SG-30  DHCP: what it is, its services, scopes")
     s.p("**Dynamic Host Configuration Protocol (DHCP)** automatically leases IP configuration to clients: address, mask, **default gateway, DNS servers, DNS domain name** and other options. Server = **UDP 67**, client = **UDP 68** (DHCPv6: 547 / 546). Windows DHCP serves both IPv4 and IPv6.")
     s.table(["Automatic (DHCP)", "Manual (static)"], [
         ["Supplies IP addresses automatically", "Type each IP address by hand"],
@@ -44,7 +44,7 @@ def part8(s):
     ], widths=(2.4, 1.35, 2.4, 1.35))
 
     # ---------------- SG-30 ----------------
-    s.h2("SG-30  DHCP lease generation: DORA")
+    s.h2("SG-31  DHCP lease generation: DORA")
     s.table(["Step", "Message", "Direction", "What happens"], [
         ["1", "**DHCPDISCOVER**", "Client → **broadcast** (src 0.0.0.0:68 → 255.255.255.255:67)", "\"Is there a DHCP server out there?\""],
         ["2", "**DHCPOFFER**", "Server(s) → client (broadcast per slide)", "Each server that has a free address offers one (IP, mask, lease, options)."],
@@ -55,7 +55,7 @@ def part8(s):
     s.tag("extra", "In practice OFFER and ACK can be unicast, depending on the client's broadcast flag. For the exam, use the course's \"all four are broadcasts\".")
 
     # ---------------- SG-31 ----------------
-    s.h2("SG-31  When clients renew their lease")
+    s.h2("SG-32  When clients renew their lease")
     s.table(["Point in the lease", "Client action", "Sent as"], [
         ["**50 %** (T1)", "**Renewal**: DHCPREQUEST **directly to the server that gave the lease**; DHCPACK extends it", "**Unicast**"],
         ["**87.5 %** (T2)", "If 50% renewal failed: **rebind**, a DHCPREQUEST to **any** DHCP server", "**Broadcast**"],
@@ -78,7 +78,7 @@ def part8(s):
     ])
 
     # ---------------- SG-32 ----------------
-    s.h2("SG-32  Create a scope; DHCP proxy (relay agent); superscope")
+    s.h2("SG-33  Create a DHCP scope, and the DHCP proxy (relay agent)")
     s.h3("New Scope Wizard (lab Task 3)")
     s.steps([
         "Tools → **DHCP** → expand `ca-van-svr1.adatum.com` → right-click **IPv4** → **New Scope**.",
@@ -112,7 +112,7 @@ Get-DhcpServerv4Lease -ScopeId 192.168.239.0 ; Get-DhcpServerv4ScopeStatistics ;
         "Right-click **DHCP Relay Agent** → **New Interface** → choose the interface facing the client subnet (hop-count and boot thresholds can stay at their defaults).",
     ])
     s.p("Lab relay topology: DHCP server **192.168.239.1**; remote subnets Houston **172.16.30.1**, Mexico **172.16.40.1**, Portland **172.16.50.1**, gateway 192.168.239.1. Create one scope per remote subnet on Svr1.", size=9)
-    s.h3("Superscopes and multicast scopes (slide p22 + Superscope handout)")
+    s.h3("Superscopes (lab handout; not a numbered item on the Nov 28 guide)")
     s.bullets([
         "**Superscope** = an administrative grouping of several scopes that serve **one physical network segment carrying more than one logical IP subnet (a multinet)**. Uses: the first subnet is **running out of addresses** (add a second subnet on the same wire), **renumbering** from one subnet to another, clients behind one relay agent that use several subnets, and two DHCP servers on one segment each managing part of a superscope.",
         "Create: right-click IPv4 → **New Superscope** → name → choose member scopes. `Add-DhcpServerv4Superscope -SuperscopeName Multinet -ScopeId 192.168.239.0,192.168.240.0`.",
@@ -182,11 +182,11 @@ Get-DhcpServerv4Failover ; Invoke-DhcpServerv4FailoverReplication""", title="Fai
 
 
 def part9(s):
-    s.part("PART 9 — DNS (SG-33 to SG-35)")
+    s.part("PART 9 — DNS (SG-34 to SG-36)")
     s.src("Module 8 DNS slides (p1–p41); 9 Windows DNS mistakes article; DNS Topics doc (forwarder vs conditional forwarder vs stub; zone types); Secondary DNS Zone lab + video; DNS Exercise / Namespace Design; Optional DNSSEC lab; How to Configure Linux DNS handout; Week 9 discussion prompts.")
 
     # ---------------- SG-33 ----------------
-    s.h2("SG-33  DNS and zones")
+    s.h2("SG-34  DNS and zones")
     s.p("**DNS (Domain Name System)** is the hierarchical, distributed naming service of TCP/IP and the Internet. It resolves names (FQDNs) to IP addresses like a phone book, and IPs back to names. **AD DS depends on DNS**: clients find DCs through **SRV records**. DNS servers are also called **name servers**.")
     s.table(["Component (slide p9)", "Meaning"], [
         ["DNS namespace", "The hierarchy: root `.` → TLD (`com`, `ca`, `uk`, `jp`) → second-level domain registered to an organization (`adatum`) → subdomains (`bby`) → hosts. E.g. `computer01.unitedstates.microsoft.com`."],
@@ -226,7 +226,7 @@ def part9(s):
     s.box("key", [
         "**Slide p37 guidance.** Use a **conditional forwarder** when the other name is a **different domain**, even a different TLD (adatum.com ↔ indy.com, a partner company), and you want all resolution for it to take one specific path. Use a **stub zone** when the domain is **below a higher level**, i.e. a **delegation below a delegation**, and you want the NS list to stay current automatically.",
     ])
-    s.h3("Resource records (SG-35 overlap)")
+    s.h3("Resource records (SG-36 overlap)")
     s.table(["Record", "Purpose", "Example"], [
         ["**A** / **AAAA**", "Host name → IPv4 / IPv6", "`ca-van-svr1  A  192.168.239.1`"],
         ["**CNAME**", "Alias → canonical name", "`www  CNAME  web1.adatum.com.`"],
@@ -281,7 +281,7 @@ Add-DnsServerForwarder -IPAddress 8.8.8.8 ; Get-DnsServerZone ; Get-DnsServerRes
     ], title="DNS lab: Questions & Answers")
 
     # ---------------- SG-34 ----------------
-    s.h2("SG-34  Split DNS; DNS port")
+    s.h2("SG-35  Split DNS; DNS port")
     s.box("key", [
         "**DNS port: 53, UDP and TCP** (Windows and Linux, slide p3). **UDP 53** for normal queries (up to 512 bytes, or EDNS0 up to about 4 KB). **TCP 53** for **zone transfers (AXFR/IXFR)** and large responses (DNSSEC). Modern encrypted DNS: DoH = 443, DoT = 853.",
     ])
@@ -307,7 +307,7 @@ Add-DnsServerForwarder -IPAddress 8.8.8.8 ; Get-DnsServerZone ; Get-DnsServerRes
     s.p("Design rules from the exercise: every domain sits under adatum.com; the internal network uses a **different domain** (int.adatum.com) from the external one; each division gets its **own subdomain** (via **New Delegation** or a new domain folder); host names describe the function (`file`, `db`, `wk`, `www`, `bkpg`). The DNS-lab variant used `file.hr.adatum.com`.", size=9)
 
     # ---------------- SG-35 ----------------
-    s.h2("SG-35  Protecting DNS; records; nslookup")
+    s.h2("SG-36  Protecting DNS; records; nslookup")
     s.h3("DNS security features (slides p28–p34)")
     s.table(["Protection", "What it does", "How / default"], [
         ["**DNSSEC**", "Adds digital signatures, giving resolvers **proof of identity (origin and integrity) of records and verified denial of existence**. **No confidentiality and no availability.**", "DNS Manager → zone → **DNSSEC → Sign the Zone**, or `Invoke-DnsServerZoneSign`"],
@@ -392,7 +392,7 @@ host -t ns Adatum.com ; dig @localhost www.Adatum.com""")
     s.tag("model")
     s.qa([
         ["Iterative vs recursive queries?", "Recursive: the client asks its DNS server for the **complete** answer, and that server does the work. Iterative: each server returns its best answer or a **referral**, and the asking DNS server walks root → TLD → authoritative itself."],
-        ["What is split DNS?", "Separate internal (AD-integrated, internal IPs) and external (DMZ, public records only) DNS for the same namespace, so internal names aren't exposed (SG-34)."],
+        ["What is split DNS?", "Separate internal (AD-integrated, internal IPs) and external (DMZ, public records only) DNS for the same namespace, so internal names aren't exposed (SG-35)."],
         ["Authoritative vs non-authoritative?", "Authoritative: from a server holding the zone (SOA + NS). Non-authoritative: from a server's cache of an answer learned elsewhere."],
         ["What is a glue A record?", "An A record for a name server that sits **inside the zone being delegated** (ns1.bby.adatum.com for bby.adatum.com). The parent stores it with the NS delegation so resolvers can reach the NS without a circular lookup."],
         ["What is WINS?", "Windows Internet Name Service: a legacy NetBIOS name-to-IP database (flat 15-character names) for pre-AD apps. Replaced by DNS (GlobalNames zone)."],

@@ -132,6 +132,38 @@ For reference (this goes a little beyond the chapter), a role has two parts:
   - To protect data **in transit from your office**, use **client-side encryption** (encrypt before uploading, with a KMS CMK or a client-side master key).
 - **AWS Artifact** — downloadable compliance documents ("artifacts"): **PCI DSS** (credit cards), **SOC 1/2/3** reports (helpful for Sarbanes–Oxley), FedRAMP, the Government of Canada Partner Package, and more.
 
+### 8. More details from `chapter 5` and the videos
+
+**The IAM Dashboard's Security Status section** lists the first things to fix on a new account: **lock down root** and **create IAM users and groups** for day-to-day work.
+
+**Passwords:**
+
+- Use long, **randomly generated** passwords with upper/lowercase, numbers and symbols. **Never reuse** passwords across accounts.
+- The chapter recommends a **password manager** (LastPass, Dashlane, KeePass2).
+- The password policy lives in IAM **Account Settings**.
+
+**Exercise 5.1 — password policy:** raise **minimum length from 6 to 8**, and require **at least one uppercase, one lowercase, one number and one non-alphanumeric character**. The authors **don't set a password expiration period**, because recent security thinking questions forcing regular changes.
+
+**MFA devices:** a **U2F** or MFA-compliant device such as a **YubiKey**, or a smartphone **Authenticator app**. The code is usually a **six-digit, short-lived** number.
+
+**Access keys:** create them from **Security Credentials** (account menu, top right). Download them as a file or copy them **immediately** — the secret is never shown again. That page also lets you **deactivate, activate or delete** keys; while logged in as root, **delete all root keys** there.
+
+**SSH:** without encryption, anyone on the network can read your terminal session. SSH encrypts it as long as **compatible keys are at both ends**. On Linux/macOS the private key needs **restrictive permissions** (`chmod 400`/`600`). **Windows 10+ has a native SSH client.**
+
+**Exercise 5.2 — user "Steve":** choose **Programmatic access** (creates access keys) and/or **AWS Management Console access** (a password; leave **Require password reset** on). Attach **`AmazonEC2FullAccess`** directly. Add the optional tag **`Unit` = `EC2-admin`**. You get a sign-in URL like `https://<account-number>.signin.aws.amazon.com/console` — **the number is your AWS account number**.
+
+**Exercise 5.3 — group:** create **`S3-admins`** with **`AmazonS3FullAccess`**, then add Steve. He now has full S3 admin powers **plus** his EC2 permissions.
+
+**Roles — who can assume them:** the 6.2 video lists **IAM users**, **federated identities** and **AWS resources** (like an EC2 instance). The chapter's mobile-app example: users signed in through **Google** can be given a role that grants access to specific S3 data.
+
+**Federation, the extra detail:** SAML 2.0 / Active Directory let you reuse users' existing logins for **single sign-on** and connect **mobile apps to back-end resources** like DynamoDB or S3.
+
+**KMS, the extra detail:** keys are managed (created, or **scheduled for deletion**) from the **KMS Dashboard** or the **Encryption Keys** page in IAM. AWS **invisibly decrypts** data only when a request is successfully authenticated. **S3 encryption can be turned on at any time** (during or after bucket creation), unlike EBS.
+
+**Artifact, the extra detail:** you must **accept a nondisclosure agreement** before an artifact downloads. Other documents include Australia's **APRA** workbook. Artifact documents help you **confirm compliance** and give **insight into best practices**; they don't make your application compliant automatically.
+
+> **Week 10 link:** OpenTofu authenticates with a **new IAM user** (API only, `AdministratorAccess`) and **access keys**. Everything above about access keys (no MFA, shown once, never in email or Git) applies.
+
 ---
 
 ## Repository Tour

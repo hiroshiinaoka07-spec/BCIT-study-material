@@ -1,6 +1,6 @@
 # Final Comprehensive Review — CIT 3640 (Weeks 1–7)
 
-Materials in this repo stop at storage. Weeks 9–13 (ALB/ASG, Route 53, DynamoDB, OpenTofu) are on the schedule but not yet in the notes — do not treat them as covered here.
+This file covers weeks 1–7 only (midterm prep). For weeks 9–13 (ALB/ASG, OpenTofu, DynamoDB, Route 53) and the cumulative final, use the [Week 14 final review](../study-guide/week-14-final-exam-review.md) and the two practice finals ([1](../study-guide/practice-final-1.md), [2](../study-guide/practice-final-2.md)).
 
 Midterm (Week 8): Tue Oct 27, 14:00–15:00, DTC-825, 1 hour.
 

@@ -11,6 +11,6 @@ Standalone quizzes for the weeks that have materials in this repo. Answer keys w
 | [week_05_quiz.md](week_05_quiz.md) | **Midterm Bash:** heredocs, `$( )`, lab `if`s (no Ch 5) |
 | [week_06_quiz.md](week_06_quiz.md) | In-class test review (weeks 1–5) |
 | [week_07_quiz.md](week_07_quiz.md) | S3 / EBS / EFS, GitLab EFS + S3 CLI labs |
-| [final_comprehensive_review.md](final_comprehensive_review.md) | Midterm/final prep: concept map, command sheet, 25-question mock exam |
+| [final_comprehensive_review.md](final_comprehensive_review.md) | Midterm prep (weeks 1–7): concept map, command sheet, 25-question mock exam |
 
-Study-guide deep dives (with a separate 15-question MC set) remain in [`../study-guide/`](../study-guide/).
+Weeks 9–13 don't have standalone quizzes here; each study guide in [`../study-guide/`](../study-guide/) ends with a 5-question check and a 15-question MC set. For the final, use the two cumulative practice finals: [Practice Final 1](../study-guide/practice-final-1.md) and [Practice Final 2](../study-guide/practice-final-2.md).

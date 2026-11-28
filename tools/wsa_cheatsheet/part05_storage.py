@@ -1,11 +1,11 @@
-"""Part 5: IPv4/IPv6 (SG-22).  Part 6: Storage (SG-23 to SG-25)."""
+"""Part 5: IPv4/IPv6 (SG-21).  Part 6: Storage (SG-22, SG-24 to SG-26)."""
 
 
 def part5(s):
-    s.part("PART 5 — IPv4 AND IPv6 ADDRESSING (SG-22)")
+    s.part("PART 5 — IPv4 AND IPv6 ADDRESSING (SG-21)")
     s.src("IPv4 and IPv6 lecture slides (p1–p25); \"How to Configure Static IP Address on Windows Server 2022\" lab; \"How to Set an IPv4 Address with PowerShell\" lab; Week 7 discussion prompts.")
 
-    s.h2("SG-22  IPv4 / IPv6; private vs public addresses")
+    s.h2("SG-21  IPv4 / IPv6; private vs public; static vs reserved")
     s.h3("IPv4 essentials")
     s.bullets([
         "**32-bit** address in dotted decimal (4 octets). Part of the address is the **network ID** (shared by everything on the subnet) and the rest is the **host ID** (unique per device). The **subnet mask** or **CIDR prefix** marks the boundary.",
@@ -22,6 +22,18 @@ def part5(s):
         ["Special", "127.0.0.0/8", "—", "**Loopback** (127.0.0.1); **169.254.0.0/16 = APIPA** (no DHCP server answered); 0.0.0.0 = this host / default route"],
     ], widths=(0.8, 1.4, 1.6, 3.7))
     s.p("**Private IPs** (RFC 1918) are free to use inside any organization, **aren't routed on the Internet**, and need NAT to get out (the lab uses 192.168.239.0/24 and 172.16.x.0/24). **Public IPs** are globally unique, assigned by an ISP or registry (ARIN), and Internet-routable (e.g. the DMZ in the course topology uses 133.12.10.x).")
+    s.h3("Static vs DHCP vs reserved (the new half of SG-21)")
+    s.table(["", "Static", "Dynamic (DHCP)", "Reserved (DHCP reservation)"], [
+        ["Who chooses the address", "You type it on the NIC", "The DHCP server picks the next free address in the scope", "The DHCP server always gives **one MAC** the **same IP**"],
+        ["Where it is stored", "On that computer", "Lease in `Dhcp.mdb`", "Reservation in the scope (MAC → IP)"],
+        ["Use it for", "**DCs, DNS, DHCP servers, routers, gateways** (the lab servers are all static)", "Workstations, phones, most clients", "Printers, cameras, appliances that must keep one address but should still receive gateway and DNS from DHCP"],
+        ["If the DHCP server is down", "The address stays", "The client keeps the lease until it expires, then falls back to **169.254.x.x (APIPA)**", "Same as dynamic: the reservation is only handed out while DHCP answers"],
+        ["Lab rule", "Exclude static addresses from the scope, or put the scope range above them (.100–.200, servers at .1–.20)", "Client: remove the static IP, then `ipconfig /release` and `/renew`", "Reservation IP should sit **inside the scope** and is taken out of the free pool. Identify the client by MAC (`ipconfig /all`)"],
+    ], widths=(1.45, 1.85, 1.9, 2.3), size=8)
+    s.box("trap", [
+        "A **reservation is not a static address**. The client is still a DHCP client. If you also type that IP as static on the NIC, you can get a conflict.",
+        "**Public vs private** is about routing. **Static vs reserved** is about who assigns the address. A lab server can be private **and** static (192.168.239.1).",
+    ])
     s.h3("Subnetting quick math")
     s.table(["Prefix", "Mask", "Block size", "Usable hosts", "Prefix", "Mask", "Block size", "Usable hosts"], [
         ["/24", "255.255.255.0", "256", "254", "/28", ".240", "16", "14"],
@@ -88,10 +100,10 @@ ipconfig /all ;  ipconfig /release ; ipconfig /renew ; ping -6 ::1 ; tracert ; p
 
 
 def part6(s):
-    s.part("PART 6 — SERVER STORAGE (SG-23 to SG-25)")
+    s.part("PART 6 — SERVER STORAGE (SG-22, SG-24, SG-25, SG-26)")
     s.src("Server Storage lecture slides (disks, file systems, RAID, DAS/NAS/SAN, FC, iSCSI, Storage Spaces, SMB/NFS); Storage Pool handout; Block vs File Level Storage article (TechRepublic); iSCSI IQN handout; CHAP handout; iSCSI / Storage Pool lab + videos (thin-provisioning demo); diskpart handout; Week 6 discussion prompts.")
 
-    s.h3("Disks, partitions, volumes and file systems (foundation for SG-23 to SG-25)")
+    s.h3("Disks, partitions, volumes and file systems (foundation for SG-22 to SG-26)")
     s.table(["", "MBR (Master Boot Record)", "GPT (GUID Partition Table)"], [
         ["Partitions", "**4 primary**, or 3 primary + 1 extended (with logical drives)", "**128** partitions (Windows)"],
         ["Max disk size", "**2 TB**", "**18 EB** (effectively unlimited)"],
@@ -122,7 +134,7 @@ Format-Volume -DriveLetter E -FileSystem ReFS -NewFileSystemLabel Data   # slide
     ], widths=(2.0, 2.0, 3.5))
 
     # ---------------- SG-23 ----------------
-    s.h2("SG-23  Storage pools; media types; parity vs two-way vs three-way mirror")
+    s.h2("SG-22  Storage pools; media types; parity vs two-way vs three-way mirror")
     s.p("**Storage Spaces** pools physical disks (JBOD, **without hardware RAID**) into a **storage pool**. From the pool you carve **virtual disks (storage spaces)** with a chosen **resiliency** and **provisioning** type, then create **volumes** on them. Tool: Server Manager → File and Storage Services → **Volumes → Storage Pools**. Unclaimed blank disks appear in the **Primordial** pool.")
     s.bullets([
         "**Disk requirements:** blank (**not initialized or partitioned**), at least 4 GB, bus type **SAS, SATA, SCSI, NVMe** (USB works on standalone servers but isn't recommended). **iSCSI and Fibre Channel LUNs and hardware-RAID volumes aren't supported** for pooling.",
@@ -167,9 +179,37 @@ Get-StoragePool ; Get-VirtualDisk ; Repair-VirtualDisk VD1 ; Get-StorageJob""", 
         ["Thin vs fixed provisioning?", "Thin allocates on write (efficient, can over-commit, so monitor free pool space). Fixed reserves everything now (predictable, needed for tiering)."],
         ["What is a hot spare?", "A pool disk held in reserve that Storage Spaces uses automatically to rebuild after a disk fails."],
     ], title="Storage pool lab: Questions & Answers")
+    s.box("trouble", [
+        "**Disks never appear in Primordial:** they were initialized, or they are under 4 GB, or they are iSCSI/FC LUNs. `Clear-Disk` or `diskpart` → `clean`, and leave them offline.",
+        "**Three-way mirror wizard refuses the layout:** a standalone pool needs **5** disks, not 3. The lab adds 5 × 10 GB SCSI disks to Svr7.",
+        "**iSCSI initiator stays on Reconnecting:** wrong IQN on the target's access list, CHAP secret mismatch (mutual CHAP needs the secret on both sides), or the initiator service is not running. Target port is **TCP 3260**. Then Online → Initialize → format on the client, or the LUN stays RAW.",
+        "**Two servers writing one iSCSI LUN:** NTFS corrupts unless they are a cluster using CSV. File sharing belongs on SMB, not on a shared LUN.",
+    ])
 
     # ---------------- SG-24 ----------------
-    s.h2("SG-24  Block-level vs file-level storage (DAS / NAS / SAN)")
+    s.h2("SG-24  Enterprise storage: advantages, disadvantages, and S2D")
+    s.p("The guide's \"enterprise storage solutions\" are the shared designs that replace a pile of disks inside one server: **NAS, SAN, and Storage Spaces Direct**. DAS is the baseline you are comparing them with.")
+    s.table(["Solution", "Advantage", "Disadvantage"], [
+        ["**DAS** (disks in or cabled to one server)", "Cheap, simple, low latency, no network storage skill required", "**Cannot be shared.** Spare capacity is stranded on that server. The server is a single point of failure."],
+        ["**NAS** (file-level appliance, SMB/NFS)", "Easy to share with many users, cheaper than a SAN, the appliance owns permissions and snapshots", "Uses the LAN. Too slow and unsupported for SQL Server and Exchange databases. The file system is the NAS vendor's, not yours."],
+        ["**SAN** (block network, Fibre Channel or iSCSI)", "High performance, many servers share the array, clustering, boot from SAN, you choose NTFS/ReFS/VMFS", "**Expensive** switches, HBAs and skills. You still manage LUNs, RAID, paths (MPIO) and zoning."],
+        ["**S2D** (Storage Spaces Direct)", "Software-defined: the **local disks of the cluster** become one pool. **No SAN.** Add a node to grow. Datacenter feature used for Hyper-V HCI and Scale-Out File Server.", "Needs **Datacenter**, a failover cluster, certified hardware, and fast NICs (**RDMA / SMB Direct** recommended, 10 GbE+). More complex than one server with a storage pool."],
+    ], widths=(1.7, 2.7, 3.1), size=8)
+    s.h3("Storage Spaces Direct (S2D) — the facts to memorize")
+    s.bullets([
+        "**What it is:** Storage Spaces running across a **failover cluster**, pooling the **internal** SAS, SATA and NVMe disks of each node. It is **not** a storage pool of iSCSI or Fibre Channel LUNs (those are unsupported as S2D capacity disks, same rule as standalone Storage Spaces).",
+        "**Edition:** Datacenter only (Standard cannot enable S2D). Windows Server 2016 introduced it; 2019 raised the pool toward **4 PB**.",
+        "**Scale:** **2 to 16** servers. Two nodes can do a **two-way mirror** and need a witness. **Three-way mirror** needs at least 3 fault domains. **Dual parity** and **mirror-accelerated parity** need **4 or more** servers.",
+        "**Two ways to use it:** **hyper-converged** (Hyper-V and the disks on the same nodes) or **converged / disaggregated** (one S2D cluster is a Scale-Out File Server; Hyper-V hosts mount the shares over SMB 3).",
+        "**Cache:** the fastest media (NVMe or SSD) is used automatically as a cache in front of HDDs. Volumes live on **Cluster Shared Volumes**. **ReFS** is the usual file system because it repairs with the mirror or parity.",
+        "**Enable:** install Failover Clustering and File Server, validate the cluster, create the cluster, then `Enable-ClusterStorageSpacesDirect`. Create the volume in Failover Cluster Manager or with `New-Volume`.",
+    ])
+    s.box("trap", [
+        "A **storage pool on one server (SG-22, the lab on Svr7)** is Storage Spaces. **S2D** is the clustered, multi-server version and is Datacenter-only. The lab does not build S2D.",
+        "S2D's advantage over a SAN is **no shared storage fabric**. Its disadvantage is license, network and hardware cost.",
+    ])
+
+    s.h2("SG-25  Block-level vs file-level storage (DAS / NAS / SAN)")
     s.table(["", "Block-level storage", "File-level storage"], [
         ["Presented as", "Raw volumes or **LUNs**; the server sees a local disk, formats it with its own file system (NTFS/ReFS/VMFS) and manages files itself", "A **share** of files and folders; the storage device owns the file system"],
         ["Protocols", "**iSCSI** (TCP 3260), **Fibre Channel**, FCoE, SAS", "**SMB/CIFS** (TCP 445), **NFS** (2049)"],
@@ -232,7 +272,7 @@ Get-Disk | Where PartitionStyle -eq RAW | Initialize-Disk -PartitionStyle GPT -P
     ], title="iSCSI lab: Questions & Answers")
 
     # ---------------- SG-25 ----------------
-    s.h2("SG-25  RAID 0 / 1 / 5 (and 6, 10)")
+    s.h2("SG-26  RAID 0 / 1 / 5 (and 6, 10)")
     s.table(["RAID", "Technique", "Min disks", "Fault tolerance", "Usable capacity", "Performance", "Use"], [
         ["**0**", "**Striping**, no parity", "2", "**None**: one failure loses everything", "100% (n × size)", "Fastest read and write", "Temp, scratch, video editing"],
         ["**1**", "**Mirroring**", "2", "1 disk", "**50%**", "Good read, normal write", "OS / boot volumes, small critical data"],
@@ -268,6 +308,6 @@ exit""")
         ["What is a file system?", "The structure and rules an OS uses to name, store, find and secure files on a volume (FAT32, exFAT, NTFS, ReFS, ext4, XFS)."],
         ["Basic vs dynamic disk?", "Basic = partitions, the standard and recommended choice. Dynamic = LDM volumes (spanned, striped, mirrored, RAID 5), now deprecated in favour of Storage Spaces."],
         ["Storage pool vs storage space?", "A pool is the collection of physical disks. A storage space (virtual disk) is a logical disk carved from the pool with its own resiliency and provisioning."],
-        ["File vs block storage?", "See SG-24: file = shares over SMB/NFS (NAS); block = raw LUNs over iSCSI/FC (SAN), formatted by the host."],
+        ["File vs block storage?", "See SG-25: file = shares over SMB/NFS (NAS); block = raw LUNs over iSCSI/FC (SAN), formatted by the host. S2D can present either CSV volumes to Hyper-V or SMB shares from a Scale-Out File Server."],
         ["Thin vs thick vs fixed provisioning?", "Thin: allocate on write, can over-commit. **Thick / fixed**: all space reserved at creation (VMware *thick lazy-zeroed* zeroes blocks on first write; *eager-zeroed* zeroes everything up front, which is needed for FT/clustering). Hyper-V equivalents: dynamic VHDX vs fixed VHDX."],
     ], title=None)

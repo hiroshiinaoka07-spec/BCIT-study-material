@@ -154,7 +154,7 @@ aws s3 ls s3://my-unique-bucket-name                      # list
 - **Access points**: multiple entry points into one file system, each with its **own root directory** and enforced **POSIX user/group permissions**. Use them to isolate different apps sharing one EFS.
 - **Regional** file system: data stored **across multiple AZs**, **11 nines durability**, up to **99.99% availability**; throughput and IOPS **scale automatically**.
 
-> **Not covered in the notes yet:** the chapter intro also lists **FSx** (shared file storage), **Storage Gateway** (bridges on-prem and cloud) and **AWS Backup** (data protection), but `chapter10-week7` stops in the middle of the EFS section. Add the rest of the chapter to the notes before the exam.
+> **Reading scope:** the chapter intro also names **FSx** (shared file storage), **Storage Gateway** (bridges on-prem and cloud data) and **AWS Backup** (data protection), but `README.md` only assigns the **Overview, S3, EBS and EFS** sections. Know what those three services are for at the one-line level above; the assigned material ends with EFS.
 
 ---
 
@@ -297,6 +297,19 @@ aws s3 sync "s3://$BUCKET_NAME/backups/" "$destination_dir" --region "$AWS_REGIO
 `delete-bucket` is already complete: confirms by retyping the name, then `aws s3 rb "s3://$BUCKET_NAME" --force` (empties and deletes) and removes local `bucket_info`.
 
 **Deliverable:** your own Sourcehut repo of the completed scripts, submitted on D2L.
+
+### 9. More details from `chapter10-week7`
+
+- **Scale of the data problem:** 175 ZB is about **one billion terabytes**, up from 33 ZB in 2018, and nearly half will live in the cloud.
+- **S3 SLA:** S3 Standard's 99.99% availability is backed by a **service-level agreement**, a contract between provider and customer that sets the level of service.
+- **Single-AZ classes:** the chapter says One Zone-IA and Express One Zone **reduce redundancy and give lower durability** than multi-AZ classes, so pick a class by durability, availability **and** cost. (A later paragraph says One Zone-IA keeps "the same high durability". If an exam question asks about this, the safe answer is **no cross-AZ redundancy** and **99.5% availability**.)
+- **S3 Standard-IA** keeps **11 nines** and multi-AZ storage; the trade-offs are **99.9%** availability and **retrieval fees**. Good for backups, disaster recovery and older datasets.
+- **Intelligent-Tiering** has **five** tiers (Frequent, Infrequent, Archive Instant, Archive, Deep Archive). The **last two need opt-in**. It keeps Standard's multi-AZ durability and millisecond latency.
+- **Express One Zone** suits real-time analytics, ML training and tightly coupled workloads near compute in **AWS Local Zones or Outposts**.
+- **Transfer Acceleration** uses **CloudFront edge locations**, and helps **globally distributed teams** move large files over long distances.
+- **Bucket creation:** the chapter's console walkthrough labels the versioning step **"Public versioning" → Disable** (no object versions kept). Object ownership should be **"Bucket owner enforced"** (ACLs disabled), and you should **block all public access**.
+- **EBS:** AFRs of 0.1–0.2% apply to **standard** EBS volumes. Different volume types trade cost, throughput and availability.
+- **EFS POSIX:** POSIX (Portable Operating System Interface) is a **set of standards for compatibility between operating systems**, which is how access points enforce user and group permissions.
 
 ---
 

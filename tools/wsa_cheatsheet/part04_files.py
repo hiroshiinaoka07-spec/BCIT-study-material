@@ -1,19 +1,19 @@
-"""Part 4: Sharing (SG-17), Nano Server (SG-18, SG-19), NTFS permissions (SG-20, SG-21)."""
+"""Part 4: Sharing (SG-16), djoin (SG-17), NTFS (SG-19, SG-20). Nano Server is extra."""
 
 
 def part4(s):
-    s.part("PART 4 — FILE SHARING, NANO SERVER AND NTFS PERMISSIONS (SG-17 to SG-21)")
+    s.part("PART 4 — FILE SHARING, OFFLINE DOMAIN JOIN AND NTFS (SG-16, SG-17, SG-19, SG-20)")
     s.src("Share Permission handout (dnsstuff + Lepide articles); Share Permission lab diagram (Faculty/Students, Svr1/Svr6/Client1); share-permission lab video; Server Storage slides (SMB/NFS, share profiles, SMB cmdlets); Module 2A slides (Nano Server mentions); AD DS Issues slides (djoin).")
 
     # ---------------- SG-17 ----------------
-    s.h2("SG-17  How to share a folder (Windows Server 2016 / 2019 / 2022)")
+    s.h2("SG-16  How to share a folder on Windows Server")
     s.h3("Method 1: Server Manager → File and Storage Services (lab method)")
     s.steps([
         "Server Manager → **File and Storage Services** → **Shares** → TASKS → **New Share…** (the File Server role service must be installed).",
         "Choose a **profile**: **SMB Share – Quick** (basic Windows share), **SMB Share – Advanced** (adds folder owners and *access-denied assistance*, data classification and **quotas**; needs FSRM), **SMB Share – Applications** (settings for Hyper-V or SQL over SMB), **NFS Share – Quick / Advanced** (for **Linux/UNIX** clients).",
         "Pick the server and a volume or custom path (lab: `D:\\Shares\\Faculty` on **CA-VAN-SVR6**), then the share name (the UNC path shows as `\\\\ca-van-svr6\\Faculty`).",
         "Other settings: **Enable access-based enumeration (ABE)**, allow caching (offline files), **encrypt data access** (SMB 3 encryption), continuous availability (clusters).",
-        "**Specify permissions** → Customize permissions → **Disable inheritance** → *Remove all inherited permissions* → add the right groups (see SG-21) → set the **Share** tab permissions → Create.",
+        "**Specify permissions** → Customize permissions → **Disable inheritance** → *Remove all inherited permissions* → add the right groups (see SG-20) → set the **Share** tab permissions → Create.",
     ])
     s.h3("Other methods")
     s.table(["Method", "How"], [
@@ -49,9 +49,31 @@ New-PSDrive -Name F -PSProvider FileSystem -Root \\\\ca-van-svr6\\Faculty -Persi
     ])
 
     # ---------------- SG-18 ----------------
-    s.h2("SG-18  Nano Server: what, benefits, services, djoin, scenarios")
+    s.h2("SG-17  Offline domain join (djoin.exe) and when you need it")
+    s.p("**Offline domain join** pre-creates the computer account on a machine that **can** reach a DC, writes the secret into a **blob file**, and lets the target consume that blob later **with no DC on the network**. The updated study guide asks for the command and the scenario, not for Nano Server itself.")
+    s.code("""REM 1) On a domain-joined machine, as someone allowed to create computer accounts:
+djoin.exe /provision /domain adatum.com /machine Nano1 /savefile C:\\odjblob
+REM    creates CN=Nano1 (Computers container, or /machineou "OU=Servers,DC=adatum,DC=com")
+
+REM 2) Copy C:\\odjblob to the target (USB, image, or Copy-Item -ToSession).
+
+REM 3) On the target, even with no DC reachable:
+djoin /requestodj /loadfile C:\\odjblob /windowspath %windir% /localos
+shutdown /r /t 5""", title="Offline domain join")
+    s.table(["Scenario that needs djoin", "Why an online join will not work"], [
+        ["Image / VDI / mass deployment", "Hundreds of machines are built where no DC is reachable. The blob goes in the image or `unattend.xml`."],
+        ["Branch or isolated build network", "The server is staged off-site, then shipped. It joins on first boot from the blob."],
+        ["Nano Server or Server Core with no UI", "There is no \"join this domain\" dialog. `djoin`, or `New-NanoServerImage -DomainBlobPath`, is the join."],
+        ["DirectAccess client", "`djoin /provision … /reuse /policynames` packages the DirectAccess GPO so the client can reach the corp network from the Internet before a normal join would work."],
+    ], widths=(2.4, 5.1))
+    s.box("trap", [
+        "The blob is a **password for that one computer account**. Treat it like a secret, use it once, and do not reuse it for a second machine unless you passed `/reuse`.",
+        "An online join (`Add-Computer`, System Properties) is still the normal lab method. Use djoin only when the target **cannot talk to a DC at join time**.",
+    ])
+
+    s.h2("Extra  Nano Server (removed from the Nov 28 study guide)")
     s.tag("supp", "The course slides only mention Nano Server in passing: \"headless configuration\", \"Group Policy not supported on Nano Server\", \"Nano Server (DHCP x)\", \"Linux Containers on Windows (Nano image)\", and DNS on Nano.")
-    s.p("**Nano Server** (introduced in Windows Server 2016) is a stripped-down, **headless**, 64-bit-only install option with **no GUI, no local logon and no Remote Desktop**. It's even smaller than Server Core and is managed **only remotely**. Since version 1709, Microsoft supports Nano Server **only as a container base image** (`mcr.microsoft.com/windows/nanoserver`), so new infrastructure roles should use Server Core. The exam asks about the original 2016 design.")
+    s.p("**Nano Server** (2016) is a headless install even smaller than Server Core: no GUI, no local logon, no RDP, managed only remotely. Since version 1709 it is supported **only as a container base image**. It is **not a numbered item** on the November 28 guide. If a question still asks for the smallest install that can be a DC, DNS infrastructure host, or DHCP server on 2019/2022/2025, the answer is **Server Core**, not Nano.")
     s.table(["Benefit", "Detail"], [
         ["Tiny footprint", "VHD about 400–500 MB (roughly 93% smaller than Desktop Experience); boots in seconds; uses very little RAM."],
         ["Fewer patches and reboots", "Microsoft quoted about 92% fewer critical bulletins and 80% fewer reboots."],
@@ -68,28 +90,8 @@ New-PSDrive -Name F -PSProvider FileSystem -Root \\\\ca-van-svr6\\Faculty -Persi
         "**Nano Server Recovery Console:** a text console on the local screen for emergency network, firewall and WinRM settings.",
         "Because Nano isn't domain-joined at build time, add it to TrustedHosts first: `Set-Item WSMan:\\localhost\\Client\\TrustedHosts \"192.168.239.30\" -Force`.",
     ])
-    s.h3("Offline domain join with djoin.exe")
-    s.p("**Why:** Nano has no join dialog, and the image is usually built (or the machine deployed) while it **can't reach a DC**. Offline domain join pre-creates the computer account and packages the secret into a **blob file** that the target consumes later.")
-    s.code("""REM 1) On a domain-joined machine (run as a user allowed to create computer accounts):
-djoin.exe /provision /domain adatum.com /machine Nano1 /savefile C:\\odjblob
-REM    -> creates CN=Nano1 in AD (Computers container, or /machineou "OU=Servers,DC=adatum,DC=com")
-
-REM 2) Copy the blob to the Nano Server:
-$s = New-PSSession -ComputerName 192.168.239.30 -Credential ~\\Administrator
-Copy-Item C:\\odjblob -Destination C:\\ -ToSession $s
-
-REM 3) On the Nano Server (remote session):
-djoin /requestodj /loadfile C:\\odjblob /windowspath %windir% /localos
-shutdown /r /t 5          (or Restart-Computer)""", title="Offline domain join (Nano Server)")
-    s.table(["Scenario needing djoin", "Why"], [
-        ["Nano Server", "No interactive join UI. Join through `djoin` or by injecting the blob with `New-NanoServerImage -DomainBlobPath`."],
-        ["Mass deployment / imaging", "Join hundreds of VMs or VDI images without a DC connection at first boot (blob in `unattend.xml`)."],
-        ["Branch office / isolated build network", "The machine is built where no DC is reachable, then shipped."],
-        ["DirectAccess / remote clients", "`djoin /provision … /reuse /policynames` packages the DirectAccess GPO so the client can connect from the Internet."],
-    ], widths=(2.3, 5.2))
-
-    # ---------------- SG-19 ----------------
-    s.h2("SG-19  How to create and deploy a Nano Server")
+    s.p("Nano still uses the same blob: `New-NanoServerImage -DomainBlobPath C:\\odjblob` (SG-17).", size=9)
+    s.h2("Extra  How a Nano Server image used to be built")
     s.tag("supp")
     s.steps([
         "Copy the **NanoServerImageGenerator** folder from the Windows Server **2016** media (`D:\\NanoServer\\NanoServerImageGenerator`) to `C:\\Nano`.",
@@ -113,7 +115,7 @@ shutdown /r /t 5          (or Restart-Computer)""", title="Offline domain join (
     ])
 
     # ---------------- SG-20 ----------------
-    s.h2("SG-20  NTFS basic permissions compared (Full Control vs Modify, etc.)")
+    s.h2("SG-19  NTFS basic permissions compared (Full Control vs Modify, etc.)")
     s.p("NTFS permissions are stored in each file's or folder's **ACL** (made up of ACEs). They **apply to local and network access** and are set on the **Security** tab. Each can be **Allow** or **Deny**.")
     s.table(["Basic permission", "What the user can do", "Compared with the one above it"], [
         ["**Full Control**", "Everything in Modify **plus Change Permissions, Take Ownership and Delete Subfolders and Files** (even without delete rights on those files).", "—"],
@@ -171,7 +173,7 @@ shutdown /r /t 5          (or Restart-Computer)""", title="Offline domain join (
     s.tag("extra", "Copy and move rules, and the Deny precedence detail.")
 
     # ---------------- SG-21 ----------------
-    s.h2("SG-21  Assigning appropriate permissions (lab walkthrough + best practice)")
+    s.h2("SG-20  Assigning permissions (Week 7 share lab) and IGDLA in practice")
     s.h3("Share-permission lab (Faculty / Students on CA-VAN-SVR6)")
     s.steps([
         "In ADUC create **domain local** groups **Faculty** (member F1) and **Students** (members S1, S2), following IGDLA.",
@@ -189,6 +191,12 @@ shutdown /r /t 5          (or Restart-Computer)""", title="Offline domain join (
         ["Which share profile for Linux clients?", "**NFS Share – Quick** (Server for NFS role service)."],
         ["What does access-denied assistance (SMB Advanced) do?", "When access is denied, users see a custom message and can e-mail the folder owner for access (needs FSRM)."],
         ["How can a user check what access they actually have?", "Folder Properties → Security → Advanced → **Effective Access** tab → select the user → View effective access."],
+    ])
+    s.box("trouble", [
+        "**Students see each other's folders:** access-based enumeration is off, or NTFS still has an inherited Users: Read entry. Disable inheritance, remove inherited ACEs, grant S1 Modify on Student1 only, and set the share to `FolderEnumerationMode AccessBased`.",
+        "**Faculty can change the ACL:** they were given Full Control. Full Control includes Change permissions and Take ownership. Faculty should have **Modify**.",
+        "**Share says Change but the user still cannot write:** NTFS is more restrictive (Read). The **most restrictive of share and NTFS** wins over the network. Fix the NTFS ACE.",
+        "**Access denied after you just added the user to the group:** group membership is in the logon token. The user must **log off and back on**.",
     ])
     s.h3("Best practices (handout)")
     s.bullets([

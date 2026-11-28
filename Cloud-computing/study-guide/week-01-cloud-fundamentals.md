@@ -106,6 +106,43 @@ You also need:
 
 The course region is **`us-west-2`**. Later weeks use the AWS console, the AWS CLI + Bash, then a little IaC with **Terraform / OpenTofu**.
 
+### 8. More details from `wk01.md` and `linux-environment.md`
+
+**Why organizations use cloud computing** — know what each of the four reasons means:
+
+| Reason | What `wk01.md` says |
+| ------ | ------------------- |
+| **Flexibility** | Users can access services from almost anywhere, and providers offer **suites of services that integrate well** with each other |
+| **Security** | Providers have **exceptional teams working specifically on security** |
+| **Efficiency** | **New resources can be created quickly**, so teams can experiment and push updates quickly |
+| **Cost** | Depending on the organization's needs, often **lower than maintaining your own hardware** |
+
+**How cloud computing works:** sharing **on-demand resources**, usually with **consumption-based pricing** (pay for what you use). Pricing models **vary significantly between services**.
+
+**Storage**, in full: persistent data on cloud infrastructure, often **reachable from devices on the internet**, and **scalable** (you can expand its size, region and availability).
+
+**Private cloud** is also called the **internal** or **corporate** cloud. All resources are **isolated and controlled by one organization** and provisioned on demand through a **self-service portal**.
+
+**Multitenancy, the extra detail:** cloud services keep **information about each tenant** — identity, configuration, permissions, subscription and resource limits — and use it to provide tenant-specific features and enforce access policies.
+
+**IaC, the extra detail:** manual infrastructure management is **time-consuming and error-prone**, especially at scale. IaC defines the **desired state without listing every step**, and organizations use it to **control costs, reduce risks, and respond quickly** to new opportunities. (Weeks 10–11 put this into practice with OpenTofu.)
+
+**Why AWS for this course:** AWS is the **largest cloud provider**, much of what you learn carries over to other providers, and its services cover a wide range of business needs (compute, networking, storage).
+
+**Linux environment extras:**
+
+- You're **responsible for maintaining** your Linux environment. **Update it regularly** during the term.
+- If you already run Linux and want to isolate course work, use **`distrobox`** (see the CIT distrobox resources linked in the notes).
+- WSL has **two reasons** to stay out of the Windows file system: (1) **permission errors** (the important one), and (2) WSL **performs better** on its own file system.
+- You can also **configure WSL to start in your WSL home directory** instead of typing `cd` each time.
+
+**Course policies** (`wk01.md`):
+
+- **Office hours:** book **at least 24 hours in advance by email**. Usual times: Tue 11:30–12:30, Thu 11:30–13:10, Fri 11:30–13:10.
+- **No photos or recordings in class** without permission. Anything on screen is usually shared with you, and test, exam and quiz questions may never be photographed.
+- **Leave AI glasses at home.**
+- The **test** happens during regular class time (Week 6).
+
 ---
 
 ## Repository Tour
@@ -114,8 +151,7 @@ The course region is **`us-west-2`**. Later weeks use the AWS console, the AWS C
 | ---- | ---------------- |
 | `README.md` | The week-by-week reading schedule (flipped material) for the whole term |
 | `wk01.md` | Course evaluation (Participation 15%, Test 15%, Midterm 30%, Final 40%), AWS + Sourcehut accounts, cloud definitions, deployment/service models, regions & AZs, IaC |
-| `linux-environment.md` | The three ways to set up Linux, the WSL `/mnt/c` warning, optional systemd |
-| `README.md` | Full-term flipped/lab schedule, including GitLab lab links from Week 7 onward |
+| `linux-environment.md` | The three ways to set up Linux, `distrobox`, the WSL `/mnt/c` warning and its two reasons, optional systemd |
 
 ---
 
