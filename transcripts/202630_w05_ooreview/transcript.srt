@@ -1,0 +1,899 @@
+1
+00:00:00,930 --> 00:00:04,130
+In this video, we're going to review basic object orientation in Python,
+
+2
+00:00:04,930 --> 00:00:09,330
+which hopefully is pure review for you. We're not going to do anything too fancy here.
+
+3
+00:00:09,330 --> 00:00:11,330
+I hope you like the object oriented googly eyes.
+
+4
+00:00:12,930 --> 00:00:17,970
+Also in this video, we'll look at how to make memory diagrams of object oriented things of
+
+5
+00:00:17,970 --> 00:00:23,410
+instances. Uh, that is hopefully not where I expect that's not review. I don't know about
+
+6
+00:00:23,410 --> 00:00:28,610
+hopefully if it is review, that's fine. Uh, sorry. Um, what my suggestion is that you watch this
+
+7
+00:00:28,610 --> 00:00:34,770
+video at least twice, once focusing on making sure you're comfortable with all the O O code you see.
+
+8
+00:00:35,730 --> 00:00:41,970
+And if you're not comfortable with all that, that's, uh, as with all of the review of prior
+
+9
+00:00:41,970 --> 00:00:45,330
+programming courses, that's a problem. That's your responsibility to make sure you get that taken
+
+10
+00:00:45,330 --> 00:00:51,890
+care of. And then I would watch it through again, focusing instead on the diagram side. Um, but
+
+11
+00:00:51,890 --> 00:00:59,090
+you know, do it. I like with that said, let's get started. I'm actually going to depend on Python
+
+12
+00:00:59,090 --> 00:01:00,330
+tutor to do most of my work for you. Uh, I'm going to go ahead and do that. I'm going to go ahead
+
+13
+00:01:00,330 --> 00:01:00,350
+and do that. I'm going to go ahead and do that. I'm going to go ahead and do that. I'm going to
+
+14
+00:01:00,350 --> 00:01:01,230
+go ahead and do that. I'm going to go ahead and do that. I'm going to go ahead and do that. And I
+
+15
+00:01:01,230 --> 00:01:07,950
+encourage you to, um, use Python tutor to check your work. So I can make a class in Python quite
+
+16
+00:01:07,950 --> 00:01:17,820
+easily. Um, that's all there is to that, but of course this is kind of useless, but I mean,
+
+17
+00:01:17,820 --> 00:01:21,980
+useless or not, I can, uh, instantiate it, make individual objects that are instances of this
+
+18
+00:01:21,980 --> 00:01:27,020
+class. I can try to talk and type at the same time, but mostly that does not work out. Oh,
+
+19
+00:01:27,020 --> 00:01:33,220
+it's working so far, but it failed pretty badly in previous takes. So I can make some
+
+20
+00:01:33,220 --> 00:01:36,900
+instances of that class, even though they're not really good for anything right now. And then
+
+21
+00:01:36,900 --> 00:01:41,860
+if I run that code, you see what we get here, right? So you can see that Python tutor is happy
+
+22
+00:01:41,860 --> 00:01:52,080
+to, um, Whoa. Uh, I did not know I could do that. We're all learning something here together. Um,
+
+23
+00:01:53,120 --> 00:01:57,760
+Python tutor is visualizing those instances and that's what we would expect. Python tutor is also
+
+24
+00:01:58,480 --> 00:02:03,760
+got this thing for this class object up here. We don't care about this. I can't figure out how to
+
+25
+00:02:03,760 --> 00:02:05,040
+turn this off in Python tutor. I can't figure out how to turn this off in Python tutor. I can't
+
+26
+00:02:05,040 --> 00:02:06,840
+figure out how to turn this off in Python tutor. I mean, it is a real thing. It's not like Python
+
+27
+00:02:06,840 --> 00:02:10,200
+tutor is just imagining this, but we don't care. We do care about all the rest of it.
+
+28
+00:02:14,900 --> 00:02:23,030
+Okay. In pretty much any class, I'm going to want a init method, which could just pass,
+
+29
+00:02:25,990 --> 00:02:37,110
+but to prove that we are doing something here, we will just pastry. Uh, this is just to prove the
+
+30
+00:02:37,110 --> 00:02:41,030
+init's actually running. It's uh, thank you. This is just to prove the init's actually running. It
+
+31
+00:02:41,030 --> 00:02:44,550
+doesn't actually do anything useful. And you can see that every time I make a pastry, I'm printing
+
+32
+00:02:44,550 --> 00:02:52,480
+the thing in the init. Now, normally the reason you have an init is so that you can set some
+
+33
+00:02:52,480 --> 00:03:00,320
+instance properties. Um, and a name is a nice traditional thing for a demo, you know, uh, not
+
+34
+00:03:00,320 --> 00:03:04,720
+necessarily for real classes, but for demo classes. So I'm going to have a parameter called
+
+35
+00:03:04,720 --> 00:03:26,410
+name and I'm going to set that and then let me see. Um, okay. Oh, and so let's run this code.
+
+36
+00:03:26,410 --> 00:03:27,770
+Did I do that correctly? Yeah, I think so.
+
+37
+00:03:27,770 --> 00:03:28,330
+Okay.
+
+38
+00:03:28,330 --> 00:03:28,770
+Okay.
+
+39
+00:03:28,770 --> 00:03:29,370
+Okay.
+
+40
+00:03:29,370 --> 00:03:29,810
+Okay.
+
+41
+00:03:29,810 --> 00:03:32,730
+So you can see that right now. And so this is where we are sort of learning our first thing
+
+42
+00:03:32,730 --> 00:03:37,290
+about the diagram. You'll see that by the way, that the class object is getting more stuff in it
+
+43
+00:03:37,290 --> 00:03:42,650
+and we still don't care. But what we do care about is that we have three variables as we would expect
+
+44
+00:03:42,650 --> 00:03:50,570
+and they each reference an instance, right? And notice that each instance is kind of a, uh, a box
+
+45
+00:03:52,090 --> 00:03:58,570
+with a sub box inside it with the name of the property and the value of the property, right?
+
+46
+00:03:58,570 --> 00:03:59,770
+And we'll see more of that as we go along.
+
+47
+00:03:59,810 --> 00:04:06,690
+Um, but this is, this is the main diagram side of this video. Like we just, we just did the whole diagram side.
+
+48
+00:04:06,690 --> 00:04:11,170
+That's not exactly true, but it's kind of close. So that's pretty easy.
+
+49
+00:04:11,170 --> 00:04:17,050
+Okay. So let's make another method. And so this is another thing you need to know how to do right, is make methods.
+
+50
+00:04:17,050 --> 00:04:22,610
+You need to know how to make a class and you need to know how to make an init method. You know how to know how to make any other method.
+
+51
+00:04:22,610 --> 00:04:36,210
+Um, okay. So that didn't get called, but I can.
+
+52
+00:04:36,210 --> 00:04:40,950
+and go down here and go d.eat, d.eat.
+
+53
+00:04:40,950 --> 00:04:47,490
+And maybe I'll slip in a c.eat in there.
+
+54
+00:04:47,490 --> 00:04:48,890
+Chomp, chomp, chomp.
+
+55
+00:04:48,890 --> 00:04:52,880
+Right, so every time I eat something, I say chomp.
+
+56
+00:04:52,880 --> 00:04:56,420
+But that hasn't really made our memory diagram
+
+57
+00:04:56,420 --> 00:04:58,780
+any more interesting except that it showed some output.
+
+58
+00:04:58,780 --> 00:05:02,790
+So let's make it more interesting.
+
+59
+00:05:02,790 --> 00:05:04,090
+We're gonna go back here
+
+60
+00:05:04,090 --> 00:05:07,010
+and we're going to modify something in the eat,
+
+61
+00:05:07,010 --> 00:05:08,330
+but actually to be able to modify something,
+
+62
+00:05:08,330 --> 00:05:10,210
+it's generally best to create it in the internet.
+
+63
+00:05:10,210 --> 00:05:11,510
+You don't technically have to,
+
+64
+00:05:11,510 --> 00:05:14,010
+but you should always do this generally.
+
+65
+00:05:14,010 --> 00:05:15,890
+Maybe not always, always, but.
+
+66
+00:05:18,880 --> 00:05:21,740
+So let's just say eat count zero,
+
+67
+00:05:21,740 --> 00:05:25,740
+and then we're gonna say eat count plus equals one, right?
+
+68
+00:05:28,320 --> 00:05:33,320
+And then let's, well, one little thing at a time.
+
+69
+00:05:34,280 --> 00:05:38,280
+So what happens when, yes, okay.
+
+70
+00:05:38,280 --> 00:05:39,980
+We'll look at that in the future.
+
+71
+00:05:39,980 --> 00:05:42,120
+You can identify for yourself the mistake I made
+
+72
+00:05:42,120 --> 00:05:43,340
+and then I will bring it up again later.
+
+73
+00:05:43,340 --> 00:05:47,780
+Okay, and now you can see that
+
+74
+00:05:47,780 --> 00:05:50,020
+because I have a new property,
+
+75
+00:05:51,160 --> 00:05:55,040
+all of my object visualizations here are larger.
+
+76
+00:05:55,040 --> 00:05:56,820
+The order of names is not important.
+
+77
+00:05:56,820 --> 00:05:59,540
+I don't know if it's just doing alphabetical or what,
+
+78
+00:05:59,540 --> 00:06:01,160
+but the order does not matter.
+
+79
+00:06:01,160 --> 00:06:05,400
+But what matters is that we are seeing that on this instance
+
+80
+00:06:05,400 --> 00:06:07,900
+with this name, we have this eat count value, right?
+
+81
+00:06:07,900 --> 00:06:10,220
+The eat count is at one for cannoli.
+
+82
+00:06:10,220 --> 00:06:14,220
+It's at two for Danish and it's at zero for eclair, right?
+
+83
+00:06:14,220 --> 00:06:15,540
+And this is important.
+
+84
+00:06:15,780 --> 00:06:19,040
+So we can see that we've got these little bundles
+
+85
+00:06:19,040 --> 00:06:20,880
+of properties and that's what an instance is,
+
+86
+00:06:20,880 --> 00:06:24,720
+is it's a little bundle of properties.
+
+87
+00:06:24,720 --> 00:06:26,780
+And actually I'm mostly just jumping to the end here,
+
+88
+00:06:26,780 --> 00:06:29,240
+but let's actually go forward through it.
+
+89
+00:06:31,560 --> 00:06:32,420
+Where do I wanna be?
+
+90
+00:06:33,400 --> 00:06:35,460
+Yeah, I wanna skip all that creation, sorry.
+
+91
+00:06:35,460 --> 00:06:36,580
+Do, do, do, do, do.
+
+92
+00:06:37,740 --> 00:06:40,200
+Okay, so we just created our three instances
+
+93
+00:06:40,200 --> 00:06:42,460
+and you can see that each of their eat counts is one, right?
+
+94
+00:06:42,460 --> 00:06:50,950
+And then when I execute line 15 and it does d.eat,
+
+95
+00:06:50,950 --> 00:06:53,330
+you can see that the eat count goes up by one, right?
+
+96
+00:06:53,330 --> 00:06:57,390
+And then when I do c.eat,
+
+97
+00:06:57,390 --> 00:06:59,070
+the cannoli eat count goes up by one
+
+98
+00:06:59,070 --> 00:07:00,710
+and then I do d.eat again
+
+99
+00:07:00,710 --> 00:07:03,950
+and the Danish's eat count goes up by one again.
+
+100
+00:07:03,950 --> 00:07:09,260
+Okay, that's all probably pretty straightforward, I hope so.
+
+101
+00:07:09,260 --> 00:07:12,860
+And just to make sure that we know that this is,
+
+102
+00:07:13,740 --> 00:07:16,320
+you know, affecting behavior, let's see if I can,
+
+103
+00:07:31,790 --> 00:07:33,190
+let's see if I got that right.
+
+104
+00:07:33,190 --> 00:07:37,030
+I had to practice my F strings before I started this video
+
+105
+00:07:37,030 --> 00:07:39,490
+because I haven't written a lot of code
+
+106
+00:07:39,490 --> 00:07:40,510
+since they introduced F strings,
+
+107
+00:07:40,510 --> 00:07:42,050
+even though that was like 10 years ago,
+
+108
+00:07:42,050 --> 00:07:43,450
+a lot of Python code, I mean.
+
+109
+00:07:44,630 --> 00:07:48,150
+Okay, so clearly we're able to read those values
+
+110
+00:07:48,150 --> 00:07:51,650
+into this print statement,
+
+111
+00:07:52,570 --> 00:07:53,770
+but I mean, you can see that they're here in memory,
+
+112
+00:07:53,770 --> 00:07:55,370
+so that's no big surprise.
+
+113
+00:07:56,330 --> 00:08:03,820
+Okay, and so far all of my properties have been single values
+
+114
+00:08:05,680 --> 00:08:09,480
+either an integer for this one or a string for this one.
+
+115
+00:08:09,480 --> 00:08:10,740
+And I just want to show you that
+
+116
+00:08:10,740 --> 00:08:12,540
+we don't have to stick to that stuff.
+
+117
+00:08:15,820 --> 00:08:17,120
+And so we're gonna do this thing here.
+
+118
+00:08:17,120 --> 00:08:27,550
+We're gonna add, can't talk in code
+
+119
+00:08:27,550 --> 00:08:28,570
+at the same time very well.
+
+120
+00:08:28,570 --> 00:08:33,570
+We're gonna add another method that modifies a list property
+
+121
+00:08:35,550 --> 00:08:37,870
+which hopefully you know is no big deal.
+
+122
+00:08:37,870 --> 00:08:42,560
+Hopefully you already know that from your object orientation.
+
+123
+00:08:42,560 --> 00:08:43,740
+And so that does that.
+
+124
+00:08:43,740 --> 00:08:46,200
+And then if I just don't do anything else, of course,
+
+125
+00:08:46,200 --> 00:08:47,220
+it's not gonna execute this,
+
+126
+00:08:47,220 --> 00:08:52,490
+you know, like I didn't make that line run,
+
+127
+00:08:53,670 --> 00:08:55,830
+but we're gonna go back here and we're gonna say,
+
+128
+00:08:55,830 --> 00:09:11,520
+let's see, we're gonna,
+
+129
+00:09:11,520 --> 00:09:17,020
+and so hopefully, you know, D is created here, right?
+
+130
+00:09:17,020 --> 00:09:18,580
+D is created here.
+
+131
+00:09:18,580 --> 00:09:19,960
+And so then it's got this empty list
+
+132
+00:09:19,960 --> 00:09:21,520
+and then hopefully it is,
+
+133
+00:09:22,860 --> 00:09:24,760
+that empty list is modified repeatedly.
+
+134
+00:09:26,360 --> 00:09:29,020
+And maybe I'll put one of these,
+
+135
+00:09:29,020 --> 00:09:30,760
+it doesn't make any sense to eat it
+
+136
+00:09:30,760 --> 00:09:32,680
+and then bite it three times and then eat it again,
+
+137
+00:09:32,680 --> 00:09:33,520
+but I don't care.
+
+138
+00:09:33,520 --> 00:09:34,360
+This is a demo.
+
+139
+00:09:34,360 --> 00:09:36,160
+So, you know, we just have to play along.
+
+140
+00:09:38,220 --> 00:09:42,100
+And so we're expecting to see is the first call to eat
+
+141
+00:09:42,100 --> 00:09:44,600
+happens and then it modifies a few times.
+
+142
+00:09:44,600 --> 00:09:51,780
+And then the next call to eat happens, right?
+
+143
+00:09:51,780 --> 00:09:52,960
+Maybe by about here.
+
+144
+00:09:52,960 --> 00:09:54,460
+Now let me just back up a bit.
+
+145
+00:09:58,280 --> 00:10:00,420
+Okay, so the first eat hasn't happened yet.
+
+146
+00:10:00,420 --> 00:10:02,980
+And now we eat and that's fine.
+
+147
+00:10:02,980 --> 00:10:06,200
+And it says the message up at the top.
+
+148
+00:10:06,200 --> 00:10:08,920
+And you can see that these things still have no bites.
+
+149
+00:10:09,600 --> 00:10:30,620
+So it keeps being a bit of a
+
+150
+00:10:30,620 --> 00:10:35,340
+and you can see that as I run through my bite, bite, bite,
+
+151
+00:10:35,340 --> 00:10:37,340
+that this data structure down here
+
+152
+00:10:37,340 --> 00:10:41,040
+is getting new values in it.
+
+153
+00:10:41,040 --> 00:10:43,820
+Right, and then we run to the end and, you know,
+
+154
+00:10:43,820 --> 00:10:45,300
+by the end of the thing, blah, blah, blah,
+
+155
+00:10:45,300 --> 00:10:46,080
+all the stuff that happened before is happening, right.
+
+156
+00:10:46,080 --> 00:10:47,220
+So it's actually, you know, a really good way to, you know,
+
+157
+00:10:47,220 --> 00:10:56,080
+And in fact, I'm just gonna modify this
+
+158
+00:10:56,080 --> 00:10:57,820
+so that it looks more interesting.
+
+159
+00:10:57,820 --> 00:10:59,340
+This is just me being a little silly.
+
+160
+00:10:59,340 --> 00:11:04,340
+If len of self.bytes is greater than zero.
+
+161
+00:11:27,360 --> 00:11:29,460
+Okay, so I just did a little silliness there.
+
+162
+00:11:29,460 --> 00:11:30,660
+What does that silliness do?
+
+163
+00:11:30,660 --> 00:11:37,690
+Well, wait, what just happened?
+
+164
+00:11:37,690 --> 00:11:55,420
+Oh, there's a, good job, Jeremy.
+
+165
+00:11:55,420 --> 00:11:59,300
+Okay, so we go, I gotta scroll to here.
+
+166
+00:11:59,620 --> 00:12:01,640
+We go through a bunch of nexting,
+
+167
+00:12:01,640 --> 00:12:03,500
+boop, boop, boop, boop, boop, boop, boop, boop, boop, boop.
+
+168
+00:12:03,500 --> 00:12:05,260
+Just gonna keep going till print something at the top.
+
+169
+00:12:05,260 --> 00:12:08,020
+There we go, print something at the top, says that.
+
+170
+00:12:08,020 --> 00:12:10,520
+And now we're modifying this list here.
+
+171
+00:12:12,000 --> 00:12:14,700
+We put chomp in, we put,
+
+172
+00:12:14,700 --> 00:12:16,400
+maybe I need to shrink this a little.
+
+173
+00:12:16,400 --> 00:12:19,500
+There we go, shrink a little more.
+
+174
+00:12:21,180 --> 00:12:24,060
+So we put our three chewing noises in there.
+
+175
+00:12:24,060 --> 00:12:29,200
+And then the next time we run eat, does it work?
+
+176
+00:12:29,200 --> 00:12:33,630
+It did not work.
+
+177
+00:12:33,630 --> 00:12:35,070
+Why did it not?
+
+178
+00:12:35,070 --> 00:12:36,270
+Oh, because we're eating the cannoli.
+
+179
+00:12:36,270 --> 00:12:37,650
+The cannoli does not make any noise yet
+
+180
+00:12:37,650 --> 00:12:39,150
+Cause we didn't put any bites on the cannoli.
+
+181
+00:12:39,150 --> 00:12:42,470
+But finally, when we eat the Danish a second time,
+
+182
+00:12:42,470 --> 00:12:43,310
+there we go.
+
+183
+00:12:43,310 --> 00:12:45,110
+There's a bunch of chomp gulp chew date.
+
+184
+00:12:45,110 --> 00:12:47,810
+Anyway, I'm just being a little bit silly here.
+
+185
+00:12:47,810 --> 00:12:51,530
+But the focus that we want to get to here, right?
+
+186
+00:12:51,530 --> 00:12:55,410
+Is that we can make a class.
+
+187
+00:12:55,410 --> 00:12:56,490
+We can make an init method.
+
+188
+00:12:56,490 --> 00:12:59,350
+We can put properties that might be various types
+
+189
+00:13:00,230 --> 00:13:01,750
+into our instance.
+
+190
+00:13:01,750 --> 00:13:03,730
+We can modify those types.
+
+191
+00:13:05,070 --> 00:13:11,130
+read those, sorry, modify those properties, whatever their type might be. We can read those
+
+192
+00:13:11,130 --> 00:13:21,870
+properties. Just checking my notes. Oh yeah. And the one other thing is don't make the mistake I
+
+193
+00:13:21,870 --> 00:13:31,840
+made twice already, right? So if I write, you know, that, I mean like prefix here is a local variable
+
+194
+00:13:31,840 --> 00:13:35,180
+and these self things are instance variables, right? And you're supposed to, or instance
+
+195
+00:13:35,180 --> 00:13:39,540
+properties, I think is what they're really called if I recall correctly. And you're supposed to know
+
+196
+00:13:39,540 --> 00:13:45,940
+the difference there. And I screwed it up twice. I wrote bytes instead of self bytes. And I don't
+
+197
+00:13:45,940 --> 00:13:48,540
+remember what the other one was. Maybe it was eat count instead of selfie count or something like
+
+198
+00:13:48,540 --> 00:13:53,560
+that. And you know, that's a mistake and you got to notice it when you make that mistake. And I
+
+199
+00:13:53,560 --> 00:13:56,160
+mean, you can just be better than me and not make that mistake, or you could do what I did, which
+
+200
+00:13:56,160 --> 00:14:01,300
+is make the mistake, notice and fix it. So you got to be on top of all that stuff. Okay. Let's see
+
+201
+00:14:01,300 --> 00:14:05,160
+my notes say create classes, create methods, use instance properties, instantiate methods,
+
+202
+00:14:05,180 --> 00:14:08,600
+call methods, keep track of multiple instances. And we did all that stuff, right? We've got
+
+203
+00:14:08,600 --> 00:14:14,900
+multiple instances there. Uh, I didn't call that out super explicitly, right? I just kind of did
+
+204
+00:14:14,900 --> 00:14:21,800
+it, but obviously these are all instances of the same class, but they each keep track of their own
+
+205
+00:14:21,800 --> 00:14:31,690
+memory, their own properties and reviewing the diagram part here. Notice that it's basically
+
+206
+00:14:31,690 --> 00:14:35,890
+all the same rules. Can I move this over here? Will that work? Why did it work? Why am I allowed
+
+207
+00:14:35,890 --> 00:14:36,710
+to move this thing?
+
+208
+00:14:36,810 --> 00:14:43,970
+That's very, very, I don't understand. Um, so we have this little box and I'll show you how I draw
+
+209
+00:14:43,970 --> 00:15:02,860
+that, um, uh, with pen and paper. It's almost the same, just a slight difference. So here's what
+
+210
+00:15:02,860 --> 00:15:08,400
+they did. And what I would do would be basically the same, right? Just a little tiny bit simpler.
+
+211
+00:15:08,400 --> 00:15:13,280
+So I'd have my whoops, we don't have an anymore. We'd have my C and my C would point to, and I
+
+212
+00:15:13,280 --> 00:15:15,380
+would do a sort of a, I would write a pastry.
+
+213
+00:15:16,220 --> 00:15:38,270
+And then I would say, you know, bytes. No, I wouldn't really do the colon, right? So I've got my three strings here.
+
+214
+00:15:38,270 --> 00:15:43,030
+I'm just kind of scribbling for the strings and because they're strings, they can just go inside that list.
+
+215
+00:15:43,110 --> 00:15:49,790
+They don't have to be somewhere else. And then what else have I got? I've got eat count, pretend my
+
+216
+00:15:49,790 --> 00:15:55,250
+writing's good here, right? And maybe I'd put a colon there to demonstrate that. And then I'd just go into the
+
+217
+00:15:55,270 --> 00:15:58,790
+it straight that, you know, or maybe the colon here is a good idea. I'm not sure. Right. And
+
+218
+00:15:58,790 --> 00:16:10,450
+name. So scribbling notwithstanding, I hope you can see that what I've done here is basically
+
+219
+00:16:10,450 --> 00:16:19,090
+what they've done. Um, I just didn't make it a super tidy grid, right? Like they did this
+
+220
+00:16:19,090 --> 00:16:23,470
+very careful grid and I'm just a little bit sloppier, but it's basically the same thing.
+
+221
+00:16:23,810 --> 00:16:30,730
+Right. And I am not going to bother with doing this. That is not a thing we need to worry about.
+
+222
+00:16:30,730 --> 00:16:36,690
+If we were doing some really complicated meta programming and we were worried about the scope
+
+223
+00:16:36,690 --> 00:16:41,110
+of classes and stuff like that's, that's not happening. That's not happening. So we don't
+
+224
+00:16:41,110 --> 00:16:47,990
+care. We can pretend that thing is just magic. Okay. I hope that is helpful. Um, that is your
+
+225
+00:16:47,990 --> 00:16:50,970
+review on object orientation and memory diagrams for object orientation.

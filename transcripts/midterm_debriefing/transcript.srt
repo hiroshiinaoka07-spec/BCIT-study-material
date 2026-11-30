@@ -1,0 +1,1903 @@
+1
+00:00:00,530 --> 00:00:04,550
+I'm going to try to do a little midterm review video here to help people understand what I was
+
+2
+00:00:04,550 --> 00:00:09,490
+expecting on various questions. We'll see how it goes. My setup is a mess. I hope my audio is okay,
+
+3
+00:00:09,730 --> 00:00:18,990
+etc. Okay, question one. So what's going on here? So you have to actually trace this code. There's
+
+4
+00:00:18,990 --> 00:00:25,350
+a question about tracing. That's the point of this question. There's a major skill that we
+
+5
+00:00:25,350 --> 00:00:29,610
+talked about repeatedly, and that I expect you to be able to do and will be tested on the final
+
+6
+00:00:29,610 --> 00:00:34,610
+again. And so basically, you have to notice that this while loop goes around and around and around,
+
+7
+00:00:35,130 --> 00:00:43,470
+you can feed this data here in, then you go, okay, if you need to, if you need help doing it
+
+8
+00:00:43,470 --> 00:00:48,930
+on pencil and paper, you can't just do it in your head, that's fine. You might make a kind of a
+
+9
+00:00:48,930 --> 00:00:57,710
+table like this. You've got the data, you've got left, you've got right, you've got data left.
+
+10
+00:00:58,970 --> 00:01:01,130
+And you've got data, whoops.
+
+11
+00:01:01,950 --> 00:01:17,110
+Data. Okay, hang on. Beep. Data. Right. Right. And so this is not going to work with this tool.
+
+12
+00:01:17,190 --> 00:01:22,130
+I better go to, is that the text tool? Yes. Okay. So you're like, okay, before this runs here,
+
+13
+00:01:22,130 --> 00:01:29,430
+I've got 8, 2, 3, 4, 5, 6, 1, 7. What the hell is happening? Okay. In fact, I think we're just
+
+14
+00:01:29,430 --> 00:01:33,790
+going to try to do all of it in this text box. That will suck less. And left is equal to zero.
+
+15
+00:01:34,190 --> 00:01:36,970
+And what's right? Right is the length of the data minus one. The length of the data is,
+
+16
+00:01:37,070 --> 00:01:44,330
+8. So it's 7. So it's data at left. Data at left is 8. What's data at right? Data at right is 7.
+
+17
+00:01:45,510 --> 00:01:52,570
+Then I say, go into the while loop. Does the while loop run? Yes. Does the if happen? Well,
+
+18
+00:01:52,670 --> 00:01:57,590
+what's data left? Data left is 8. What's data right? Data right is 7. Is 7 greater than 8?
+
+19
+00:01:58,170 --> 00:02:02,730
+Yes, the if happens. And then we do the swap, right? And so the only possibility here is you
+
+20
+00:02:02,730 --> 00:02:06,810
+can't read that swap. But I feel like most people got this wrong.
+
+21
+00:02:07,070 --> 00:02:12,430
+Had some idea there was swapping happening. And then we are going to increment left and right.
+
+22
+00:02:12,850 --> 00:02:17,690
+And so after this swap, I guess, we can tell that,
+
+23
+00:02:17,690 --> 00:02:25,050
+is this going to work? It is going to work. Oh, that's not what I want. Well, whatever.
+
+24
+00:02:30,570 --> 00:02:32,610
+That's not what I want. This is not very helpful.
+
+25
+00:02:32,610 --> 00:02:45,250
+So after the swap, it says this, right? And then we know that left gets plus 1,
+
+26
+00:02:46,610 --> 00:02:51,210
+plus equals 1. And right gets minus equals 1. And so if you just go through this step by step,
+
+27
+00:02:51,510 --> 00:03:00,350
+OK, what is data of left? So left is 1. So data of left is the 2 there. Can you see my pointer?
+
+28
+00:03:00,350 --> 00:03:05,190
+I think you can. That's this 2 right here, right?
+
+29
+00:03:05,750 --> 00:03:13,590
+data of right? Uh, well, right is six. And so data six, zero, one, two, three, four, five, six,
+
+30
+00:03:13,730 --> 00:03:21,950
+the value at D of six is the one is two greater than one. Oh, sorry. Do we, do we go around the
+
+31
+00:03:21,950 --> 00:03:27,210
+while loop? Um, that actually happens before the calculate the data is, but do we go on the while
+
+32
+00:03:27,210 --> 00:03:31,210
+loop is left less than right? Yeah. One is less than six. So we were on the while loop does the
+
+33
+00:03:31,210 --> 00:03:37,890
+if trigger is two greater than one. Yes. And so we do the swap, right? And after the swap here's
+
+34
+00:03:37,890 --> 00:03:41,090
+before the swap, I'm just copying it out again so that I don't have to do that mess with copy
+
+35
+00:03:41,090 --> 00:03:49,310
+pasting after the swap, we swapped the two and the one, but on the next rounds, you're going to
+
+36
+00:03:49,310 --> 00:03:53,430
+find that we do not swap the three and the six, and we do not swap the four and the five. And so
+
+37
+00:03:53,430 --> 00:03:57,410
+this ends up being your answer. And that's the first question. It's a tracing question. You need
+
+38
+00:03:57,410 --> 00:04:05,320
+a methodical plan for getting through tracing. I think that writing out, um, you know, writing
+
+39
+00:04:05,320 --> 00:04:08,640
+out all the, all the stuff you care about, like this is an option. I guess one other thing I'll
+
+40
+00:04:08,640 --> 00:04:15,260
+say is, um, uh, the question is what is printed, right? And, and, and so what gets printed,
+
+41
+00:04:15,500 --> 00:04:21,820
+whatever value is in data when this is done. So, so what you were being asked is when I get to this
+
+42
+00:04:21,820 --> 00:04:29,480
+line, what is in the variable called data? Like that's what, like what is printed? Like all this
+
+43
+00:04:29,480 --> 00:04:33,680
+shit is not printed. This is thinking, right? So when you're done, you know, you have to have a
+
+44
+00:04:33,680 --> 00:04:34,560
+nice big,
+
+45
+00:04:35,320 --> 00:04:40,820
+answer, right? Or you have to be like, um, oh, I put a, where's my, I think, oh, you know, oh,
+
+46
+00:04:40,820 --> 00:04:49,220
+I put a, and I'm, I'm somewhat charitable about this, but if I really can't tell which part is
+
+47
+00:04:49,220 --> 00:04:55,040
+your answer, then you're getting marked on the worst of the things that I think could be your
+
+48
+00:04:55,040 --> 00:04:59,660
+answer. Like, like, like I'm not trying to be mean about it, but you're not allowed to just
+
+49
+00:04:59,660 --> 00:05:03,320
+write down all the answers that you can think of. And then just expect me to pick the best one,
+
+50
+00:05:03,320 --> 00:05:07,520
+right? Like if I'm like, you know, uh,
+
+51
+00:05:07,840 --> 00:05:11,760
+how many provinces are there in Canada? And you just like write down every number you can think
+
+52
+00:05:11,760 --> 00:05:17,560
+of. And then I'm like, well, no. And then you're like, well, 10 is on, is on the page, dude. I'm
+
+53
+00:05:17,560 --> 00:05:22,400
+like, no, I don't care. Right. So you need to be able to indicate which one is your answer. And
+
+54
+00:05:22,400 --> 00:05:28,500
+the answer to this is just the final value of data when the print happens. And that's because
+
+55
+00:05:28,500 --> 00:05:31,980
+of what it says here. Like you're, that's not something you're supposed to guess. That's the
+
+56
+00:05:31,980 --> 00:05:37,720
+question. And I'm, I'm belaboring this because over the various questions that I,
+
+57
+00:05:37,840 --> 00:05:43,060
+that I've created, including this one, there's some people who just didn't write down an answer
+
+58
+00:05:43,060 --> 00:05:47,920
+in a, in a useful way. And that makes it hard to give you full marks as in, I'm not going to.
+
+59
+00:05:49,180 --> 00:05:55,340
+Okay. Let's see about question two. I thought question one was a pretty easy question and
+
+60
+00:05:55,340 --> 00:05:58,700
+mostly people got it. I also thought this was a pretty easy question and mostly people got
+
+61
+00:05:58,700 --> 00:06:04,940
+most of it. Um, all the leaf nodes, let's see. So this is really just a, did you, oh,
+
+62
+00:06:04,940 --> 00:06:09,380
+let's see if I can hang on. Hang on. Uh, can I sort of occurred to me,
+
+63
+00:06:09,380 --> 00:06:15,900
+maybe I could just go for a more size. That's what he said. Oh, I shouldn't do stuff like that
+
+64
+00:06:15,900 --> 00:06:24,140
+in a recording. Um, list all the leaf nodes. Okay. So the leaf nodes are these ones. I think
+
+65
+00:06:24,140 --> 00:06:30,400
+most people got that. What is the depth of node N? So that's the distance from the root in edges.
+
+66
+00:06:30,560 --> 00:06:34,900
+One, two, three, the depth of known N is three. Let's just erase all that crap.
+
+67
+00:06:34,900 --> 00:06:39,880
+And right in the three, what's going on? I don't entirely like,
+
+68
+00:06:40,660 --> 00:06:44,380
+what I don't like is not being used to the operating system. I'm used to, right. But I,
+
+69
+00:06:44,680 --> 00:06:49,900
+again, trouble. Okay. What is the height of the subtree rooted at B? So the subtree rooted at B
+
+70
+00:06:49,900 --> 00:06:55,260
+is this, that's a bit of a niche thing, but it was in your video, I believe. Um,
+
+71
+00:06:55,820 --> 00:07:01,980
+and so the height of this tree is the longest trip to a leaf and counted in edges, right?
+
+72
+00:07:01,980 --> 00:07:11,230
+So one, two, three, four list all the ancestors of node L. So that's L it's
+
+73
+00:07:13,190 --> 00:07:15,190
+a little bit more of a niche thing, but it's a little bit more of a niche thing, right?
+
+74
+00:07:15,190 --> 00:07:18,310
+You just keep going up. If you answered in any order, I'm not concerned with the order.
+
+75
+00:07:18,310 --> 00:07:27,230
+If you answered a B F K whoops, what's going on? If you answered a B F K I gave you the
+
+76
+00:07:27,230 --> 00:07:28,230
+answer, the point.
+
+77
+00:07:28,230 --> 00:07:34,150
+And if you answered a B F K L I gave you the point because in the video I said that people
+
+78
+00:07:34,150 --> 00:07:39,400
+will answer that differently depending on circumstances. So I will take either of those.
+
+79
+00:07:39,400 --> 00:07:42,520
+Um, how many nodes are in the subtree rooted at D? This is the subtree root at D. How many
+
+80
+00:07:42,520 --> 00:07:43,520
+nodes are in the subtree rooted at D? How many nodes are in the subtree rooted at D.
+
+81
+00:07:43,520 --> 00:07:44,520
+Is there a, is there a, is there a point where you can write the sub tree and then write the sub tree as well?
+
+82
+00:07:44,520 --> 00:07:57,110
+are in this subtree, five, right? One, two, three, four, five. List all the siblings of node K.
+
+83
+00:07:57,410 --> 00:08:05,330
+Here is K. It has only one sibling. That is J. That's the worst J I've drawn in a long time.
+
+84
+00:08:07,010 --> 00:08:18,140
+Okay. And that is question two. Here's question three. Okay. So this is, I guess the first thing
+
+85
+00:08:18,140 --> 00:08:29,430
+is some people wrote a bunch of code that would never run on a linked list with, you know, stuff
+
+86
+00:08:29,430 --> 00:08:35,230
+like that. That's list code, not linked list code. So, you know, read the question. I feel like
+
+87
+00:08:35,230 --> 00:08:39,350
+the amount of people who lose marks just because they're not really reading is crazy.
+
+88
+00:08:39,690 --> 00:08:43,650
+Linked list. This is a linked list node. Adjacent nodes.
+
+89
+00:08:45,410 --> 00:08:49,610
+Linked list. This is a picture of a linked list. Nodes.
+
+90
+00:08:51,470 --> 00:08:55,690
+And I guess right here, it just says list. So, you know, this is the one thing that,
+
+91
+00:08:56,250 --> 00:08:59,350
+but right here it says, do not modify the linked list or convert it to a Python list.
+
+92
+00:08:59,610 --> 00:09:06,290
+So there were lots of hints here. So I, you know, I, I, I, I am sorry for the people who got it
+
+93
+00:09:06,290 --> 00:09:14,830
+wrong, but only sorry in the sense of I'm sad that bad things happen. And so a lot of people
+
+94
+00:09:14,830 --> 00:09:19,650
+kind of got that. We have to do some kind of a loop through like a, an iteration, right? So this
+
+95
+00:09:19,650 --> 00:09:22,530
+is I guess, let me back up.
+
+96
+00:09:22,910 --> 00:09:27,890
+This is a code design question, right? This is a, can you design a solution to a problem?
+
+97
+00:09:29,410 --> 00:09:35,290
+And this is a fairly simple near transfer problem because it is very, very similar
+
+98
+00:09:35,290 --> 00:09:40,790
+to several lab questions, right? So if you understood all the lab questions,
+
+99
+00:09:41,130 --> 00:09:45,890
+you should be able to mostly write this at least getting most marks, if not full marks,
+
+100
+00:09:45,890 --> 00:09:49,930
+right? And so what are we going to write here? We're going to write something about, um,
+
+101
+00:09:51,690 --> 00:09:52,890
+I'm just spitting this off the dome.
+
+102
+00:09:52,910 --> 00:09:59,840
+So I'm probably gonna do something stupid. I don't know, man, what do I want? Oh my God.
+
+103
+00:10:00,900 --> 00:10:08,270
+Okay. Well, let's just see what I get. See if it's okay. Um, okay. So we're going to write
+
+104
+00:10:08,270 --> 00:10:11,450
+something like, um, and you can use self or head. It's not going to matter. Like you can't even tell
+
+105
+00:10:11,450 --> 00:10:23,030
+the difference in the code. Um, so we're going to write something like, um, while, um, head, uh,
+
+106
+00:10:23,750 --> 00:10:26,110
+next is not none. And you don't have to write the,
+
+107
+00:10:26,150 --> 00:10:26,350
+is not none.
+
+108
+00:10:26,350 --> 00:10:35,970
+Uh, I guess we're going to need a kind of cool zero at the beginning. Um, I like to tell myself
+
+109
+00:10:35,970 --> 00:10:40,350
+that I touch type flawlessly, but when I have a microphone stand between my face and my keyboard,
+
+110
+00:10:40,450 --> 00:10:45,890
+somehow I make more typos embarrassing. My mother would be so disappointed in me.
+
+111
+00:10:46,790 --> 00:10:50,630
+Um, while it is not none, right. And so we're going to maybe count, maybe not. Right. And so
+
+112
+00:10:50,630 --> 00:10:54,410
+after, well, just, I'll just put that aside for a second. And then we're going to go, um, head
+
+113
+00:10:54,410 --> 00:10:56,330
+equals head dot next. And then we're going to write something like, um, while head is not none.
+
+114
+00:10:56,350 --> 00:11:01,110
+And that, um, you know, moves the head marker along to the next one. And so what I've written
+
+115
+00:11:01,110 --> 00:11:07,830
+here, you know, these two lines here, this is just the basic traversal code that you used in like
+
+116
+00:11:07,830 --> 00:11:13,730
+almost every lab question. Right. And then we're just going to sort of say, you know, if, um, head
+
+117
+00:11:13,730 --> 00:11:27,290
+dot value plus head dot next dot value, something like that. Um, right. And so, you know, you have
+
+118
+00:11:27,290 --> 00:11:31,730
+to, you have to understand that this sort of syntax is going to be going to be going to be going to be
+
+119
+00:11:31,890 --> 00:11:38,350
+syntax is how you, why can I not select like, really like this? Oh, I guess this is not the
+
+120
+00:11:38,350 --> 00:11:46,490
+year of the Linux desktop. Um, so what if I shift and right arrow? No, can't select inside one of
+
+121
+00:11:46,490 --> 00:11:55,810
+these text boxes. That's really helpful. Thank you. Um, so this kind of code over here, um,
+
+122
+00:11:55,810 --> 00:12:00,650
+I should probably change this. Oh no. What happened? Can I change this font size?
+
+123
+00:12:01,730 --> 00:12:08,650
+that's helpful. Um, I really would like a monospace font. I don't know. This says it's
+
+124
+00:12:08,650 --> 00:12:13,870
+monospace. Okay. That looks a bit, a little bit more like code. We've popped up another,
+
+125
+00:12:15,450 --> 00:12:23,160
+like, why not? Right. Um, so this kind of code here, head dot next dot value,
+
+126
+00:12:23,160 --> 00:12:28,320
+you can't do that. If next is none, that would crash, but we know that next is not none. That's
+
+127
+00:12:28,320 --> 00:12:33,380
+what it says in the while loop. Right. Um, and so, yeah, just something like this, obviously I
+
+128
+00:12:33,380 --> 00:12:46,860
+haven't done a return yet. Um, something like this, um, external distraction distracts me and
+
+129
+00:12:46,860 --> 00:12:50,820
+I forgot what I was saying, but I think I was done this question so that, you know, this is just the
+
+130
+00:12:50,820 --> 00:12:55,800
+kind of function you write. What else do I have to say? Let's see. I can't think of anything else.
+
+131
+00:12:55,840 --> 00:13:00,580
+I can't think of anything else to say. So I would encourage you if this seemed difficult to sort of
+
+132
+00:13:00,580 --> 00:13:04,540
+consider how you could have, um,
+
+133
+00:13:05,600 --> 00:13:06,200
+read the,
+
+134
+00:13:06,220 --> 00:13:15,150
+the linked list lab questions sort of with more detail and thought that would be the place to
+
+135
+00:13:15,150 --> 00:13:26,990
+learn this. Okay. Question four. I used to have a process for making quizzes and exams that had
+
+136
+00:13:26,990 --> 00:13:32,790
+more nerd cred, but lately I've been trying to do it just with Microsoft word in the cloud,
+
+137
+00:13:32,970 --> 00:13:36,870
+which is dumb, but at least when I lose my laptop, it still works. So I guess it worked
+
+138
+00:13:36,870 --> 00:13:43,530
+out this semester. And now we have to look at, um, red squiggly is in the code because
+
+139
+00:13:43,530 --> 00:13:48,970
+obviously this isn't good English. Well, no shit, except color is good English. You imperialist
+
+140
+00:13:48,970 --> 00:13:56,590
+mumble, mumble, mumble. Anyway. So you should know how to do these, right? You're supposed
+
+141
+00:13:56,590 --> 00:14:02,290
+to know the process for this. Um, many people think that length is linear. I don't understand
+
+142
+00:14:02,290 --> 00:14:09,110
+what is going on with that. Uh, length is not linear. One, one. Um, this is going to go around
+
+143
+00:14:09,110 --> 00:14:13,390
+N times that costs one. This is going to go around N times. You need to know the
+
+144
+00:14:13,390 --> 00:14:16,650
+cost of append. That was one of the things you were told to memorize. That's linear.
+
+145
+00:14:18,510 --> 00:14:25,010
+Append is one. Whoops. That doesn't look like a one, one. Um, this goes around N times. This
+
+146
+00:14:25,010 --> 00:14:28,270
+goes around N times. This goes around once. I mean, it goes around three times, but we know
+
+147
+00:14:28,270 --> 00:14:38,220
+that three and one are the same number for this purpose. Um, this if here, um, I guess I was also
+
+148
+00:14:38,220 --> 00:14:43,680
+mystified that, uh, and again, as I have said in class, I don't understand whether this is your
+
+149
+00:14:43,680 --> 00:14:54,430
+fault or somebody else's fault, but I don't know why people can't read this code. Um, uh, it's just
+
+150
+00:14:54,430 --> 00:14:58,570
+a list and a list and a list. And so you access the first list, then you access the next list in
+
+151
+00:14:58,570 --> 00:15:02,710
+the access next list. And I assume that by the time you're watching this video, everybody who
+
+152
+00:15:02,710 --> 00:15:07,250
+can learn this has learned this because we've talked about it since then, but there was apparently
+
+153
+00:15:07,250 --> 00:15:11,670
+some confusion during the midterm. And I'm sad to hear that anyway, doing this. If you know,
+
+154
+00:15:11,690 --> 00:15:15,490
+you have to look all this stuff up, but, um, looking stuff up by,
+
+155
+00:15:15,570 --> 00:15:20,970
+index in a list is, uh, one, if you look all this stuff up and that's one, and you have to do the
+
+156
+00:15:20,970 --> 00:15:26,090
+less than, and that's one, there's a bunch of ones. I don't know, man. Uh, there's also one,
+
+157
+00:15:26,250 --> 00:15:30,850
+there's a whole lot of ones there. And so then we're going to kind of go, okay, all of this is
+
+158
+00:15:30,850 --> 00:15:38,110
+one and all of this is N and all of this is N and all of this that's out to here. No, sorry. I just
+
+159
+00:15:38,110 --> 00:15:44,710
+lied. This was a lie. Sorry. This is N squared, right? Cause it's N times N.
+
+160
+00:15:46,510 --> 00:15:52,010
+But N squared times, I'm sort of like not drawing this in the best way.
+
+161
+00:15:52,570 --> 00:15:59,270
+N squared times one is still N squared. Then the next one out
+
+162
+00:15:59,270 --> 00:16:08,130
+is N cubed. And then the next one out is that's a cubed. Next one is N to the fourth.
+
+163
+00:16:09,610 --> 00:16:15,550
+Now you're also going to do this one, which is N. And then this one,
+
+164
+00:16:15,570 --> 00:16:22,870
+which is n squared and so now we've got a value for this and this and this and this and this
+
+165
+00:16:22,870 --> 00:16:32,650
+right that's one one and no sorry that's one one n squared n to the fourth that's supposed to be a
+
+166
+00:16:32,650 --> 00:16:44,400
+two and a one right and so these are all biggest one wins and so over here that's a four right
+
+167
+00:16:44,400 --> 00:16:52,840
+there over here we get n to the four and that's your answer and with better penmanship than me
+
+168
+00:16:52,840 --> 00:16:57,900
+i hope you can you know just kind of crank this out as fast as that this should just take a minute
+
+169
+00:16:57,900 --> 00:17:04,380
+or two um i mean you know i like reading the question takes a couple minutes like i you know
+
+170
+00:17:04,380 --> 00:17:08,760
+i understand that reading the question is not free i already know the question once you've finished
+
+171
+00:17:08,760 --> 00:17:15,260
+reading the question it's just like like under a minute and then you come back and read it again
+
+172
+00:17:15,260 --> 00:17:16,620
+later to double check
+
+173
+00:17:16,620 --> 00:17:20,820
+your work um you must show your work to receive credit simply writing the big o without adequate
+
+174
+00:17:20,820 --> 00:17:25,840
+supporting work will earn zero marks um let's see what do people do um if you don't combine these
+
+175
+00:17:25,840 --> 00:17:30,600
+things in the right order so for example um some people decided to combine these two things
+
+176
+00:17:30,600 --> 00:17:37,000
+and then combine these two things and then you know other stuff like i i don't understand
+
+177
+00:17:37,000 --> 00:17:45,020
+um very specific versions of that could be close enough that i would still give full marks
+
+178
+00:17:45,660 --> 00:17:46,540
+but um
+
+179
+00:17:46,620 --> 00:17:55,220
+like if you're combined crosses like this kind of in out in structure um that cannot be right um
+
+180
+00:17:55,220 --> 00:18:07,880
+so there was a yeah uh there were some people who um i mean i i you know just didn't do all this
+
+181
+00:18:07,880 --> 00:18:16,090
+stuff like you were told and i guess some people just wrote some algebra and if i thought the
+
+182
+00:18:16,090 --> 00:18:21,170
+algebra was really really clear then i might under some circumstances give marks but i really wish
+
+183
+00:18:21,830 --> 00:18:30,070
+um people would just you know watch the videos and do um what i've asked but
+
+184
+00:18:33,190 --> 00:18:42,390
+i i apologize for sounding salty that's not constructive okay okay so this is the memory
+
+185
+00:18:42,390 --> 00:18:49,590
+diagram question i'll just make it this big and then use this upper area here now this question
+
+186
+00:18:49,590 --> 00:18:53,430
+is a lot of work to get right i'm probably going to screw it up here it's going to be hilarious
+
+187
+00:18:55,110 --> 00:18:55,830
+okay so
+
+188
+00:18:55,990 --> 00:19:02,870
+it's a lot of work to get right but it's a lot of basic steps that we did in some detail and a bunch
+
+189
+00:19:02,870 --> 00:19:09,110
+of people did stuff that's just like you did not pay attention to like weeks of quizzes like weeks
+
+190
+00:19:09,110 --> 00:19:19,130
+of lectures the whole video like it's just really uh emotionally challenging for me trying to figure
+
+191
+00:19:19,130 --> 00:19:22,730
+out like what do with people who are sad that they didn't get grades but just clearly aren't
+
+192
+00:19:22,730 --> 00:19:26,010
+you know covering in the material so if you wrote you know data
+
+193
+00:19:26,010 --> 00:19:26,410
+um
+
+194
+00:19:26,410 --> 00:19:33,050
+and then an arrow and then you put a list inside a list i don't have to read the rest of the
+
+195
+00:19:33,050 --> 00:19:40,170
+question this is this ain't this ain't the play i mean i did keep reading but um you can't put a
+
+196
+00:19:40,170 --> 00:19:47,050
+list inside a list that's not a thing um what else can't you do uh so that is just a real easy thing
+
+197
+00:19:47,050 --> 00:19:56,090
+you can't do um you can't do you know if i've got i'm just writing something here this is not exactly
+
+198
+00:19:56,090 --> 00:20:08,100
+from the question you can't do this you can't point to part of a list you can't have two arrows
+
+199
+00:20:08,100 --> 00:20:13,060
+leave one spot you can't have an arrow leave a spot that also has a number in it like all
+
+200
+00:20:13,060 --> 00:20:18,180
+those things mean i can't give you points those are all just totally broken you can
+
+201
+00:20:18,180 --> 00:20:22,660
+drop this stuff into python tutor and just run the damn thing and you'll get a correct answer
+
+202
+00:20:25,690 --> 00:20:29,850
+let's see if i can get a correct answer right now it'd be funny if i can't right so i might as well
+
+203
+00:20:29,850 --> 00:20:36,330
+have fun okay so i'm gonna put the two five here and i'm gonna put the nine here and i'm gonna put
+
+204
+00:20:36,330 --> 00:20:49,050
+the and then i'm gonna say okay that one goes to there that one goes to there and that one goes to
+
+205
+00:20:49,050 --> 00:20:58,330
+there that's in a list of three elements and that's data right and then left is a list with
+
+206
+00:20:58,330 --> 00:21:03,690
+i mean it's already a absolute nightmare list is sorry left is a list with
+
+207
+00:21:04,890 --> 00:21:13,370
+the left has two elements the first one points to data two well data two is this bottom one down
+
+208
+00:21:13,370 --> 00:21:26,390
+here the next one points to data zero which is this one here and then right points to data one
+
+209
+00:21:27,750 --> 00:21:38,420
+which is that there okay okay so now we're going to do left 1 0 equals right 0 okay so i'm going
+
+210
+00:21:38,420 --> 00:21:39,620
+to find right 0.
+
+211
+00:21:39,700 --> 00:21:50,820
+right 0 is the 9. i put that into left 1 0. so left 1 is here so left 1 0 is here so that's my
+
+212
+00:21:50,820 --> 00:22:09,240
+i'm going to replace that 2 there with a 9. i'm going to go read um whatever left 0 is okay left
+
+213
+00:22:09,240 --> 00:22:20,230
+0 is this arrow here and i'm going to put that into data 1. so data 1 uh is
+
+214
+00:22:21,190 --> 00:22:30,650
+i'm going to erase its old value and make it a reference to this thing
+
+215
+00:22:36,280 --> 00:22:40,760
+write dot append so as we know write dot append increases the size of the list
+
+216
+00:22:47,340 --> 00:22:49,820
+i guess i'm actually just going to move this part more because i need the space
+
+217
+00:22:50,380 --> 00:22:53,260
+you couldn't do that on the pen and paper exam haha
+
+218
+00:22:54,140 --> 00:22:58,780
+okay right there's the space i need then i'm going to look up what's in left zero two okay
+
+219
+00:22:58,780 --> 00:23:04,540
+so left zero is this thing so i follow that thing down here i'm in here now zero two well the two is
+
+220
+00:23:04,540 --> 00:23:15,980
+this thing here so i'm gonna better shrink that a bit to make it fit it's real funny doing the
+
+221
+00:23:15,980 --> 00:23:22,860
+copies with copy paste that's just freaking hilarious um okay that's my right dot append
+
+222
+00:23:23,580 --> 00:23:29,660
+and then data two one is right one okay so right one is this thing we just you know
+
+223
+00:23:30,860 --> 00:23:39,340
+so a 27 is what i've got for that uh data two one zero one two i'm down in here now it's this thing
+
+224
+00:23:39,500 --> 00:23:47,900
+here so this thing gets overwritten with a copy of this which of course is was also from here but
+
+225
+00:23:47,900 --> 00:23:58,230
+that we've like we've forgotten that by now i'm i'm just you know okay and then you could clean
+
+226
+00:23:58,230 --> 00:24:03,510
+it up if you wanted to you could you know rewrite the whole thing um just to make it legible so
+
+227
+00:24:04,150 --> 00:24:08,630
+here's a few things to notice we had a whole classroom lecture we talked about how many
+
+228
+00:24:08,630 --> 00:24:12,230
+lists are created so i would encourage you to read this and see how many lists are created
+
+229
+00:24:12,230 --> 00:24:16,150
+and see if any new lists are created here right so that's a list
+
+230
+00:24:16,790 --> 00:24:22,550
+that's a list that's a list that's a list and that's a list five lists are created so if you've
+
+231
+00:24:22,550 --> 00:24:28,550
+got a number of lists other than five your answer is wrong what is the right answer i don't know man
+
+232
+00:24:28,550 --> 00:24:34,470
+but if you have a number of lists other than five your answer is wrong and then um
+
+233
+00:24:36,310 --> 00:24:42,710
+the aforementioned stuff like if you've got um like a number somewhere that also has an arrow
+
+234
+00:24:42,710 --> 00:24:47,990
+that's bad if you've got two arrows coming from somewhere like notice when i change this arrow
+
+235
+00:24:48,790 --> 00:24:53,910
+i didn't just like leave the old one in place and add a new one um
+
+236
+00:24:55,750 --> 00:25:01,030
+you know like that's not like yeah and as we have discussed several times the reason we learned to
+
+237
+00:25:01,030 --> 00:25:06,230
+do these is because they help us understand what code will do rather than just fumbling around
+
+238
+00:25:07,110 --> 00:25:13,110
+um this kind of example of course is completely ridiculous exam nonsense it's but it's this
+
+239
+00:25:13,110 --> 00:25:17,430
+exactly the same skill as when you're trying to figure out what's really going to happen in some
+
+240
+00:25:20,020 --> 00:25:29,060
+room um so i think that if i recall correctly about 40 of the class got you know 75 to 100
+
+241
+00:25:29,060 --> 00:25:33,380
+on this question something in that general range so we're already into the hard end of the exam
+
+242
+00:25:33,380 --> 00:25:40,820
+to my sort of dismay i thought this was a gimme like honestly i put a whole bunch of points into
+
+243
+00:25:40,820 --> 00:25:45,460
+learning to memorize because they're both useful and they're a thing you can just learn like if
+
+244
+00:25:45,460 --> 00:25:49,540
+you don't learn algorithms you don't learn coding you just learn this thing you take an hour or
+
+245
+00:25:49,540 --> 00:25:54,860
+whatever. Learn my BS. Just practice as much as you want by using Python Tutor. Oh, what I should
+
+246
+00:25:54,860 --> 00:26:02,120
+do while I'm being a bit of a cranky jerk here is I should just, okay, I'm just going to pause.
+
+247
+00:26:02,240 --> 00:26:05,480
+I'm going to go open it in Python Tutors, put the code in there, run it, and then show you what it
+
+248
+00:26:05,480 --> 00:26:15,930
+said. Okay. What do we got? I am relieved to claim that I put them all in the same position so that
+
+249
+00:26:15,930 --> 00:26:25,850
+we could, yeah, like I dragged them around so they're in the same place. I am relieved to point
+
+250
+00:26:25,850 --> 00:26:31,390
+out that I got it right this time. I say this time because look, this question is all very simple
+
+251
+00:26:31,390 --> 00:26:36,690
+steps, but I will admit that when I went to grade this question, I always make myself re-answer the
+
+252
+00:26:36,690 --> 00:26:43,310
+question. I don't, you know, I don't pre-generate a marking key. And when I went to, I mean, I do
+
+253
+00:26:43,310 --> 00:26:47,990
+generate a marking key, but I throw it away and then recreate it, you know. When I went to grade
+
+254
+00:26:47,990 --> 00:26:51,010
+this question, I got it wrong like three times and I could tell I was getting it wrong, but I was
+
+255
+00:26:51,010 --> 00:26:54,530
+just like, oh God, what have I done? So that was a little bit embarrassing. I didn't get it right
+
+256
+00:26:54,530 --> 00:26:59,010
+till the fourth time for the first variant that I graded. And then I think I did a little bit of
+
+257
+00:26:59,010 --> 00:27:06,510
+the second variant, but so, you know, that's an admission that this question was harder than I
+
+258
+00:27:06,510 --> 00:27:13,230
+intended it for it to be, not in terms of the complexity of the concept, which I stand by,
+
+259
+00:27:13,490 --> 00:27:17,970
+but there were just kind of like more steps, like more fuss than I...
+
+260
+00:27:17,990 --> 00:27:25,930
+I really realized, which I hope you can get through with, you know, time. But I know that
+
+261
+00:27:25,930 --> 00:27:31,230
+many people haven't practiced enough to be able to do it quickly, just all the material. And so
+
+262
+00:27:31,230 --> 00:27:38,470
+time is a bit of a precious resource for you. So that was a bit of a, in that respect, I feel
+
+263
+00:27:38,470 --> 00:27:43,870
+not super amazing about that question, but otherwise, you know, like the time it took to
+
+264
+00:27:43,870 --> 00:27:47,870
+get it right and I was standing, I don't know. I,
+
+265
+00:27:47,990 --> 00:27:53,730
+I would really encourage you to be available to nail these every single time come final exam.
+
+266
+00:27:53,730 --> 00:27:59,330
+And, you know, you can just make stuff up and try to get it right. And then put it in a Python tutor
+
+267
+00:27:59,330 --> 00:28:03,130
+and see you did. And by the way, I mean, this is just a screenshot, but you see this move and hide
+
+268
+00:28:03,130 --> 00:28:07,850
+objects thing down here. When you click that once you can start dragging them around. And so if you
+
+269
+00:28:07,850 --> 00:28:12,690
+put them in a different place from in your, in your hand diagram, which of course you will, then
+
+270
+00:28:12,690 --> 00:28:16,990
+you can like drag around a bit to help it suck a little bit less when you're trying to figure out
+
+271
+00:28:16,990 --> 00:28:17,830
+if your answer was right.
+
+272
+00:28:17,990 --> 00:28:36,920
+Okay. This is again, a memory diagram question, but instead of being about lists, this is about
+
+273
+00:28:36,920 --> 00:28:43,800
+linked lists and, uh, nothing in here really says that, um, you're expected to be able to notice it.
+
+274
+00:28:43,800 --> 00:28:47,640
+Of course, there was a question a few steps ago that mentioned that linked lists look like this
+
+275
+00:28:47,640 --> 00:28:54,280
+in case you needed a hint. So each one of these is an object. And we learned in, I don't know,
+
+276
+00:28:54,280 --> 00:28:58,120
+week four, maybe that we're going to want to draw our objects,
+
+277
+00:28:58,120 --> 00:29:02,500
+like this. Now I'm just going to write V and N because I'm trying to draw with a mouse and it
+
+278
+00:29:02,500 --> 00:29:09,720
+sucks and I want to make it legible. So we're going to have, um, in fact, I'm not even going
+
+279
+00:29:09,720 --> 00:29:23,080
+to write the V and the N anymore. Ha ha ha. Do as I say, not as I do. Ha ha. Okay. So G F K B M.
+
+280
+00:29:23,240 --> 00:29:27,720
+You know, some people just like put a line like this. Like, I don't understand why you do that.
+
+281
+00:29:28,120 --> 00:29:32,620
+Like for one thing it's asymmetric. You can't, that's, you know, you, you make it, that makes
+
+282
+00:29:32,620 --> 00:29:36,580
+it look like it's metric, but another thing, like you're going to need more detail to do the
+
+283
+00:29:36,580 --> 00:29:40,380
+question. Like if this was a different kind of a question, I can understand why you would just
+
+284
+00:29:40,380 --> 00:29:44,660
+write arrows like this, but you can't finish the question. If you do that, it's going to,
+
+285
+00:29:44,740 --> 00:29:50,060
+it's going to mess you up. So you actually have to do this kind of thing. Otherwise
+
+286
+00:29:50,060 --> 00:29:57,680
+it's going to go bad for you. Okay. So we have this head thing here. Um, yeah.
+
+287
+00:29:58,120 --> 00:30:03,960
+H here. There is no variable called head dot next. That's not a thing. You don't need to write,
+
+288
+00:30:04,100 --> 00:30:10,520
+you know, H dot N here and H dot N dot N. Um, I'm not going to penalize you for it.
+
+289
+00:30:10,860 --> 00:30:14,180
+Maybe you didn't think it was a variable. You were just keeping track for yourself. I think
+
+290
+00:30:14,180 --> 00:30:21,220
+that's a waste of time, but if it helps you sure. Fine. But, um, okay. Previous equals none
+
+291
+00:30:21,220 --> 00:30:30,830
+current equals head. So whatever's inside head, you know, don't do, don't do
+
+292
+00:30:30,930 --> 00:30:35,890
+this. That's not how memory diagrams work. You can't point to variables, right? We copy whatever's
+
+293
+00:30:35,890 --> 00:30:40,610
+in head into current. Okay. And then we're just gonna have to go around this loop many times.
+
+294
+00:30:40,610 --> 00:30:45,630
+Oh, and there's, by the way, there's a none there, or we can just put it inside.
+
+295
+00:30:46,950 --> 00:30:50,230
+I'm going to know that'll confuse somebody. I'm just going to write the end. I was going to write
+
+296
+00:30:50,230 --> 00:30:55,230
+a different character, but it was just confusing. Okay. So we add a new variable following.
+
+297
+00:30:55,430 --> 00:31:00,370
+We find out what current dot next is. So current dot next is this.
+
+298
+00:31:00,930 --> 00:31:12,040
+So we're gonna go, okay. Following is this. Yeah. And then we're gonna set current dot next
+
+299
+00:31:12,040 --> 00:31:16,740
+to previous. So previous here is none. So now we have to do that thing you have to do in a memory
+
+300
+00:31:16,740 --> 00:31:22,780
+diagram where you have to, and somehow people screwed this part up less in this one, in the
+
+301
+00:31:22,780 --> 00:31:26,880
+previous one, they seem to, I don't mean the question overall. I mean like this part here,
+
+302
+00:31:26,900 --> 00:31:31,640
+where you remember to, and you could write your N in here, by the way, that would be fine. I don't,
+
+303
+00:31:31,640 --> 00:31:33,000
+I don't care. Um,
+
+304
+00:31:34,260 --> 00:31:42,720
+write the none inside, put the none outside. This is none. Yeah. Okay. So we just did this
+
+305
+00:31:42,720 --> 00:31:47,580
+on the first go round previous equals current. Okay. Current points to here. So we need previous
+
+306
+00:31:47,580 --> 00:31:56,560
+to point to what current points to current equals following. Okay. I'm actually just gonna
+
+307
+00:31:56,560 --> 00:32:05,040
+delete current here just because it's in our way and put it over here.
+
+308
+00:32:07,740 --> 00:32:08,860
+Oh, that's the wrong tool.
+
+309
+00:32:09,160 --> 00:32:18,160
+Notice that we've broken the link here, by the way, but guess what? Figure that out. And so then
+
+310
+00:32:18,160 --> 00:32:23,620
+we check while current is not none, uh, more than one person seems to have gone around this loop
+
+311
+00:32:23,620 --> 00:32:32,980
+once. Um, uh, maybe they didn't do exactly this thing, but they did something sort of like this.
+
+312
+00:32:32,980 --> 00:32:40,580
+And then they stopped here and that's, um, wrong. Uh, the while loop, you know, the current is not
+
+313
+00:32:40,580 --> 00:32:45,990
+none. It's current is this right now. And this is not none follow equals current.
+
+314
+00:32:46,070 --> 00:32:54,610
+Next. Okay. Oh, I'm just gonna redraw these a bit. Hang on. I just thought of a way to make this
+
+315
+00:32:54,610 --> 00:33:11,030
+clearer. Um, why is it every time I click that that happens. Okay. So following equals current
+
+316
+00:33:11,030 --> 00:33:18,190
+dot next. Well, current dot next is this right. It goes here and then there, remember this little,
+
+317
+00:33:18,190 --> 00:33:29,590
+like a little next there, right? So following equals current dot next current dot next equals
+
+318
+00:33:29,590 --> 00:33:31,190
+previous. Okay. Current dot next.
+
+319
+00:33:31,430 --> 00:33:37,230
+this memory cell right here so that's going to point to previous well previous points to here
+
+320
+00:33:37,230 --> 00:33:52,570
+so this arrow here now needs to point around to here um that was this one
+
+321
+00:33:52,570 --> 00:34:07,440
+previous equals current current equals following it's fun being able to like move the variable in
+
+322
+00:34:07,440 --> 00:34:11,260
+its arrow at least i'm getting some benefit from the way i'm doing it right like it's all these
+
+323
+00:34:11,260 --> 00:34:17,260
+ways that it's awkward doing it in paint but at least i get this as a benefit enjoy what you can
+
+324
+00:34:17,260 --> 00:34:22,080
+okay current equals following so i'm i've done this thing and now i go around the loop again
+
+325
+00:34:22,080 --> 00:34:28,540
+while current is not none is current none no current is pointing to uh to this node here
+
+326
+00:34:28,540 --> 00:34:36,860
+with a val element and a next element right and so following equals current.next okay well
+
+327
+00:34:36,860 --> 00:34:39,800
+current.next is the fourth node so i'm gonna
+
+328
+00:34:39,800 --> 00:34:39,900
+um
+
+329
+00:34:39,900 --> 00:34:40,800
+um
+
+330
+00:34:41,260 --> 00:34:47,420
+current.next equals previous and so this just happens over and over again
+
+331
+00:34:47,420 --> 00:34:55,520
+until you're all like super bored right this is almost impossible to read but you know
+
+332
+00:34:55,520 --> 00:35:01,240
+i don't know if that's better it's jumping over the line okay
+
+333
+00:35:01,240 --> 00:35:11,620
+um current next equals previous and then we just do this shuffle thing again previous equals current
+
+334
+00:35:11,620 --> 00:35:17,420
+current equals following right so you can see that every time i do this i'm going to have to do this
+
+335
+00:35:17,440 --> 00:35:23,200
+every time we're just like moving these along but in a particular order that lets us
+
+336
+00:35:25,120 --> 00:35:31,520
+fix this thing to go back so i'm just going to skip ahead this thing is going to point back
+
+337
+00:35:31,520 --> 00:35:34,880
+and this thing is going to point back and then these are going to all go like
+
+338
+00:35:40,830 --> 00:35:46,670
+this and now current is none and now we stop and then we do one more thing
+
+339
+00:35:48,190 --> 00:35:51,310
+oh god what did i do oh i did that oh that was kind of helpful
+
+340
+00:35:51,470 --> 00:35:51,630
+oh god what did i do oh that was kind of helpful
+
+341
+00:35:51,630 --> 00:35:56,110
+well tough um now the head
+
+342
+00:35:57,870 --> 00:36:10,050
+points to okay and what we've done is we've reversed a linked list so a few different
+
+343
+00:36:10,050 --> 00:36:13,730
+people asked me in class about how to reverse a linked list and i kind of went uh whatever
+
+344
+00:36:13,730 --> 00:36:20,370
+this is like just a distraction um you're not really gonna pay attention to my answer blah blah
+
+345
+00:36:20,370 --> 00:36:24,370
+blah but then i thought you know what why don't i show them the code to reverse linked list and
+
+346
+00:36:24,370 --> 00:36:28,290
+they can prove that they can read the code so that's what this question was this question was
+
+347
+00:36:28,290 --> 00:36:35,890
+this is a question about both tracing like in question one and a memory diagram question
+
+348
+00:36:35,890 --> 00:36:44,610
+and the tracing is the hard part i would argue um but i mean i think more both for me the tracing is
+
+349
+00:36:44,610 --> 00:36:50,930
+the hard part like it's just a bunch of work uh and then also i think people who did not get the
+
+350
+00:36:50,930 --> 00:36:56,290
+points for this more of them screwed up the tracing then screwed up the memory diagram but
+
+351
+00:36:56,290 --> 00:36:57,650
+some people just screwed up the memory diagram
+
+352
+00:36:58,450 --> 00:37:11,650
+and that's question six yeah that got a little drunk there for a sec okay question seven is a
+
+353
+00:37:11,650 --> 00:37:16,050
+tree traversal algorithm so you need to write a tree traversal otherwise you're not going to get
+
+354
+00:37:16,050 --> 00:37:21,730
+to the place you need to get to i will say that although some people failed to write a working
+
+355
+00:37:21,730 --> 00:37:29,410
+tree traversal uh you know and you should you should make sure you can do that uh i will say
+
+356
+00:37:29,410 --> 00:37:33,730
+that i'm not sure that too many people
+
+357
+00:37:36,420 --> 00:37:41,700
+like did something like i don't know how to say this in previous semesters
+
+358
+00:37:41,700 --> 00:37:44,500
+some people wrote some really goofy stuff i'm just like did you know
+
+359
+00:37:48,340 --> 00:37:51,860
+and there wasn't too much that here um that was nice
+
+360
+00:38:01,140 --> 00:38:05,460
+okay so let's just real write out a treat for us real quick and then figure out how it helps us
+
+361
+00:38:11,580 --> 00:38:11,900
+deaf
+
+362
+00:38:29,940 --> 00:38:33,700
+this isn't really an important part of the question but like i didn't want people confused
+
+363
+00:38:33,700 --> 00:38:38,980
+by it so i just gave an explicit instruction of what to do there it's kind of not like if
+
+364
+00:38:38,980 --> 00:38:46,580
+you actually wanted to work in real life this would matter but whatever um okay so let's see
+
+365
+00:38:46,580 --> 00:39:29,310
+um i need some more space here into the rook push that won't help um child's
+
+366
+00:39:32,820 --> 00:39:37,620
+okay so there's our tree traversal right and then if we finish the tree traversal and we haven't
+
+367
+00:39:37,620 --> 00:39:38,180
+succeeded
+
+368
+00:39:39,380 --> 00:39:43,300
+um we return none that's the thing about uh if it's impossible to find it
+
+369
+00:39:49,500 --> 00:39:54,940
+okay so how do we do the actual thing well if the child that you're looking at
+
+370
+00:39:58,270 --> 00:40:03,950
+is the target node and there's no val needed here like like i i didn't penalize people very heavily
+
+371
+00:40:03,950 --> 00:40:11,150
+if at all for being like if child is value or value is target notice but like um i don't know
+
+372
+00:40:11,150 --> 00:40:15,710
+reread the question and hopefully you'll see that it's just as simple as this okay so if the child
+
+373
+00:40:15,710 --> 00:40:22,110
+is the target node then that means that you are the parent of that child and that's what we want
+
+374
+00:40:27,170 --> 00:40:36,180
+and it's just this this is it right so this is like the um like the linked list traversal
+
+375
+00:40:36,180 --> 00:40:39,700
+there's basically two pieces of this like there's just can you write a traversal correctly
+
+376
+00:40:40,340 --> 00:40:49,300
+um and there's can you do something with it in this case this silly find a parent task um
+
+377
+00:40:51,140 --> 00:40:51,640
+yeah
+
+378
+00:40:53,540 --> 00:40:59,540
+this was a second question about near transfer algorithmic design right like this is very very
+
+379
+00:40:59,540 --> 00:41:04,660
+simple algorithm design but it's like you know you didn't get this in class it's like a sort of
+
+380
+00:41:04,660 --> 00:41:09,780
+a new thing for you this exact exact algorithm but it's like very very very very very similar
+
+381
+00:41:10,740 --> 00:41:18,660
+to algorithms that you got on the lab um i'm supposed to teach you how to design new
+
+382
+00:41:18,660 --> 00:41:21,140
+algorithms which is absolutely nonsense so we have to pretend this is a new algorithm
+
+383
+00:41:21,140 --> 00:41:25,300
+when we're designing it like i don't know it's a bit you can you can close your mouth if you're not
+
+384
+00:41:25,540 --> 00:41:31,620
+close your eyes and call it good enough huh this video is going really fast and suddenly
+
+385
+00:41:31,620 --> 00:41:40,620
+it's been 41 minutes i am ready to stop doing this um let's do one more okay i'm not really
+
+386
+00:41:40,620 --> 00:41:53,630
+gonna do this one but i'm gonna sort of half do it okay this is an alternate way of implementing
+
+387
+00:41:53,630 --> 00:41:59,710
+binary search that does not mean i just renamed variables it does assume the haystack is listed
+
+388
+00:41:59,710 --> 00:42:04,990
+sorted order it works correctly there's some lines missing fill in all the blanks blah blah blah one
+
+389
+00:42:04,990 --> 00:42:08,910
+of these blanks does nothing it just says foo equals foo somebody trolled me by writing fu there
+
+390
+00:42:08,910 --> 00:42:17,470
+i thought that was actually actually kind of made me sad actually anyway um let me see so the the
+
+391
+00:42:17,470 --> 00:42:27,790
+thing that's going on here is that um you normally have some region you're looking at where hi is a
+
+392
+00:42:27,790 --> 00:42:37,310
+index of you know of this spot and that's not high that's low hi is an index of this spot and low is
+
+393
+00:42:37,710 --> 00:42:42,870
+this spot. And that's a reasonable way of saying, you know, what is my region of concern? But in
+
+394
+00:42:42,870 --> 00:42:50,610
+this, it turns out what we're going to do is we're going to have, um, you know, start be the same as
+
+395
+00:42:50,610 --> 00:43:04,390
+low, but then we're going to sort of have this distance be size, right? And so basically high
+
+396
+00:43:04,390 --> 00:43:10,990
+equals start plus. Wow. Okay. I can do better than that. That's too much. That's too much.
+
+397
+00:43:25,740 --> 00:43:31,620
+Oh, Ooh, I can. Oh, that's better than MS paint. I can undo and get my selection of the area back.
+
+398
+00:43:32,060 --> 00:43:37,020
+Okay. That was nice. Okay. So this is basically the trick is that every time you want high,
+
+399
+00:43:37,020 --> 00:43:45,020
+it's actually in start plus size, right? So, um, if you compare a normal binary search to this,
+
+400
+00:43:45,020 --> 00:43:48,040
+you'll notice that you, you can't just do size over two to get
+
+401
+00:43:48,040 --> 00:44:00,490
+the midpoint. Um, but you can do size over two to get like this, um, this distance here,
+
+402
+00:44:00,490 --> 00:44:05,810
+right? That's size over two. And so then mid becomes this halfway between, like,
+
+403
+00:44:05,830 --> 00:44:10,410
+we don't actually have a high, right? Mid becomes this halfway between that's the same as, um,
+
+404
+00:44:10,690 --> 00:44:14,730
+like mid works the same. This line is exactly the same as a regular binary search. And so that
+
+405
+00:44:14,730 --> 00:44:17,910
+means that mid means the same thing. And then you can kind of work backwards from that a little bit
+
+406
+00:44:17,910 --> 00:44:22,850
+here. Um, and then if you want to go,
+
+407
+00:44:22,910 --> 00:44:41,980
+left, you leave start alone. That's the one that's the same and size equals half. And if
+
+408
+00:44:41,980 --> 00:44:48,700
+you want to go to the right, start equals start. Oh, sorry. Start equals mid is a,
+
+409
+00:44:48,760 --> 00:44:51,900
+is a good way to write that, but you can just write start equals half if you want, but, um,
+
+410
+00:44:51,900 --> 00:45:01,640
+mid and size equals technically it's size minus half,
+
+411
+00:45:05,610 --> 00:45:10,230
+but I gave everybody, uh, anybody who wrote just half in there got the point. Um, even though that
+
+412
+00:45:10,230 --> 00:45:13,930
+could be off by one, like it might not be technically correct, but like that's getting
+
+413
+00:45:13,930 --> 00:45:18,070
+into pretty fussy territory. So whatever that looks like an equal sign that I read it
+
+414
+00:45:18,070 --> 00:45:44,200
+size minus half mid size minus half start half be pretty funny. If I got these backwards,
+
+415
+00:45:44,200 --> 00:45:48,700
+like if I, if I, if the one that I said was half was actually size minus half,
+
+416
+00:45:48,800 --> 00:45:49,980
+I guess that wouldn't be that funny.
+
+417
+00:45:51,320 --> 00:45:55,220
+Okay. So if you just, I, several people just were like,
+
+418
+00:45:55,220 --> 00:46:00,480
+cross that out and wrote high. And then it's like, just wrote high here and stuff.
+
+419
+00:46:00,640 --> 00:46:07,200
+It's like, that's not like you need to actually read what's weird. This was a, this was, I mean,
+
+420
+00:46:07,200 --> 00:46:11,760
+we're getting to question eight here. It's supposed to be getting hard. Um,
+
+421
+00:46:12,440 --> 00:46:20,100
+this question was like, can you, do you understand what by research needs to get done? Like, like,
+
+422
+00:46:20,100 --> 00:46:21,080
+how does it work?
+
+423
+00:46:21,320 --> 00:46:22,160
+Yeah.
+
+424
+00:46:22,160 --> 00:46:22,940
+Yeah.
+
+425
+00:46:22,940 --> 00:46:27,080
+I mean, I've been dealing with it already. And so I were reading it for a couple decades
+
+426
+00:46:27,080 --> 00:46:41,810
+and I've written it for, I'm probably starting to expect a new generation to do that. So I
+
+427
+00:46:41,810 --> 00:46:45,570
+don't know. I'm not sure. But, I'm not sure if I get, I'm not sure if I'm writing it
+
+428
+00:46:45,570 --> 00:46:49,310
+just for fun. I'm probably just not that much better at it. But I'm sure if I'm writing
+
+429
+00:46:49,310 --> 00:46:50,790
+it to look, I just really want to learn that.
+
+430
+00:46:50,790 --> 00:46:54,510
+Well, if you're, if you're looking at the words you're saying in terms of whether it's
+
+431
+00:46:54,510 --> 00:46:56,310
+about the word or that, or the Monday afternoon game, I'm not sure if you've done that. But
+
+432
+00:46:56,310 --> 00:46:57,330
+I'm not sure. I'm not sure if I'm going to, I'm not going to use it all the time. I'm
+
+433
+00:46:57,330 --> 00:46:59,970
+Anyway, there's just one thing here.
+
+434
+00:46:59,970 --> 00:47:03,090
+And we talked about this in class today.
+
+435
+00:47:03,090 --> 00:47:04,170
+Hopefully I remember to talk about it
+
+436
+00:47:04,170 --> 00:47:06,590
+with the other sets this week.
+
+437
+00:47:06,590 --> 00:47:07,970
+I probably will.
+
+438
+00:47:07,970 --> 00:47:10,210
+That right there is too slow.
+
+439
+00:47:10,210 --> 00:47:12,470
+Oh, one thing I'll say is that like,
+
+440
+00:47:12,470 --> 00:47:13,690
+a lot of people just didn't do this.
+
+441
+00:47:13,690 --> 00:47:15,650
+And I know it's not in bold, but like,
+
+442
+00:47:15,650 --> 00:47:20,610
+ah, you know, anything about this would have been helpful.
+
+443
+00:47:20,610 --> 00:47:22,830
+The thing that you're supposed to write here
+
+444
+00:47:22,830 --> 00:47:24,350
+is that count is the right thing.
+
+445
+00:47:24,350 --> 00:47:25,910
+Count is log N.
+
+446
+00:47:25,910 --> 00:47:28,370
+So the problem is not the,
+
+447
+00:47:28,370 --> 00:47:29,830
+how many times does this go around?
+
+448
+00:47:29,830 --> 00:47:33,110
+Now that's a little tricky to figure out, you know,
+
+449
+00:47:33,110 --> 00:47:36,730
+but that was what I was hoping people would do.
+
+450
+00:47:36,730 --> 00:47:37,830
+And then why is it slow?
+
+451
+00:47:37,830 --> 00:47:40,770
+Well, it's slow because the slices are slow.
+
+452
+00:47:41,970 --> 00:47:46,970
+And we're talking this week about the correct way
+
+453
+00:47:47,430 --> 00:47:49,570
+to do the worst case big O time complexity.
+
+454
+00:47:49,570 --> 00:47:53,270
+But I basically took anything that was reasonable.
+
+455
+00:47:53,270 --> 00:47:55,890
+Like, oh, I get it.
+
+456
+00:47:55,890 --> 00:47:57,770
+I didn't really teach you how to do this.
+
+457
+00:47:57,770 --> 00:48:00,430
+Therefore, you thought this answer.
+
+458
+00:48:00,430 --> 00:48:01,490
+Okay, sure.
+
+459
+00:48:01,490 --> 00:48:02,550
+Makes sense.
+
+460
+00:48:02,550 --> 00:48:07,550
+So N is the right answer.
+
+461
+00:48:07,870 --> 00:48:09,370
+N log N, I totally take that.
+
+462
+00:48:09,370 --> 00:48:10,210
+That's what I, honestly,
+
+463
+00:48:10,210 --> 00:48:11,510
+I think you probably should have written N log N,
+
+464
+00:48:11,510 --> 00:48:12,350
+even though it's wrong.
+
+465
+00:48:15,290 --> 00:48:16,850
+I don't remember if I took N squared.
+
+466
+00:48:17,830 --> 00:48:22,450
+But if you wrote log N, no, that's wrong.
+
+467
+00:48:22,450 --> 00:48:25,170
+And question 10 is about trees and linked lists
+
+468
+00:48:25,170 --> 00:48:26,090
+at the same time.
+
+469
+00:48:26,090 --> 00:48:27,250
+And if you know, you know, if you don't, you know,
+
+470
+00:48:27,250 --> 00:48:30,590
+okay, I hope this was worth an hour of my life.
+
+471
+00:48:30,590 --> 00:48:32,470
+Plus all the time it took me to set up OBS
+
+472
+00:48:32,470 --> 00:48:33,930
+just for one video.
+
+473
+00:48:33,930 --> 00:48:38,930
+Hope at least one of you is still listening and got benefit.
+
+474
+00:48:40,150 --> 00:48:42,450
+Good luck on the final.
+
+475
+00:48:42,450 --> 00:48:43,650
+I hope this helps.
+
+476
+00:48:43,650 --> 00:48:44,490
+I'm going to bed.

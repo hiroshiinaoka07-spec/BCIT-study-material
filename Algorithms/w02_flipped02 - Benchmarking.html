@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head></head><body style="color: rgb(32, 33, 34); font-family: undefined;"><div>
+<ul data-line="6" dir="auto"></ul>
+<h1 data-line="22" dir="auto" id="flipped-2--introduction-to-timing-in-python">Flipped 2 : Introduction to Timing (Benchmarking) in Python</h1>
+<h2 data-line="24" dir="auto" id="the-basics">The Basics</h2>
+<p data-line="26" dir="auto">In this writeup, you should learn some things about how to time things in Python.</p>
+<p data-line="28" dir="auto">What do I mean "time things"? I mean, using Python to measure how long it takes for Python to do something else (like run a function).</p>
+<p data-line="30" dir="auto">It's actually really simple (plus some details). To time something, you just....</p>
+<ol data-line="32" dir="auto">
+<li data-line="32" dir="auto">See what time it is, write that down</li>
+<li data-line="33" dir="auto">Do the thing</li>
+<li data-line="34" dir="auto">See what time it is, write that down</li>
+<li data-line="35" dir="auto">Subtract them, get the difference.</li>
+</ol>
+<p data-line="37" dir="auto">From here, it's all details!</p>
+<h2 data-line="40" dir="auto" id="detail-how-do-we-get-the-time">Detail: How do we get the time?</h2>
+<p data-line="42" dir="auto">In Python, you've got a few options. First I'm going to tell you the not-as-good option.</p>
+<p data-line="44" dir="auto">You can use&nbsp;<code>time.time()</code>. This is good for most purposes, because you can use it to find out the actual time. The problem is, on some architectures, it might not be as accurate as possible. So there's an alternative:&nbsp;<code>time.perf_counter()</code>. This timer is "as accurate as possible", so you should use this. Why not use it for everything? Because the reference point is some random nonsense, so the only thing you can legitimately use&nbsp;<code>perf_counter</code>&nbsp;for is what we're doing: two measurements, subtract, use the difference. Don't use it for anything else. You should memorize "perf_counter" for quizzes/exams/etc. I'm not always going to tell you what you should memorize, but it's the beginning of term.</p>
+<p data-line="46" dir="auto">So, that's how we get the time.&nbsp;<code>time.perf_counter()</code>.</p>
+<p data-line="48" dir="auto">Both&nbsp;<code>time.time()</code>&nbsp;and&nbsp;<code>time.perf_counter()</code>&nbsp;operate in seconds, and they can return fractional values (i.e. floating point), so that's good.</p>
+<h2 data-line="50" dir="auto" id="detail-theres-noise-so-measure-many-times">Detail: There's noise, so measure many times</h2>
+<p data-line="52" dir="auto">We'll cover this more later, but various things can add variability ("noise") to your measurements. So make lots of measurements! Like measure 1000 times, and get the average.</p>
+<p data-line="54" dir="auto">Of course, that makes the whole testing take longer. Oh well, that's the cost of getting decent answers.</p>
+<h3 data-line="56" dir="auto" id="sub-detail-not-just-averages">Sub-detail: Not just averages</h3>
+<p data-line="58" dir="auto">I'll go into more detail later, but I would recommend that you put all the individual times into a list, and then calculate multiple stats on them. Like mean and also median, and maybe 10th percentile and 90th percentile.</p>
+<h2 data-line="60" dir="auto" id="detail-do-not-measure-the-setup">Detail: Do not measure the setup!</h2>
+<p data-line="62" dir="auto">If you want to measure how long it takes to run a marathon (a few hours?), and you accidentally measure from the time we invite the athletes until the time we award the prizes (several months?), your times are not very useful. In the case of the marathon you're gonna figure it out, but with code, you might not know what is reasonable, so you might just trust the numbers, even though you timed the wrong thing.</p>
+<p data-line="64" dir="auto">Leaving the metaphor, what's a real example? What if you want to test binary_search, and you make a random list, and sort it (binary search needs to be sorted!), and then binary_search it. Let me assure you, sorting is going to take a LOT longer than the binary_search. So if you time all of that, it's effectively like the only thing you timed was the sorting. So! This is the biggest novice mistake, and it's super easy to avoid:&nbsp;<strong>don't measure the setup</strong>. Often "the setup" is the part where you make the input.</p>
+<h2 data-line="67" dir="auto" id="detail-try-different-inputs">Detail: try different inputs</h2>
+<p data-line="69" dir="auto">Again we'll discuss more later, but some inputs are faster than others. For example, which of these completes faster? Why?</p>
+<pre><code data-line="72" dir="auto">
+ind1 = linear_search(2, [2, 8, 10, 13, 14, 16, 18, 20, 23, 24, 26, 30, 32, 33, 44, 46, 52, 56, 72])
+ind2 = linear_search(3, [2, 8, 10, 13, 14, 16, 18, 20, 23, 24, 26, 30, 32, 33, 44, 46, 52, 56, 72])
+
+</code><button aria-label="Copy code block"></button></pre>
+<h2 data-line="80" dir="auto" id="the-code">The code</h2>
+<p data-line="84" dir="auto">So what does that leave us with?</p>
+<pre><code data-line="86" dir="auto">
+import statistics
+import time
+
+
+sample_data = make_input(n)    # this line is just an example
+
+times = []
+for i in range(num_trials):         
+    before = time.perf_counter()
+    actual_race(sample_data)
+    after = time.perf_counter()
+    delta = after - before             # think about it, why did I not do "before - after"
+    times.append(delta)
+
+print("mean: ", statistics.mean(times))
+print("median: ", statistics.median(times))
+# maybe do some other statistics
+</code></pre>
+</div></body></html>

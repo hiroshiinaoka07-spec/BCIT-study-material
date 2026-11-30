@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head></head><body style="color: rgb(32, 33, 34); font-family: undefined;"><p>I forgot this in the video, so I'll just add it in a file note.</p>
+<p></p>
+<p>I have made a few small changes to the code from the end of the video, and you should be able to know what those changes do.&nbsp; &nbsp;Try to figure it out, and then run it.&nbsp; And also, see if you can guess what the memory diagram looks like, like I suggest that you draw it on paper, and then check it in PythonTutor.&nbsp; (Obviously it's ALMOST the same as the diagram at the end of the video; I have marked all of the differences.)</p>
+<p></p>
+<p></p>
+<div>
+<div><code>class Pastry:</code></div>
+<div><code>&nbsp; &nbsp; def __init__(self, typename):</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; self.type = typename</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; self.eatcount = 0</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; self.bites = []</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; self.seconds = None &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; # I added this after the video</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp;</code></div>
+<div><code>&nbsp; &nbsp; def eat(self):</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; self.eatcount += 1</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; prefix = ''</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; if len(self.bites) &gt; 0:</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; prefix = ", ".join(self.bites) + ", "</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; print(f"{prefix}ate the {self.type}, that makes {self.eatcount} times")</code></div>
+<br>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; if self.seconds: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;# I added this after the video</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; self.seconds.eat() &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;# I added this after the video</code></div>
+<br>
+<div><code>&nbsp; &nbsp; def bite(self, noise):</code></div>
+<div><code>&nbsp; &nbsp; &nbsp; &nbsp; self.bites.append(noise)</code></div>
+<br><br>
+<div><code>c = Pastry("cannoli")</code></div>
+<div><code>d = Pastry("danish")</code></div>
+<div><code>e = Pastry("eclair")</code></div>
+<br>
+<div><code>d.bite("chomp")</code></div>
+<div><code>d.bite("nom")</code></div>
+<div><code>d.bite("chew")</code></div>
+<br>
+<div><code>d.eat()</code></div>
+<br>
+<div><code>d.seconds = e &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; # I added this after the video</code></div>
+<br>
+<div><code>c.bite("slurp")</code></div>
+<br>
+<div><code>c.eat()</code></div>
+<div><code>d.eat()</code></div>
+</div></body></html>
