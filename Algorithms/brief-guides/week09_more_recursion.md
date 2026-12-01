@@ -1,11 +1,13 @@
 # Week 9 — More recursion
 
-Same theory as week 7. Two things are new:
+**Midterm depth:** this came after the midterm. Expect the final to ask about it the way the midterm asked about loops. That means a short trace, a "design a tree method" question (Q7, but recursive), and "use the return value" correctly.
 
-1. More than one recursive call in one case.
-2. You have to **use the return values**.
+Two things are new since week 7:
 
-## Two calls: the ruler
+- More than one recursive call in a case.
+- **Combining the return values.**
+
+## Several calls: the ruler
 
 ```python
 def ruler(n):
@@ -16,39 +18,23 @@ def ruler(n):
     ruler(n - 1)
 ```
 
-`ruler(3)` prints these dash counts: `1 2 1 3 1 2 1`. A ruler of n is the ruler of n − 1, then a line of n dashes, then the ruler of n − 1 again.
+`ruler(3)` prints these dash counts: `1 2 1 3 1 2 1`.
 
-## A variable number of calls: tree DFS
+## A variable number of calls: trees
 
 ```python
 def dfs_pre_order(self):
-    print(self.value)               # self first
+    print(self.value)               # node first
     for child in self.children:
         child.dfs_pre_order()
 
 def dfs_post_order(self):
     for child in self.children:
         child.dfs_post_order()
-    print(self.value)               # self last
+    print(self.value)               # node last
 ```
 
-There is no `if`, but there is still a base case. A leaf's loop runs zero times. Make sure the loop calls the **same** method it is inside.
-
-Example tree:
-
-```text
-        8
-    3       10
-  1   6       14
-     4  7    13
-```
-
-| Order | Visit order |
-| --- | --- |
-| Pre-order | 8 3 1 6 4 7 10 14 13 |
-| Post-order | 1 4 7 6 3 13 14 10 8 |
-
-Recursive post-order is the one that is actually easier than the loop version.
+The base case is "this node is a leaf." The loop runs zero times, so you don't need an `if`.
 
 ## Use the return value
 
@@ -56,56 +42,81 @@ Recursive post-order is the one that is actually easier than the loop version.
 def size(self):
     total = 1
     for child in self.children:
-        total += child.size()      # child.size() on its own line returns 1 for the whole tree
+        total += child.size()       # calling child.size() and ignoring it -> returns 1
     return total
 ```
 
-`root.size()` is 9. A leaf returns 1. A parent returns 1 plus the sizes of its children.
+| Method | Leaf returns | Parent combines |
+| --- | --- | --- |
+| `size` | 1 | 1 + the sum of the children |
+| `count_leaves` | 1 | the sum of the children |
+| `height` | 0 | 1 + the max of the children |
+| `postorder_values` | `[value]` | the children's lists joined, + `[value]` |
+| `find_*` | match or `None` | the first child result that is not `None` |
 
-Lab methods have the same shape. A leaf answers right away. A parent asks each child and combines:
+Lists (divide and conquer): split with slices, recurse on both halves, combine. `list_sum(lst[:mid]) + list_sum(lst[mid:])`.
 
-| Method | Combine |
-| --- | --- |
-| `count_leaves` | add the children's counts (a leaf returns 1) |
-| `height` | max of the children's heights, + 1 (a leaf returns 0) |
-| `postorder_values` | concatenate the children's lists, then add self |
-| `find_path` | return the first child's result that is not `None` |
+## Midterm-style practice
 
-## Lists: divide and conquer
+Use the week 6 practice tree:
+
+```text
+            R
+         /  |  \
+        S   T   U
+       / \      |
+      V   W     X
+          |    / \
+          Y   P   Q
+          |
+          Z
+```
+
+**1. Design (recursive).** Write `find_parent(self, targetNode)` recursively. It returns the parent, or `None` if `targetNode` is `self` or is not in the tree.
+
+**2. Design.** Write `count_one_child(self)`, which counts the nodes that have exactly one child. What does it return for R?
+
+**3. Trace.** What does `list_max([3, 9, 2, 7])` return? How many calls are made in total?
 
 ```python
-def list_sum_d_and_c(lst):
-    if lst == []:
-        return 0
+def list_max(lst):
     if len(lst) == 1:
         return lst[0]
     mid = len(lst) // 2
-    return list_sum_d_and_c(lst[:mid]) + list_sum_d_and_c(lst[mid:])
+    left = list_max(lst[:mid])
+    right = list_max(lst[mid:])
+    return left if left >= right else right
 ```
-
-1. Pick the smaller problems (on a list you choose the split; on a tree you are given the children).
-2. Recurse.
-3. Combine.
-
-`list_length_d_and_c` has the same shape. Slicing makes a new list every time.
-
-Other split patterns: `values[1:]` is "everything after the first item." `is_sorted_split` checks that both halves are sorted **and** that the left half's last item is no bigger than the right half's first item.
-
-## Likely quiz items
-
-- A stack-frame trace of a recursive call.
-- Ruler output.
-- Pre-order vs post-order on a tree.
-- A "use the return value" function, possibly a new one.
-
-## Quick check
-
-1. On the example tree, what are the leaf count and the height?
-2. What does the broken `size` (return value ignored) return for the root?
 
 <details><summary>Answers</summary>
 
-1. 4 leaves (1, 4, 7, 13). Height 3.
-2. 1.
+1.
+
+```python
+def find_parent(self, targetNode):
+    for child in self.children:
+        if child == targetNode:
+            return self
+        found = child.find_parent(targetNode)
+        if found is not None:
+            return found
+    return None
+```
+
+The `if found is not None` check is the "use the return value" part. Returning `child.find_parent(...)` directly would stop after the first child.
+
+2.
+
+```python
+def count_one_child(self):
+    total = 1 if len(self.children) == 1 else 0
+    for child in self.children:
+        total += child.count_one_child()
+    return total
+```
+
+It returns 3 for R (W, Y, and U).
+
+3. It returns 9. There are 7 calls: `[3, 9, 2, 7]`, `[3, 9]`, `[2, 7]`, and four single-element calls.
 
 </details>

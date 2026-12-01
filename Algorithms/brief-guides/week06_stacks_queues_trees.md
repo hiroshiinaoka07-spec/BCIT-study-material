@@ -1,102 +1,95 @@
 # Week 6 — Stacks, queues, trees, traversals
 
+**Midterm depth:**
+
+- Q2: six vocabulary questions on one tree.
+- Q7: design an **iterative** tree search (`find_parent`).
+- Q10: add up to two attributes per node so that `findLeaves()` runs in O(k), where k is the number of leaves.
+
+All three are "write a traversal you can do in your sleep, then add one idea."
+
 ## Stack and queue
 
 | | Stack | Queue |
 | --- | --- | --- |
-| Order | LIFO (last in, first out) | FIFO (first in, first out) |
-| Ops | `push`, `pop`, `peek` | `enqueue`, `dequeue`, `front` |
-| Python | list `append` + `pop()` | `collections.deque`: `append` + `popleft()` |
+| Order | LIFO | FIFO |
+| Python | list `append` + `pop()` | `deque`: `append` + `popleft()` |
 | Traversal | DFS | BFS |
 
-All ops are O(1), except a list used as a queue: `pop(0)` is O(n) because everything shifts. Use `deque`.
+`list.pop(0)` works as a dequeue but costs O(n). Use `deque.popleft()`, which is O(1).
 
-Trace quizzes: write the container after every operation, and keep a note of which end is the top or the front.
-
-```text
-push 1, push 2, push 3, pop -> 3, push 4, pop -> 4, pop -> 2     left: [1]
-```
-
-## Tree words
+## Tree vocabulary (Q2)
 
 | Word | Meaning |
 | --- | --- |
-| Root | No parent |
-| Leaf | No children |
-| Depth of a node | Edges **up** to the root. Root is 0 |
-| Height of a node | Edges **down** to its furthest leaf. A leaf is 0 |
-| Height of the tree | Height of the root, which is also the max depth |
-
-A node's height is about that node's subtree, not the whole tree.
+| Root / leaf | No parent / no children |
+| Parent, child, sibling | Siblings share a parent. A node is not its own sibling |
+| Ancestors | Parent, grandparent, … up to the root (he accepted with or without the node itself) |
+| Descendants / subtree | The node plus everything below it. The subtree size counts the node |
+| Depth of a node | Edges **up** to the root. The root is 0 |
+| Height of a node (or subtree) | Edges on the longest path **down** to a leaf. A leaf is 0 |
+| Height of the tree | Height of the root |
 
 ## Traversals
 
-| Name | Order |
-| --- | --- |
-| Pre-order | node, then children (left to right) |
-| In-order (binary only) | left, node, right |
-| Post-order | children, then node |
-| BFS / level order | level by level, left to right |
+Every node is visited once, so it is O(N).
 
-Every traversal is O(N).
+- **Pre-order DFS:** stack. Pop, visit, push children **reversed** so the leftmost child is popped next.
+- **BFS:** queue. Popleft, visit, append children left to right.
 
-Iterative DFS uses a stack. **Push children in reverse** so the leftmost child pops first. For a binary tree that means pushing right, then left.
-
-BFS uses a queue. `popleft`, then append the children left to right.
-
-## The lab tree
-
-```text
-            A
-         /  |  \
-        B   C   D
-       / \      |
-      E   F     G
-         / \   / \
-        H   I J   K
-```
-
-- DFS (pre-order): **A B E F H I C D G J K**
-- BFS: **A B C D E F G H I J K**
-- Height of A: 3. Leaves: E, H, I, C, J, K (6).
-
-## Lab methods (no recursion)
+Leaves in BFS order are not "left to right across the bottom." They come out level by level. The midterm tree's BFS leaves are `E H J P Q O M`.
 
 ```python
-def valuesDFS(self):
-    result, stack = [], [self]
+def preorder(self):
+    out, stack = [], [self]
     while stack:
         node = stack.pop()
-        result.append(node.val)
+        out.append(node.value)
         for child in reversed(node.children):
             stack.append(child)
-    return result
-
-def valuesBFS(self):
-    result, queue = [], deque([self])
-    while queue:
-        node = queue.popleft()
-        result.append(node.val)
-        queue.extend(node.children)
-    return result
+    return out
 ```
 
-- Carry `(node, depth)` pairs for `height`, `valuesAtDepth`, and `countAtEachDepth`.
-- Carry `(node, path)` for `pathTo`.
-- `findShallowest` must be BFS. The first match BFS hits is the closest to the root. In an unweighted graph, the first time BFS reaches a node it has used the fewest edges.
+## Design patterns from the midterm
 
-## Practice (from the self-test page)
+- **Find something about a node, given the node itself (Q7).** Traverse, and test each **child** against the target (`child == targetNode`). When it matches, the current node is the parent. Compare nodes, not `.value`.
+- **Need extra info per node?** Push pairs, such as `(node, depth)` or `(node, path)`.
+- **Make a repeated query fast (Q10).** During one O(n) traversal, thread a **linked list** through the nodes you care about, using new attributes (`first_leaf`, `next_leaf`). Later queries just walk that chain. Full solution in week 8.
 
-Write out the tree words from memory, then check. Make a tree with 10 to 20 nodes and uneven branching, then write all five traversals. Pick nodes and find their depth and height.
+## Midterm-style practice
 
-## Quick check
+```text
+            R
+         /  |  \
+        S   T   U
+       / \      |
+      V   W     X
+          |    / \
+          Y   P   Q
+          |
+          Z
+```
 
-1. In the lab tree, what are F's depth and height?
-2. Why is `pop(0)` a bad dequeue?
+**1.** Give the leaves, depth of Y, height of the subtree at S, ancestors of Z, size of the subtree at U, siblings of S, and the BFS order.
+
+**2. Design (iterative).** Write `depth_of(self, targetNode)`. It returns the depth of `targetNode` measured from `self`, or `None` if `targetNode` is not in the tree.
 
 <details><summary>Answers</summary>
 
-1. Depth 2, height 1.
-2. It shifts every element, so it costs O(n). `deque.popleft()` is O(1).
+1. Leaves V, Z, T, P, Q. Depth of Y: 3. Height at S: 3 (S, W, Y, Z). Ancestors of Z: R, S, W, Y. Subtree at U: 4. Siblings of S: T, U. BFS: R S T U V W X Y P Q Z.
+
+2.
+
+```python
+def depth_of(self, targetNode):
+    stack = [(self, 0)]
+    while stack:
+        node, depth = stack.pop()
+        if node == targetNode:
+            return depth
+        for child in node.children:
+            stack.append((child, depth + 1))
+    return None
+```
 
 </details>

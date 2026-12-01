@@ -1,0 +1,280 @@
+
+
+──────────────────────────────────────────────────────────────────
+
+1.  [00:00:22]
+
+Consider the following Python code:
+
+    def rearrange(data):
+        left = 0
+        right = len(data) - 1
+
+        while left < right:
+            if data[left] > data[right]:
+                data[left], data[right] = (
+                    data[right], data[left]
+                )
+            left += 1
+            right -= 1
+
+    data = [8, 2, 3, 4, 5, 6, 1, 7]
+    rearrange(data)
+    print(data)
+
+What is printed?
+
+──────────────────────────────────────────────────────────────────
+
+2.  [00:05:58]
+
+Consider the following tree. Depth and height are measured in edges (the root has depth 0).
+
+    A
+    ├── B
+    │   ├── E
+    │   └── F
+    │       ├── J
+    │       └── K
+    │           └── L
+    │               └── M
+    ├── C
+    │   └── G
+    │       └── N
+    │           └── O
+    └── D
+        ├── H
+        └── I
+            ├── P
+            └── Q
+
+1. List all the leaf nodes.
+2. What is the depth of node N?
+3. What is the height of the subtree rooted at B?
+4. List all the ancestors of node L.
+5. How many nodes are in the subtree rooted at D?
+6. List all the siblings of node K.
+
+──────────────────────────────────────────────────────────────────
+
+3.  [00:08:18]
+
+Consider the following class, which represents nodes in a singly linked list:
+
+    class Node:
+        def __init__(self, value):
+            self.value = value
+            self.next = None
+
+Write a function count_pairs(head, target) that counts how many pairs of adjacent nodes have values that add up to target. (Or you may write a method, count_pairs(self, target); it's equivalent.)
+
+For example, consider this linked list:
+
+    head
+     ↓
+     4 → 7 → 3 → 8 → 2 → 9 → 5 → None
+
+If target is 11, the function should return 3, because the adjacent pairs (4, 7), (3, 8), and (2, 9) each add up to 11.
+
+Each pair of adjacent nodes should be counted once. Pairs are allowed to overlap (a node can belong to two different pairs).
+
+You may assume that the list contains at least one node, and that all .value attributes contain numbers. Do not modify the linked list or convert it into a Python list.
+
+    def count_pairs(head, target):
+        # Your code here
+
+──────────────────────────────────────────────────────────────────
+
+4.  [00:13:47]
+
+The following function takes an n × n RGB image. The image is a list of n rows, each containing n pixels. Each pixel is a list of three numbers, representing its red, green, and blue values.
+
+For each pixel and colour channel, the function calculates how many pixels in the entire image have a smaller value in that channel.
+
+    def rank_colors(image):
+        n = len(image)
+        ranks = []
+        for row in range(n):
+            rank_row = []
+            for col in range(n):
+                rank_row.append([0, 0, 0])
+            ranks.append(rank_row)
+        for row in range(n):
+            for col in range(n):
+                for channel in range(3):
+                    for other_row in range(n):
+                        for other_col in range(n):
+                            if (image[other_row][other_col][channel]
+                                    < image[row][col][channel]):
+                                ranks[row][col][channel] += 1
+        return ranks
+
+Determine the worst-case Big-O time complexity of this function, in terms of n. Annotate every line of code with its cost or repetition count. Show how those costs combine, starting at the innermost loops and working outwards.
+
+Most of the marks for this question are for your analysis, not your final answer. You must show your work to receive credit. Simply writing the correct Big-O expression, without adequate supporting work, will earn zero marks.
+
+──────────────────────────────────────────────────────────────────
+
+5.  [00:18:41]
+
+Consider the following Python code:
+
+    data = [[2, 5], [9], [14, 20, 27]]
+    left = [data[2], data[0]]
+    right = data[1]
+
+    left[1][0] = right[0]
+    data[1] = left[0]
+    right.append(left[0][2])
+    data[2][1] = right[1]
+
+Draw a complete memory diagram showing the state after all of this code has finished executing.
+
+Your diagram must show all variables, all list objects, their final contents, and the references connecting them. Each distinct list object should appear only once in your diagram.
+
+──────────────────────────────────────────────────────────────────
+
+6.  [00:28:49]
+
+Consider the following Python code:
+
+    class Node:
+        def __init__(self, value):
+            self.value = value
+            self.next = None
+
+    head = Node("G")
+    head.next = Node("F")
+    head.next.next = Node("K")
+    head.next.next.next = Node("B")
+    head.next.next.next.next = Node("M")
+
+    previous = None
+    current = head
+
+    while current is not None:
+        following = current.next
+        current.next = previous
+        previous = current
+        current = following
+
+    head = previous
+
+Draw a complete memory diagram showing the state after all of this code has finished executing.
+
+Your diagram must show all variables and all five Node objects, including their .value and .next attributes and all references connecting them.
+
+──────────────────────────────────────────────────────────────────
+
+7.  [00:37:16]
+
+Consider the following class, which represents nodes in a rooted tree:
+
+    class TreeNode:
+        def __init__(self, value):
+            self.value = value
+            self.children = []
+
+        def find_parent(self, targetNode):
+            # Your code here
+
+Implement find_parent using an iterative algorithm (no recursion). Search the tree rooted at self, and return the TreeNode object that is the parent of targetNode.
+
+Return None if self is the same node as targetNode, or if it is impossible to find targetNode's parent within this tree (for example, if targetNode is not in the tree).
+
+Of course, this problem would be trivial if the TreeNode class had a .parent property, but unfortunately it does not. And no, you may not add such a property. Your task is to figure out how to do it without that property.
+
+──────────────────────────────────────────────────────────────────
+
+8.  [00:41:55]
+
+The following code is an alternate, slightly whimsical way of implementing binary search. It assumes that haystack is a list sorted in ascending order.
+
+The algorithm works correctly—or at least, it would work correctly, if there weren't a few lines missing.
+
+Fill in all four blanks to make the binary search work correctly, returning the index of needle if it is present, or None if it is absent. Your completed algorithm must run in O(log n) time.
+
+Note that I've given you four blanks, but in my solution, one of those blanks basically does nothing (in effect, it says foo = foo). I think you probably should solve it the same way, but that's just a hint, not a requirement.
+
+    def binary_search(haystack, needle):
+        start = 0
+        size = len(haystack)
+
+        if size == 0:
+            return None
+
+        while True:
+            half = size // 2
+            mid = start + half
+
+            if haystack[mid] <= needle:
+                start = ____________
+                size = ____________
+            else:
+                start = ____________
+                size = ____________
+
+            if size <= 1:
+                break
+
+        if size == 1 and haystack[start] == needle:
+            return start
+        else:
+            return None
+
+──────────────────────────────────────────────────────────────────
+
+9.  [00:46:57]
+
+The following is an implementation of binary search on a list sorted in ascending order:
+
+    def binary_search(data, target):
+        count = 0
+        while len(data) > 0:
+            count += 1
+            mid = len(data) // 2
+            if data[mid] == target:
+                print(count)
+                return True
+            elif data[mid] < target:
+                data = data[mid + 1:]
+            else:
+                data = data[:mid]
+        print(count)
+        return False
+
+The function returns correct results, but on very large lists it is surprisingly slow. The programmer has added a counter to investigate whether the algorithm is taking too many iterations. Consider unsuccessful searches when comparing different input sizes.
+
+Explain what the printed counts should look like as the size of the input grows, and what that tells you about the cause of the slowdown.
+
+Explain why this implementation is slow, and determine its worst-case Big-O time complexity. Why is it different from the usual O(log n) complexity of binary search?
+
+──────────────────────────────────────────────────────────────────
+
+10.  [试卷照片]
+
+Consider this TreeNode class. Its findLeaves() method prints the values of all the leaves in breadth-first order.
+
+    class TreeNode:
+        def __init__(self, value):
+            self.value = value
+            self.children = []
+
+        def findLeaves(self):
+            queue = [self]
+            while queue:
+                node = queue.pop(0)
+                if len(node.children) == 0:
+                    print(node.value)
+                for child in node.children:
+                    queue.append(child)
+
+Suppose we want to call findLeaves() repeatedly on the same tree, without traversing all of its internal nodes every time. We would like to do some preprocessing just once, using a new method called cacheFindLeaves().
+
+Modify __init__ and findLeaves, and implement cacheFindLeaves so that, after calling cacheFindLeaves() on a node, a subsequent call to findLeaves() on that same node prints exactly the same leaves in exactly the same order as the original method, in O(k) time, where k is the number of leaves.
+
+You may use ordinary temporary data structures while cacheFindLeaves() runs. It may take O(n) time, where n is the number of nodes. But after it returns, the only additional information that may remain is at most two new attributes per TreeNode object. Each of those attributes may hold only a number, None, or a reference to a TreeNode.
+
+Do not modify .value or .children, change the structure of the tree, create any additional TreeNode objects, or retain any other collections, global variables, or class-level caches. Your methods must be iterative (no recursion). Assume the tree does not change between caching and finding leaves.
+
+Write your complete implementations of the necessary methods.

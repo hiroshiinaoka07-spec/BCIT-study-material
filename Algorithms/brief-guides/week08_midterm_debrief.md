@@ -1,6 +1,8 @@
 # Week 8 — Midterm debrief (what he expects on the final)
 
-From `midterm_debriefing.mp4`. These are his answers and the mistakes he complained about. He said the same skills come back on the final.
+The full question text is in [`../Questions_1-10.txt`](../Questions_1-10.txt). The answers and complaints below come from `midterm_debriefing.mp4`. He said the same skills come back on the final.
+
+Q10 is not in the video, so its answer here is mine. I checked it in Python against the original method on the Q2 tree.
 
 ## Ground rules that cost people marks
 
@@ -174,6 +176,62 @@ The function slices: `data = data[mid + 1:]` and `data = data[:mid]`.
 - The printed `count` grows like **log n**, so the number of iterations is fine.
 - The slowdown comes from the slices. Each one copies, so the cost is n/2 + n/4 + … = **O(n)**.
 - He also accepted n log n. He did not accept log n.
+
+## Q10 — Cache the leaves so `findLeaves()` is O(k)
+
+The original `findLeaves` does a BFS (`queue.pop(0)`) and prints each leaf. The goal is to make repeated calls cost O(k) for k leaves. You get one O(n) preprocessing pass, and afterwards at most **two new attributes per node**, each holding a number, `None`, or a `TreeNode`. No saved lists, no recursion.
+
+The idea is to thread a **linked list** through the leaves, in BFS order:
+
+- `first_leaf` on the node you cached from.
+- `next_leaf` on each leaf.
+
+```python
+from collections import deque
+
+class TreeNode:
+    def __init__(self, value):
+        self.value = value
+        self.children = []
+        self.first_leaf = None      # set on the node cacheFindLeaves() was called on
+        self.next_leaf = None       # set on each leaf: the next leaf in BFS order
+
+    def cacheFindLeaves(self):
+        queue = deque([self])       # temporary; allowed while this runs
+        previous = None
+        while queue:
+            node = queue.popleft()  # O(1), so the whole pass is O(n)
+            if len(node.children) == 0:
+                if previous is None:
+                    self.first_leaf = node
+                else:
+                    previous.next_leaf = node
+                previous = node
+            for child in node.children:
+                queue.append(child)
+        previous.next_leaf = None   # end the chain (clears any stale link)
+
+    def findLeaves(self):
+        if self.first_leaf is not None:          # cached: walk the chain, O(k)
+            leaf = self.first_leaf
+            while leaf is not None:
+                print(leaf.value)
+                leaf = leaf.next_leaf
+            return
+        queue = [self]                           # not cached: original BFS
+        while queue:
+            node = queue.pop(0)
+            if len(node.children) == 0:
+                print(node.value)
+            for child in node.children:
+                queue.append(child)
+```
+
+- The order must match the original exactly, so the caching pass uses the same BFS.
+- On the Q2 tree, both versions print `E H J P Q O M`.
+- A tree that is a single leaf caches itself: `first_leaf` is `self`, and its `next_leaf` is `None`.
+- `previous` is never `None` at the end, because every tree has at least one leaf.
+- The `deque` is gone once `cacheFindLeaves` returns. All that remains are the two attributes.
 
 ## Quick check
 

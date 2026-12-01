@@ -1,49 +1,34 @@
 # Week 10 — Lab 10: selection, bubble, insertion sort
 
-All three are **functions that mutate the list they get** and return nothing useful. The tester ignores your return value and checks the list you were passed. Building a new list fails the test.
+**Midterm depth:** this came after the midterm. At the midterm's level, sorting questions look like:
 
-They share one picture: a **zone of order** and a **zone of chaos**. Order starts empty. Each pass moves one element into it. The three sorts differ in which element moves and how.
+- Trace the list after each pass (Q1).
+- Fill in the missing lines (Q8).
+- Annotate and give the Big O (Q4).
+- Explain which input makes it fast or slow (Q9).
 
-## Selection sort
+All three sorts **mutate the list** they get and return nothing useful. The tester checks the list you passed in.
 
-Find the minimum of the chaos zone. Swap it with the first chaos element.
+## The shared picture
+
+There is a zone of **order** and a zone of **chaos**. Each pass moves one element from chaos into order.
 
 ```python
-def selection_sort(seq):
+def selection_sort(seq):                # move the MIN of chaos to its front
     for i in range(len(seq)):
         min_index = i
         for j in range(i + 1, len(seq)):
             if seq[j] < seq[min_index]:
                 min_index = j
         seq[i], seq[min_index] = seq[min_index], seq[i]
-```
 
-`[4, 1, 3, 2]` becomes `[1, 4, 3, 2]`, then `[1, 2, 3, 4]`, then stays the same.
-
-It always scans the whole chaos zone: n(n − 1)/2 comparisons. **O(n²) on every input**, sorted or not.
-
-## Bubble sort (lab version)
-
-Sweep adjacent pairs and swap any that are out of order. The largest value in the range bubbles to the right end.
-
-```python
-def bubble_sort(seq):
-    for j in range(len(seq) - 1, 0, -1):     # stop is 0, so j = 1 is included
+def bubble_sort(seq):                   # adjacent swaps push the MAX right
+    for j in range(len(seq) - 1, 0, -1):
         for i in range(0, j):
             if seq[i] > seq[i + 1]:
                 seq[i], seq[i + 1] = seq[i + 1], seq[i]
-```
 
-`[4, 1, 3, 2]`: the first sweep gives `[1, 3, 2, 4]` with 4 home. The second gives `[1, 2, 3, 4]`.
-
-There is no early-exit flag, so it always does every sweep. **O(n²) on every input.**
-
-## Insertion sort
-
-Take the front element of the chaos zone. Walk it left, swapping, until it fits.
-
-```python
-def insertion_sort(seq):
+def insertion_sort(seq):                # walk the next element LEFT until it fits
     for i in range(1, len(seq)):
         j = i
         while j > 0 and seq[j] < seq[j - 1]:
@@ -51,30 +36,39 @@ def insertion_sort(seq):
             j -= 1
 ```
 
-`[4, 1, 3, 2]` becomes `[1, 4, 3, 2]`, then `[1, 3, 4, 2]`, then `[1, 2, 3, 4]`.
-
-The `while` stops early. An already-sorted list does one comparison per step, which is **O(n)**. Reverse-sorted is **O(n²)**.
-
-## Compare
-
-| | Moves into order | Sorted input | Worst |
+| | Sorted input | Worst | Why |
 | --- | --- | --- | --- |
-| Selection | min of chaos (full scan) | O(n²) | O(n²) |
-| Bubble (lab) | max of the unsorted prefix, by adjacent swaps | O(n²) | O(n²) |
-| Insertion | next element, walked left | **O(n)** | O(n²) |
+| Selection | O(n²) | O(n²) | always scans all of chaos |
+| Bubble (lab) | O(n²) | O(n²) | no early exit |
+| Insertion | **O(n)** | O(n²) | the `while` stops at once when the element is already in place |
 
-- Empty and length-1 lists fall out of the empty loops.
-- A strict `<` or `>` leaves equal items where they were.
-- Swap idiom: `a[i], a[j] = a[j], a[i]`.
+Big O work for selection sort:
 
-## Quick check
+- The inner loop runs n − 1, then n − 2, …, then 0 times.
+- That totals n(n − 1)/2 comparisons, each O(1).
+- So it is **O(n²)**.
 
-1. `[4, 1, 3, 2]` after the first selection pass? After the first bubble sweep?
-2. Which of the three is O(n) on sorted input, and why?
+## Midterm-style practice
+
+**1. Trace.** Give the list after each outer pass of `selection_sort([4, 3, 1, 2])`. Then do the same for `insertion_sort([5, 2, 4, 1])`, and count the insertion-sort swaps.
+
+**2. Fill in the blanks.**
+
+```python
+def insertion_sort(seq):
+    for i in range(________, len(seq)):
+        j = i
+        while ________ and seq[j] < seq[j - 1]:
+            seq[j], seq[j - 1] = seq[j - 1], seq[j]
+            j = ________
+```
+
+**3.** Which input makes insertion sort do the most swaps? How many swaps does that take for n items?
 
 <details><summary>Answers</summary>
 
-1. `[1, 4, 3, 2]`, then `[1, 3, 2, 4]`.
-2. Insertion. Each candidate is already bigger than its left neighbour, so the `while` stops after one comparison.
+1. Selection: `[1, 3, 4, 2]`, then `[1, 2, 4, 3]`, then `[1, 2, 3, 4]`, then no change. Insertion: `[2, 5, 4, 1]`, then `[2, 4, 5, 1]`, then `[1, 2, 4, 5]`. That is 1 + 1 + 3 = **5** swaps.
+2. `1`, `j > 0`, `j - 1`.
+3. Reverse-sorted input. Element i walks i steps, so 1 + 2 + … + (n − 1) = n(n − 1)/2 swaps, which is O(n²).
 
 </details>

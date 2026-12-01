@@ -1,77 +1,79 @@
 # Week 3 — Logs, math words, memory diagrams
 
-## Logs
+**Midterm depth:** Q5 was a full memory diagram: nested lists, aliases, index assignment, `append`, and 5 lists. About 40% of the class scored 75% or more, and he called it a gimme. This is the topic to drill. Logs only appeared as "O(log n)" in Q8 and Q9.
 
-\(\log_b(n) = x\) means \(b^x = n\). "b to the what gives n?"
+## Logs and math words (short)
 
-- Same thing as: how many times can you divide n by b before you reach 1?
-- Default base in computing: **2**.
-- Rewrite, do not evaluate: \(5^x = 47256\) becomes \(\log_5(47256) = x\).
-- Tournament problems: if \(1/k\) of the players survive each round, rounds to one winner is \(\log_k n\). Half survive is \(\log_2 n\). A quarter survive is \(\log_4 n\).
+- \(\log_b n = x\) means \(b^x = n\). It counts how many times you divide n by b to reach 1. In computing, the default base is 2.
+- If a fraction \(1/k\) survives each round, the number of rounds is \(\log_k n\).
+- Pick the most specific word: constant, logarithmic, linear, quadratic, polynomial (n is the base, e.g. \(n^5\)), exponential (n is the exponent, e.g. \(3^n\)).
 
-## Math words (pick the most specific)
+## Memory diagram rules
 
-| Word | Example |
-| --- | --- |
-| Constant | `y = 17` |
-| Logarithmic | `y = 5 log n` |
-| Linear | `y = 4n + 3` |
-| Quadratic | `y = 2n² + n` |
-| Polynomial | `y = n⁵` (n is the **base**) |
-| Exponential | `y = 3ⁿ` (n is the **exponent**) |
+1. **Count list literals that run.** Each `[...]` in the code that executes is one new list. `x = y`, `x = y[i]`, and `x[i] = y` never create a list.
+2. **Names are arrows.** Draw each variable once, with an arrow to its object.
+3. **Each list is drawn once.** Two arrows to the same list both point at that one box.
+4. **Numbers live inside the slot.** A slot holding a list holds an **arrow** to that list.
+5. **Mutation** (`x.append`, `x[i] = ...`) changes the box. Everyone who points at it sees the change.
+6. **Reassignment** (`x = ...`) only moves x's arrow.
 
-n² is polynomial (quadratic), not exponential. Look at where n sits.
+He gives zero for any of these:
 
-## Nested loops: every combination
+- A list drawn inside a list.
+- An arrow to *part* of a list.
+- Two arrows leaving one slot.
+- A slot holding both a number and an arrow.
+- An arrow pointing at a variable.
 
-```python
-for shelf in range(1, 4):
-    for slot in range(1, 3):
-        print(shelf, slot)    # 3 × 2 = 6 lines; the inner loop runs fully each time
-```
+When you change a slot, **erase** the old arrow.
 
-## Memory diagrams: 4 steps
+## How to work a Q5-style problem
 
-1. **Count list literals** that actually run (`[]`, `[1]`, `[a]`). `b = a` is not a new list.
-2. **Draw arrows** from each name to its object.
-3. **Show sharing.** Aliases share one box. List slots can be arrows to other lists.
-4. **Mutation vs reassignment:**
-   - `x.append(...)` and `x[i] = ...` change the box. Every arrow to it sees the change.
-   - `x = ...` moves only x's arrow. The old box is untouched.
+1. Read the lines that create lists. Draw each list once, and name it for yourself (L1, L2, …).
+2. For each later line, evaluate the **right side first**: follow the arrows to find the value or the list.
+3. Then find the target slot by following the arrows on the left side, and overwrite that slot.
+4. Re-count the lists at the end. The count must equal your step-1 count, plus any new literals that ran.
 
-Two identical literals are two different lists. `b = [10, 20]` when `a` is already `[10, 20]` is not an alias.
+Midterm Q5 ends with 5 lists. `data[1]` and `data[2]` both point at `[14, 27, 27]`. The worked answer is in week 8.
 
-## Worked example
+## Midterm-style practice
+
+Draw the final diagram, then give what `print(a, b, c)` shows.
 
 ```python
-a = []
-b = [a]
-c = a
-a = [99]
-c.append(10)
-print(a, b, c)    # [99] [[10]] [10]
+a = [1, 2]
+b = [a, [3]]
+c = b[1]
+b[0][1] = c
+c.append(a[0])
+a = [7]
+b[1] = a
 ```
 
-That makes 3 lists. `a = [99]` moved `a` away. `b[0]` and `c` still share the first list, and that list gets the 10.
+<details><summary>Answer</summary>
 
-## Objects work the same way
+There are 4 lists:
 
-```python
-cat.friend = dog
-dog.name = "Buddy"
-cat.friend.name   # "Buddy": same dog object
-```
+- L1 is the original `[1, 2]`.
+- L2 is `[3]`.
+- L3 is `b`'s outer list.
+- L4 is `[7]`.
 
-An attribute is a named slot holding an arrow.
+Step by step:
 
-## Quick check
+1. `c` → L2.
+2. `b[0][1] = c` sets L1 to `[1, →L2]`.
+3. `c.append(a[0])` appends 1, so L2 is `[3, 1]`.
+4. `a = [7]` moves `a` to L4.
+5. `b[1] = a` sets L3 to `[→L1, →L4]`.
 
-1. `a = [1]; b = [a, a]; c = a; c.append(2); b[0] = []`. What are `a`, `b`, and `c`?
-2. Most specific word for `y = n⁵`? For `y = 2ⁿ`?
+Final:
 
-<details><summary>Answers</summary>
+- `a` → L4 `[7]`
+- `b` → L3 `[→L1, →L4]`
+- L1 is `[1, →L2]`
+- `c` → L2 `[3, 1]`
 
-1. `a` and `c` are `[1, 2]`. `b` is `[[], [1, 2]]`. `b[0] = []` replaces one slot only.
-2. Polynomial. Exponential.
+Printed: `[7] [[1, [3, 1]], [7]] [3, 1]`.
 
 </details>

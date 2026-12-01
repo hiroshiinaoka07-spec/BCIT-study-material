@@ -1,13 +1,6 @@
 # Week 2 — Timing (benchmarking)
 
-## The recipe
-
-1. Read the clock.
-2. Do the thing.
-3. Read the clock.
-4. `after - before`.
-
-Use `time.perf_counter()`. Memorize the name. It takes no arguments, and the difference is in **seconds** (a float). Sleep time counts. `time.time()` works but can be less accurate. A `perf_counter` reading by itself is meaningless. Only the difference means anything.
+**Midterm depth:** no midterm question was on timing. Class quizzes asked you to name the timer and to spot bad timing code. Know the template and the four mistakes. That is enough.
 
 ## The template
 
@@ -26,38 +19,43 @@ for _ in range(num_trials):
 print(statistics.mean(times), statistics.median(times))
 ```
 
-## Mistakes they quiz
+`time.perf_counter()`:
 
-| Mistake | What goes wrong | Fix |
-| --- | --- | --- |
-| Timing the setup (build and sort the list, then search) | You measured the sort, not the search | Build first, start the clock right before the call |
-| One `before` above the trial loop | Each entry is cumulative time since the start, not one run | Put `before =` inside the loop |
-| One trial | Noise dominates | Many trials. Mean and median (and maybe 10th and 90th percentile) |
-| One input | Some inputs are faster | Try several. Worst case for search is an absent target |
+- Memorize the name. It takes no arguments.
+- The difference is in seconds (a float), and sleep time counts.
+- Only the **difference** between two readings means anything.
+- Prefer it over `time.time()`.
 
-## Linear vs binary timing
+## The four mistakes
 
-`data = list(range(n))` is sorted. `target = -77` is absent, so both searches hit the worst case.
+| Mistake | Fix |
+| --- | --- |
+| Timing the setup (building or sorting the list) | Build first, then start the clock right before the call |
+| One `before` above the trial loop, so each entry is cumulative | Put `before =` inside the loop |
+| One trial | Many trials. Report mean and median |
+| One input | Try several. Worst case for search is an absent target |
 
-| n | Linear checks | Binary checks |
-| --- | --- | --- |
-| 10 | about the same | about the same |
-| 1,000,000 | up to 1,000,000 | about 20 |
+A stopwatch time describes one machine and one run. How the cost grows is Big O (week 4).
 
-A stopwatch time describes one machine, one input, one run. How cost grows with n is Big O (week 4).
+## Midterm-style practice
 
-## Binary search quiz traces
+**1.** Name every problem with this code.
 
-The week 2 quiz uses the half-open version (`lo < hi`, `hi = mid`, returns `None`). Write one row per loop run: `lo`, `hi`, `mid`, `haystack[mid]`. See week 1.
+```python
+times = []
+before = time.perf_counter()
+for trial in range(100):
+    data = sorted(random_list(10000))
+    binary_search(data, -1)
+    after = time.perf_counter()
+    times.append(after - before)
+```
 
-## Quick check
-
-1. Which `linear_search` is faster, target 2 or target 3, on a list that starts with 2 and has no 3?
-2. What unit is `perf_counter()` difference in, and does it include `sleep`?
+**2.** Linear vs binary search on `list(range(1_000_000))` with target `-77`. About how many checks does each make?
 
 <details><summary>Answers</summary>
 
-1. Target 2. It is found at index 0. Target 3 scans the whole list.
-2. Seconds. Yes.
+1. `before` is outside the loop, so the times are cumulative. Building and sorting the list are inside the timed region, so you are mostly timing the sort.
+2. Linear: about 1,000,000 (the target is absent, so it scans everything). Binary: about 20 (log₂ of a million).
 
 </details>

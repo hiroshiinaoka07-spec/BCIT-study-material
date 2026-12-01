@@ -1,70 +1,86 @@
 # Week 4 — Big O
 
-Big O is an upper bound on how cost grows with n. Usually the worst case. It ignores the machine.
+**Midterm depth:**
 
-## Two rules
+- Q4: annotate every line of a 5-deep loop nest and combine from the **inside out**. A bare answer earned zero.
+- Q9: explain why a slicing binary search is slow, and give its real Big O.
 
-1. Drop constants: O(3n) is O(n).
-2. Drop lower terms: O(n² + n + 7) is O(n²).
+The skill is showing the work, plus knowing what Python operations really cost.
 
-## Combining
+## Rules
 
-- **Sequential blocks add**, then keep the biggest. O(n) followed by O(n²) is O(n²).
-- **Nested blocks multiply**. A loop over n with an O(n) body is O(n²).
-- A counter that goes up or down by 1 gives O(n). A counter that doubles or halves gives O(log n).
-- `for i in range(3)` is constant, not n.
+- Drop constants (O(3n) is O(n)) and lower terms (O(n² + n) is O(n²)).
+- **Nested blocks multiply. Sequential blocks add**, and the biggest one wins.
+- A counter that goes ±1 per step runs n times. A counter that halves or doubles runs log n times.
+- `range(3)` is a constant, so it counts as 1.
 
-## Ladder (fast to slow)
-
-O(1), then O(log n), then O(n), then O(n log n), then O(n²), then O(2ⁿ), then O(n!).
-
-If n gets k times bigger, linear work goes up k times, quadratic k² times, and log adds about one step per doubling.
-
-## Python costs to memorize
+## Costs to memorize
 
 | O(1) | O(n) | Other |
 | --- | --- | --- |
-| `lst[i]`, `len(lst)` | `x in lst`, `lst.index(x)`, `lst.count(x)` | `sort` / `sorted`: O(n log n) |
-| `append`, `pop()` | `insert(0, x)`, `pop(0)` | slice `lst[a:b]`: O(b − a) |
-| `x in set`, `d[key]` | `max`, `min`, `sum` | `s += c` in a loop: O(n²) total |
-| deque `appendleft` / `popleft` | | |
+| `len(x)` (**not** linear; people lost marks on this) | `x in lst`, `lst.index(x)` | `sorted`, `.sort`: O(n log n) |
+| `lst[i]`, `lst[i][j][k]` | `insert(0, x)`, `pop(0)` | slice `lst[a:b]`: O(b − a), because it copies |
+| `append`, `pop()` | `max`, `min`, `sum` | |
+| `x in set`, `d[key]` | | |
 
-Traps:
+## The Q4 method
 
-- `lst[i]` is O(1). `lst.index(x)` is O(n). Same word, opposite cost.
-- `x in lst` inside a loop is O(n²). Switch to a set and it is O(n).
-- `insert(0, x)` in a loop is O(n²), even if the rest of the function is O(n).
-- Build strings with `"".join(parts)`, not `+=`.
+1. Write a cost next to **every** line: 1 for plain statements, or the repeat count next to each loop header.
+2. Start at the innermost loop: its count × its body's cost.
+3. Move out one loop at a time. Multiply at every level.
+4. At the top level, add the sequential blocks and keep the biggest.
 
-## How to answer a quiz question
-
-1. Find n.
-2. Write the cost next to every line, including hidden scans (`in`, slicing, `sorted`).
-3. Multiply nested loops. Add sequential ones.
-4. Drop constants and lower terms. Circle the answer.
-
-The sheet says the final answer alone is not enough. Show the line costs.
+Do not pair up loops across the nesting (for example, combining the 2nd and 4th loops first). It has to go inside out.
 
 ```python
 def f(lst):
-    total = 0                  # O(1)
-    for x in lst:              # n times
-        total += x             # O(1)       -> O(n)
-    for i in range(len(lst)):  # n times
-        lst.insert(0, i)       # O(n) each  -> O(n²)
-    return total               # total: O(n + n²) = O(n²)
+    n = len(lst)                 # 1
+    total = 0                    # 1
+    for i in range(n):           # n
+        j = n                    # 1
+        while j > 1:             # log n
+            j = j // 2           # 1
+            total += lst[i]      # 1      while: log n · 1 = log n
+                                 #        for:   n · log n = n log n
+    for x in lst:                # n
+        if x in lst:             # n      (scan!)
+            total += 1           # 1      for: n · n = n²
+    return total                 # 1
+# 1 + 1 + n log n + n² + 1  ->  O(n²)
 ```
 
-## Quick check
+## Slices inside a loop (Q9)
 
-1. n becomes 8 times bigger. How much more work for an O(n²) algorithm?
-2. Two loops over `data`, one after the other. Big O?
-3. `for x in lst: sorted(lst)`. Big O?
+Count the iterations and the work per iteration separately.
 
-<details><summary>Answers</summary>
+- A binary search that does `data = data[mid + 1:]` still loops about log n times. Its `count` grows by about 1 each time n doubles.
+- But each slice copies half of what is left: n/2 + n/4 + … ≈ n. Total **O(n)**.
+- The slices are the problem, not the number of iterations.
 
-1. 64 times.
-2. O(n).
-3. O(n² log n).
+## Midterm-style practice
+
+Annotate and give the worst-case Big O.
+
+```python
+def pairs_close(nums):
+    nums.sort()
+    n = len(nums)
+    count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if nums[j] - nums[i] < 3:
+                count += 1
+    return count
+```
+
+<details><summary>Answer</summary>
+
+- `nums.sort()`: n log n.
+- `n = len(nums)` and `count = 0`: 1 each.
+- Outer loop: n.
+- Inner loop: up to n − 1, which is O(n).
+- `if` and `+=`: 1 each.
+- Inner: n · 1 = n. Outer: n · n = n².
+- Sequential: n log n + 1 + n² + 1. The biggest wins: **O(n²)**.
 
 </details>
