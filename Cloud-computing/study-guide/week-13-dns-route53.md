@@ -361,3 +361,34 @@ One correct answer per question. Try all 15 before opening the key.
 15. **D.** ALB IPs change, so never hard-code them. A CNAME works for a subdomain, and a Route 53 alias (also at the apex) is the AWS-preferred option.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### The resolution path
+
+**Browser → recursive resolver → root server → TLD server (`.com`) → authoritative server (the Route 53 hosted zone)** → answer cached by the resolver for the record's **TTL**.
+
+### AWS console paths *(supplementary — standard Route 53 console layout)*
+
+| Console path | What you do there |
+| ------------ | ----------------- |
+| Route 53 → **Registered domains → Register domain** / **Transfer** | Register (1–10 years) or transfer a domain (adds ≥ 1 year) |
+| Route 53 → **Hosted zones → Create hosted zone** | Choose **Public** or **Private**; for private, **associate the VPCs** |
+| Hosted zone → **Create record** | Name, **type** (A, AAAA, CNAME, MX, TXT, alias), value, **TTL**, **routing policy** |
+| Route 53 → **Health checks → Create health check** | Endpoint, CloudWatch alarm, or calculated |
+| Route 53 → **Traffic policies** | **Traffic Flow** visual editor ($50/month per policy record); the only place for **Geoproximity** |
+| Route 53 → **Resolver → Inbound / Outbound endpoints, Rules** | Hybrid DNS between a VPC and on-premises |
+| VPC → Actions → **Edit VPC settings** | **DNS hostnames** / DNS resolution — needed for private hosted zones (Week 4) |
+
+### Addresses and files
+
+| Path | What it is |
+| ---- | ---------- |
+| Port **53** (UDP, TCP for large responses) | DNS — hence "Route 53" |
+| VPC base address **+ 2** (e.g. `10.0.0.2` in the Week 4 lab VPC) | The VPC's built-in **Route 53 Resolver** |
+| Records created automatically in each hosted zone | **NS** and **SOA** |
+| `/etc/resolv.conf` | Where Linux keeps its **configured DNS server** (the resolver it asks first) *(supplementary)* |
+| `chpater10` (Route 53 section) | The main source this week; `3640-f26/dns.md` when it's published |
+

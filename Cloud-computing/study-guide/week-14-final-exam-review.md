@@ -108,3 +108,57 @@
 | Big media in **S3**, metadata in **DynamoDB** | 7 ↔ 12 |
 | Point a domain at an **ALB DNS name** (CNAME/alias) or an **Elastic IP** (A record) | 3, 9 ↔ 13 |
 | Private hosted zones need a **VPC** (with DNS hostnames enabled, as in the Week 4 lab) | 4 ↔ 13 |
+
+## Important Paths to Remember (Weeks 9–13)
+
+Full tables are at the end of each weekly guide (Weeks 1–7 are summarized on the [Week 6](week-06-test-review.md) and [Week 8](week-08-midterm-review.md) pages).
+
+### Files and folders
+
+| Path | Week | What it is |
+| ---- | ---- | ---------- |
+| `/usr/local/bin/create-instance-page.sh` | 9 | ALB lab script (`root:root`, `0755`), run by `runcmd` |
+| `/var/www/html/index.html` | 3, 9 | nginx page (Week 9: shows the private IP) |
+| `~/.aws/config` | 5, 10 | Region (`us-west-2`) |
+| `~/.aws/credentials` | 10 | OpenTofu user's access keys (from `aws configure`), shared with the CLI |
+| `.env` | 10 | Alternative credential file — never commit |
+| `.terraform/` | 10 | Provider plugins (from `init`) — gitignored |
+| `.terraform.lock.hcl` | 10 | Provider checksums (from `init`) — **committed** |
+| `terraform.tfstate` / `.backup` | 10, 11 | State: what OpenTofu manages, plus outputs (and `sensitive` values in cleartext) — gitignored |
+| `*.tfvars` | 11 | Variable files — gitignored |
+| `opentofu/main.tf`, `opentofu/short-answers.md` | 10–12 | Lab submission files |
+| `scripts/add_comic`, `search_comic`, `list_all_comics` | 12 | put-item / query / scan |
+| `/etc/resolv.conf` | 13 | Linux's configured DNS server *(supplementary)* |
+
+### Reference paths (HCL)
+
+| Reference | Points to |
+| --------- | --------- |
+| `<type>.<name>.<attr>` (e.g. `aws_instance.web.public_ip`) | A resource attribute |
+| `data.<type>.<name>.<attr>` (e.g. `data.aws_ami.debian.id`) | A data source attribute |
+| `local.<name>` | A local value (block is `locals`) |
+| `module.<module>.<output>` | A child module's output |
+
+### AWS console paths
+
+| Console path | Week | What it changes |
+| ------------ | ---- | --------------- |
+| EC2 → Launch Templates → Create launch template | 9 | Template for ASG instances |
+| EC2 → Auto Scaling Groups → Create (and Actions → Delete first at clean-up) | 9 | Min/desired/max, target tracking |
+| EC2 → Target Groups → Create → Include as pending below | 9 | Register the two instances |
+| EC2 → Load Balancers → Create → Application Load Balancer → Listeners and routing | 9 | ALB → target group |
+| IAM → Users → Create user → Attach policies directly → `AdministratorAccess` | 10 | The OpenTofu user |
+| User → Security credentials → Create access key → Command Line Interface | 10 | Its access keys |
+| Route 53 → Hosted zones → Create hosted zone (public / private + VPCs) | 13 | Where a domain's records live |
+| Hosted zone → Create record (type, TTL, routing policy) | 13 | DNS records |
+| Route 53 → Health checks / Traffic policies | 13 | Health checks; Traffic Flow (Geoproximity) |
+
+### Addresses
+
+| Address | Week | What it is |
+| ------- | ---- | ---------- |
+| `http://169.254.169.254/latest/api/token` | 9 | IMDSv2 token (`PUT`) |
+| `http://169.254.169.254/latest/meta-data/local-ipv4` | 9 | Instance's private IP |
+| `https://<bucket>.s3.us-west-2.amazonaws.com/cat.webp` | 10 | Public S3 object URL |
+| `arn:aws:dynamodb:us-west-2:<account-id>:table/ComicCollection` | 12 | Table ARN *(format supplementary)* |
+| Port 53 / VPC base + 2 | 13 | DNS / the VPC's Route 53 Resolver |

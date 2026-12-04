@@ -380,3 +380,60 @@ One correct answer per question. Try all 15 before opening the key.
 15. **B.** OpenTofu updates in place when it can, otherwise it destroys and re-creates the resource. Either way you don't delete anything first.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### Credentials and install
+
+| Path | What it is |
+| ---- | ---------- |
+| `~/.aws/config` | Holds the **region** (`us-west-2`), written by `aws configure` |
+| `~/.aws/credentials` | Holds the OpenTofu user's **access key and secret key**, written by `aws configure`. Shared by OpenTofu **and** the AWS CLI. Never commit |
+| `~/.aws` (old contents) | Removed first (`rm -rf ~/.aws`) to clear the Week 5 `aws login` setup |
+| `.env` (project root) | Alternative: `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` environment variables. Never commit |
+| `/opt/opentofu/tofu` | Where the standalone install puts the `tofu` binary |
+| `~/.bashrc` | `tofu -install-autocomplete` adds the tab-completion line here |
+
+### Inside an OpenTofu project
+
+| Path | Created by | Commit to Git? | What it is |
+| ---- | ---------- | -------------- | ---------- |
+| `~/Projects/OpenTofu/wk10/` | You | — | One directory **per project** (the root module) |
+| `main.tf` (any `*.tf`) | You | ✅ Yes | Your configuration — OpenTofu reads **every** `.tf` file in the directory |
+| `.terraform/` | `tofu init` | ❌ No (gitignored) | Downloaded **provider plugins** |
+| `.terraform.lock.hcl` | `tofu init` | ✅ Yes | Provider **checksums** so the team uses the same versions |
+| `terraform.tfstate` | `tofu apply` | ❌ No (gitignored) | **Where OpenTofu records what it manages** — the changes it made live here |
+| `terraform.tfstate.backup` | `tofu apply` | ❌ No | The **previous** state |
+| `aws-plan` (any name) | `tofu plan -out=…` | — | A **saved plan**; applying it skips the `yes` prompt |
+| `~/.ssh/aws.pub` | You (Week 3) | — | Public key read into the `aws_key_pair` resource |
+
+### Lab repo layout (`lab-opentofu`)
+
+| Path | What it is |
+| ---- | ---------- |
+| `opentofu/main.tf` | The configuration you fix and complete |
+| `opentofu/short-answers.md` | Your short answers |
+| `cloud-init.yaml` (in the module folder, `path.module`) | Template that gets the bucket name filled in |
+| `README.md`, `.gitignore` | Required in the submitted Sourcehut repo |
+| `s3://<bucket>/cat.webp` | Where the AWS CLI uploads the image (delete it before `tofu destroy`) |
+| `https://<bucket>.s3.us-west-2.amazonaws.com/cat.webp` | The public image URL shown in the outputs |
+
+### Reference paths in HCL
+
+| Reference | Points to |
+| --------- | --------- |
+| `aws_instance.web.public_ip` | An attribute of a **resource** (`<type>.<name>.<attribute>`) |
+| `data.aws_ami.debian.id` | An attribute of a **data source** (`data.<type>.<name>.<attribute>`) |
+| `local.tag_name` | A **local value** |
+
+### AWS console paths
+
+| Console path | What you do there |
+| ------------ | ----------------- |
+| IAM → **Users → Create user** | The OpenTofu user (e.g. `kim-tofu`), **no** console access |
+| Create user → **Attach policies directly** | `AdministratorAccess` |
+| The user → **Security credentials → Create access key → Command Line Interface** | Generate the keys (shown **once** — download the CSV, then delete it) |
+| [search.opentofu.org](https://search.opentofu.org/providers) | The OpenTofu **Registry** — AWS provider docs |
+

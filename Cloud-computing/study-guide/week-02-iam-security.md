@@ -388,3 +388,32 @@ One correct answer per question. Try all 15 before opening the key.
 15. **C.** AWS Artifact provides downloadable compliance documents such as PCI DSS and SOC reports. KMS (option A) manages encryption keys.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### AWS console paths (where each change is made)
+
+| Console path | What you do there |
+| ------------ | ----------------- |
+| IAM dashboard — `https://console.aws.amazon.com/iam` | **Security Status** section: lock down root, create users and groups |
+| **Account menu (top right) → Security credentials** | Create, **deactivate, activate or delete access keys** (delete all **root** keys here); set up **MFA** |
+| IAM → **Account settings** | The account-wide **password policy** (Exercise 5.1: min length 8, upper/lower/number/symbol) |
+| IAM → **Users → Create user** | New IAM user (Exercise 5.2 "Steve"): console and/or programmatic access, attach `AmazonEC2FullAccess`, tag `Unit = EC2-admin` |
+| IAM → **User groups → Create group** | Group with shared permissions (Exercise 5.3 `S3-admins` + `AmazonS3FullAccess`) |
+| IAM → **Roles → Create role** | Role with a **trusted entity** (e.g. EC2) — the EC2 → S3 scenario |
+| IAM → **Policies** | Browse **AWS-managed** vs **customer-managed** policies |
+| IAM → **Credential report** | Download the **CSV** of every user's logins, MFA and key rotation |
+| **KMS dashboard** (or IAM → **Encryption keys**) | Create keys or schedule them for deletion |
+| **AWS Artifact** | Download compliance documents (accept an NDA first) |
+
+### URLs, identifiers and files
+
+| Path | What it is |
+| ---- | ---------- |
+| `https://<account-number>.signin.aws.amazon.com/console` | Sign-in URL for IAM users — **the number is your AWS account number** |
+| `arn:aws:s3:::example-demo-bucket/*` | ARN for **every object** in one bucket (used in a least-privilege permissions policy) |
+| `ec2.amazonaws.com` | The **service principal** in an EC2 role's trust policy |
+| `keyname.pem` (private key file) | Must have restrictive permissions (`chmod 400`/`600`) or SSH refuses it |
+

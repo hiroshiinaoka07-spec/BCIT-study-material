@@ -509,3 +509,48 @@ One correct answer per question. Try all 15 before opening the key.
 15. **C.** **S3 Express One Zone** offers sub-millisecond access for real-time analytics and ML training, with compute placed next to the data. S3 Standard returns data in milliseconds, not sub-milliseconds.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### On the EC2 instances (EFS lab)
+
+| Path | What it is |
+| ---- | ---------- |
+| `/mnt/efs` | The **EFS mount point** on every instance |
+| `/mnt/efs/shared.txt` | Test file written on instance A — instance B must see it too (the point of EFS) |
+| `/etc/fstab` | cloud-init appends the mount line so EFS mounts at boot: `<EFS_DNS>:/  /mnt/efs  nfs4  defaults,_netdev,nfsvers=4.1  0  0` (`_netdev` = wait for the network) |
+| `<EFS_ID>.efs.<REGION>.amazonaws.com` | The EFS **DNS name** the instances mount |
+
+### Lab data files (in the folder you run the scripts from)
+
+| Path | Written by | Holds |
+| ---- | ---------- | ----- |
+| `efs_data` | `create-efs` | `REGION`, `EFS_ID` |
+| `mount_data` | `create-mount-target` | Subnet, security groups, mount target ID |
+| `instance_<id>_data` | `create-ec2` | The launched instance's details |
+| `cloud-init-rendered.yaml` | `create-ec2` | cloud-init with the EFS DNS name filled in |
+| `bucket_info` | S3 `create-bucket` | Bucket name/region (removed by `delete-bucket`) |
+
+### S3 paths
+
+| Path | What it is |
+| ---- | ---------- |
+| `s3://<bucket>/` | S3 URI for a bucket (bucket names are **globally unique**) |
+| `s3://<bucket>/backups/` | The **prefix** ("folder") the backup script syncs to and restores from |
+
+### AWS console paths
+
+| Console path | What you do there |
+| ------------ | ----------------- |
+| S3 → **Create bucket** | Region, bucket type (**General purpose**), name, object ownership (**ACLs disabled / Bucket owner enforced**), **Block all public access**, versioning, encryption (**SSE-S3**) |
+| S3 → your bucket → **Upload** | Add files and folders |
+| EC2 → Elastic Block Store → **Volumes** / **Snapshots** | EBS volumes, Elastic Volumes changes, snapshots |
+| EFS → **File systems** → Delete | Clean-up (the mount target goes with it) |
+| EC2 → **Security Groups** | Delete the two tagged lab SGs — **never the Default SG** |
+
+### Ports
+
+**2049** = NFS (EFS SG allows it only from the EC2 SG). **22** = SSH, **80** = HTTP (EC2 SG).
+

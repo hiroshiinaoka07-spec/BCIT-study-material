@@ -350,3 +350,23 @@ One correct answer per question. Try all 15 before opening the key.
 15. **B.** WSL is the most common choice, Debian is the recommended distro, and you must **work in the WSL file system**. Option A causes permission errors; option C is wrong because a headless VM is fine.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### Files and folders
+
+| Path | What it is | Why it matters |
+| ---- | ---------- | -------------- |
+| `/mnt/c` | The Windows `C:` drive, mounted inside WSL | If your prompt shows `/mnt/c`, you're in the **Windows** file system → permission errors (and SSH refuses keys with loose permissions) |
+| `~` (`/home/<your-user>`) | Your WSL home directory | Where all course work belongs. Typing `cd` on its own takes you here |
+| `/etc/wsl.conf` | WSL configuration file | Add a `[boot]` section with `systemd=true` to enable systemd (optional) |
+
+### AWS locations
+
+| Where | What |
+| ----- | ---- |
+| Region selector (top right of the console) | Set it to **`us-west-2`** (Oregon) — the course region |
+| `us-west-2a`, `us-west-2b`, … | **Availability Zones** inside the region (every region has at least 3) |
+

@@ -452,3 +452,37 @@ curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" \
 15. **A.** **Gateway Load Balancer** routes to third-party virtual appliances like network firewalls.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### AWS console paths
+
+| Console path | What you do there |
+| ------------ | ----------------- |
+| EC2 → Instances → **Launch Templates → Create launch template** | `bcit-demo-template` (8 sections). **Network settings → Advanced**: auto-assign public IP, delete on termination, default SG |
+| EC2 → Auto Scaling → **Auto Scaling Groups → Create Auto Scaling group** | `bcit-demo-scaling` (7 steps): desired 2 / min 2 / max 3, target tracking |
+| Auto Scaling group → **Actions → Delete** | Deletes the ASG **and terminates its instances** (do this first) |
+| EC2 → **Launch instances → Advanced details → User data** | Paste the ALB lab cloud-init (set *Number of instances* to 2) |
+| EC2 → Load Balancing → **Target Groups → Create target group** | `bcit-demo-target-group`; select instances → **Include as pending below** |
+| EC2 → Load Balancing → **Load Balancers → Create load balancer → Application Load Balancer** | `bcit-demo-alb`, all AZs, the `launch-wizard` SG, **Listeners and routing** → the target group |
+| The ALB's **DNS name** | Paste into a browser; **Ctrl+Shift+R** shows the IPs alternating |
+
+Clean-up order: **load balancer → target group → instances → `launch-wizard` security group**.
+
+### On the instances (ALB lab cloud-init)
+
+| Path | What it is |
+| ---- | ---------- |
+| `/usr/local/bin/create-instance-page.sh` | Script written by `write_files` (owner `root:root`, permissions **`0755`** = executable); run by `runcmd` |
+| `/var/www/html/index.html` | The nginx page, rewritten to show the instance's **private IP** |
+
+### Instance metadata service (IMDSv2)
+
+| Path | What it does |
+| ---- | ------------ |
+| `169.254.169.254` | IMDS — **link-local**, reachable only from inside the instance |
+| `http://169.254.169.254/latest/api/token` | `PUT` here to get a **session token** (TTL header: 21,600 s = 6 h) |
+| `http://169.254.169.254/latest/meta-data/local-ipv4` | Returns the instance's **private IP** (send the token in the `X-aws-ec2-metadata-token` header) |
+

@@ -726,3 +726,39 @@ echo "importing"
 18. **B.** `if cmd` is true when `cmd` exits 0. An existing key makes describe succeed, so `err` runs. `set -e` does not abort a command used as an `if` condition. `&>/dev/null` only hides output.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### Where the AWS CLI lives and stores its settings
+
+| Path | What it is |
+| ---- | ---------- |
+| `~/.local/bin` (`$HOME/.local/bin`) | Where the v2 install script puts `aws`. Must be on your **`PATH`** |
+| `~/.aws/` | The CLI's config and credentials directory (INI format, supports **profiles**) |
+| `~/.aws/config` | Plain-text config — holds the **region** (`us-west-2`) you entered during `aws login` |
+| `~/.aws/` (credential files) | **Short-term credentials** created by `aws login` — you don't edit them by hand |
+| `/etc/bash_completion.d` or `/usr/local/etc/bash_completion.d` | Alternative place for the `aws_bash_completer` file (instead of `complete -C aws_completer aws`) |
+
+### Paths the scripts use
+
+| Path | What it is |
+| ---- | ---------- |
+| `~/.ssh/aws.pub` | The **public** key passed to `import-key-pair` — never the private `~/.ssh/aws` |
+| `fileb://~/.ssh/aws.pub` | `fileb://` = read the file as **raw binary** (needed for key material) |
+| `file://cloud-init.yaml` | `file://` = read as **text** (used for `--user-data`) |
+| `key_data` | AWS's response from the key-import script, written in the **directory you run it from** |
+| `ami_data` | Heredoc output holding the newest Debian AMI ID |
+| `infrastructure_data` | Written by `create-vpc` (`vpc_id`, `subnet_id`, `igw_id`, …); **`source`d** by `create-instance` |
+| `instance_data` | IDs/IPs of the launched instance |
+| `/dev/null` | The "black hole" — `&>/dev/null` discards stdout **and** stderr so only the exit code matters |
+| `/usr/bin/env bash` | The portable shebang (`#!/usr/bin/env bash`) — finds `bash` wherever it's installed |
+
+### Identifiers
+
+| Value | What it is |
+| ----- | ---------- |
+| `136693071363` | AWS account that publishes the official **Debian** AMIs (owner filter in the AMI lookup) |
+| `bcitkey` | The key pair name created by the import script and reused in Weeks 7 and 9 |
+

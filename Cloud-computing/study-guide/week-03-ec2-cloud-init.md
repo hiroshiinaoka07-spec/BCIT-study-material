@@ -417,3 +417,37 @@ runcmd:
 15. **B.** The guide says most cloud-init failures are YAML formatting errors. A missing port 80 rule (option A) would make `curl` time out, but it wouldn't show up as a cloud-init error.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### On your machine
+
+| Path | What it is |
+| ---- | ---------- |
+| `~/.ssh/aws` | Your **private** key (created with `ssh-keygen -f .ssh/aws` from your home directory). Never upload it |
+| `~/.ssh/aws.pub` | Your **public** key — this is what AWS (and the cloud-init `web` user) gets |
+| `~/.ssh/known_hosts` | Host keys of servers you've connected to. `ssh-keygen -R <host>` removes a stale entry when a new server reuses an IP |
+
+### On the EC2 instance
+
+| Path | What it is |
+| ---- | ---------- |
+| `/var/www/html/index.html` | The web page nginx serves. The lab writes it with `write_files`: owner **`web:web`**, permissions **`0644`** |
+| `/var/www/html` and `/var/www` | Web root folders — `runcmd` sets them to **`0755`** and `chown`s them to `web` |
+| `/bin/bash` | The shell given to the `web` user |
+| `/var/log/cloud-init.log`, `/var/log/cloud-init-output.log` | cloud-init's logs, for debugging alongside `cloud-init status --long` *(supplementary)* |
+
+Default login users: **`admin`** on Debian AMIs, **`ec2-user`** on Amazon Linux.
+
+### AWS console paths
+
+| Console path | What you do there |
+| ------------ | ----------------- |
+| EC2 → **Instances → Launch instances** | Pick AMI (tabs: **Quick Start / My AMIs / AWS Marketplace / Community AMIs**), instance type, key pair, security group, storage |
+| Launch wizard → **Advanced details → User data** | Paste the `#cloud-config` file (or a Bash script) |
+| Security group → **Inbound rules** | Exercise 7.2: allow **HTTP (port 80)** from `0.0.0.0/0, ::/0` |
+| **Actions → Instance state → Terminate** | Delete the instance when you're done |
+| EC2 → Network & Security → **Elastic IPs** | Allocate, associate and **release** static public IPs |
+

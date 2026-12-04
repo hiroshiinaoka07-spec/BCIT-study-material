@@ -325,3 +325,39 @@ One correct answer per question. Try all 15 before opening the key.
 15. **B.** NACLs work at the subnet boundary, so they **can't** restrict traffic between instances in the same subnet. Security groups work at the instance level and can. Route tables decide where traffic goes, not which ports are allowed, so they aren't the tool for this.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### AWS console paths (from the lab, `aws-vpc.md`)
+
+| Console path | What it changes |
+| ------------ | --------------- |
+| VPC → **Your VPCs → Create VPC**, then **Actions → Edit VPC settings → Enable DNS hostnames** | Creates `bcit-demo-vpc` (`10.0.0.0/16`) and gives instances DNS names |
+| VPC → **Subnets → Create subnet**, then **Actions → Edit subnet settings → Enable auto-assign public IPv4 address** | Makes instances in `bcit-demo-sub-pb` get a **public IP** |
+| VPC → **Route tables** → `bcit-demo-rt` → **Subnet associations → Edit subnet associations** → `bcit-demo-sub-pr` | Ties the private subnet to a table with **no internet route** |
+| VPC → **Internet gateways** → `bcit-demo-igw` → **Actions → Attach to VPC** | Connects the IGW to the VPC |
+| VPC → **Route tables** → the **main** (auto-created) table → **Edit routes → Add route** `0.0.0.0/0` → the IGW | Makes every subnet without an explicit association (`sub-pb`) **public** |
+| VPC → **Security groups** / **Network ACLs** | Instance-level vs subnet-level firewalls |
+| EC2 → **Launch instances → Network settings** | Pick the VPC and subnet for `bcit-demo-pb` / `bcit-demo-pr` |
+
+### Addresses to know
+
+| Address | What it is |
+| ------- | ---------- |
+| `172.31.0.0/16` | The **default VPC** CIDR in every region |
+| `10.0.0.0/16` | The lab VPC (also its **local route** in every route table) |
+| `10.0.1.0/24` (`us-west-2a`) | Lab **public** subnet `bcit-demo-sub-pb` |
+| `10.0.2.0/24` (`us-west-2b`) | Lab **private** subnet `bcit-demo-sub-pr` |
+| `0.0.0.0/0` | "Everywhere" — the default route pointed at the IGW |
+| `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` | RFC 1918 private ranges |
+| `0.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, `224.0.0.0/4` | **Forbidden** VPC CIDRs (loopback, link-local, multicast) |
+| First four + last address of each subnet | **Reserved by AWS** — e.g. in `10.0.1.0/24`: `.0` network, `.1` VPC router, `.2` DNS resolver, `.3` reserved, `.255` broadcast |
+
+### Files
+
+| Path | What it is |
+| ---- | ---------- |
+| `assets/vpc-3640.png` | The lab topology diagram |
+

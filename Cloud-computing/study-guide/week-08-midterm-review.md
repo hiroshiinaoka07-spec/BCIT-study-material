@@ -43,3 +43,19 @@ aws s3 sync ./data "s3://$b/backups/"                          # backup (increme
 aws s3 sync "s3://$b/backups/" ./restore                       # restore
 aws s3 rb "s3://$b" --force                                    # empty and delete bucket
 ```
+
+---
+
+## Important Paths to Remember (Weeks 1–7)
+
+Weeks 1–5 are summarized on the [Week 6 page](week-06-test-review.md#important-paths-to-remember-weeks-15). Week 7 adds:
+
+| Path | What it is |
+| ---- | ---------- |
+| `/mnt/efs` | EFS mount point on each instance |
+| `/mnt/efs/shared.txt` | Test file shared between the two instances |
+| `/etc/fstab` | Where cloud-init adds the `nfs4` mount line (`_netdev`, `nfsvers=4.1`) |
+| `<EFS_ID>.efs.<REGION>.amazonaws.com` | EFS DNS name |
+| `efs_data`, `mount_data`, `instance_<id>_data` | EFS lab data files |
+| `s3://<bucket>/backups/` | Backup prefix used by `s3 sync` |
+| S3 → Create bucket | Bucket-creation settings (Bucket owner enforced, Block all public access, SSE-S3) |

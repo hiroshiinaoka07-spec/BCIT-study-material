@@ -389,3 +389,38 @@ One correct answer per question. Try all 15 before opening the key.
 15. **C.** The partition key must be unique for each item, and a UUID gives a unique, evenly spread key.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### Lab repo layout (`opentofu-dynamodb`)
+
+| Path | What it is |
+| ---- | ---------- |
+| `opentofu/main.tf` | The `aws_dynamodb_table` resource (`ComicCollection`, `SeriesIndex` GSI) and outputs |
+| `scripts/add_comic` | Adds one comic (**put-item**) |
+| `scripts/search_comic` | Searches by series (**query** on `SeriesIndex`) |
+| `scripts/list_all_comics` | Lists every comic (**scan**) |
+| `scripts/*.json` (e.g. `siktc2.json`) | The four comic files; `siktc2.json` has the extra `Importance` attribute |
+| `short-answers.md`, `README.md`, `.gitignore` | Required in the submitted Sourcehut repo |
+| `~/.aws/credentials` | Same credentials as Week 10 — used by both OpenTofu and the scripts |
+| `3640-f26/assets/dynamodb.png` | Diagram of a table with items and attributes |
+
+### Names and identifiers
+
+| Value | What it is |
+| ----- | ---------- |
+| `ComicCollection` | Table name |
+| `SeriesIndex` | GSI name (partition key `Series`, projection `ALL`) |
+| `us-west-2` | Region the scripts use |
+| `arn:aws:dynamodb:us-west-2:<account-id>:table/ComicCollection` | The table **ARN** (shown in the lab outputs) — format *(supplementary)* |
+
+### AWS console paths *(supplementary)*
+
+| Console path | What you see |
+| ------------ | ------------ |
+| DynamoDB → **Tables** → `ComicCollection` → **Explore table items** | The items the scripts added |
+| DynamoDB → Tables → `ComicCollection` → **Indexes** tab | The `SeriesIndex` GSI |
+| DynamoDB → Tables → `ComicCollection` → **Additional settings** | Billing / capacity mode (can be changed later) |
+

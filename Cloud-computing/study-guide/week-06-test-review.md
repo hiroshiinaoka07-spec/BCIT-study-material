@@ -36,3 +36,28 @@ Use this page as a one-page checklist, then drill with [`../quizzes/week_06_quiz
 - Read every scenario for the **constraint word**: "cheapest", "can't be interrupted", "same AZ", "from home", "must not be public".
 - For CIDR questions, write 2^(32 − n) first, then subtract 5 if the question asks for **usable** addresses.
 - For Bash questions, trace the script line by line: what is `$#`, what does each `if` test, and what does the heredoc write?
+
+---
+
+## Important Paths to Remember (Weeks 1–5)
+
+Full tables are at the end of each weekly guide. The ones most likely to be asked:
+
+| Path | Week | What it is |
+| ---- | ---- | ---------- |
+| `/mnt/c` | 1 | Windows file system inside WSL — don't work here |
+| `/etc/wsl.conf` | 1 | WSL config (`[boot]` `systemd=true`) |
+| IAM → Account settings | 2 | Password policy |
+| Account menu → Security credentials | 2 | Access keys and MFA (delete root keys here) |
+| `https://<account-number>.signin.aws.amazon.com/console` | 2 | IAM user sign-in URL |
+| `~/.ssh/aws`, `~/.ssh/aws.pub` | 3 | Private and public key |
+| `~/.ssh/known_hosts` | 3 | Saved host keys (`ssh-keygen -R`) |
+| `/var/www/html/index.html` | 3 | nginx page (`web:web`, `0644`) |
+| Launch instance → Advanced details → User data | 3 | Where cloud-init goes |
+| `172.31.0.0/16` | 4 | Default VPC CIDR |
+| Actions → Edit VPC settings → Enable DNS hostnames | 4 | Lab VPC setting |
+| Actions → Edit subnet settings → Enable auto-assign public IPv4 | 4 | Makes the public subnet hand out public IPs |
+| Main route table → Edit routes → `0.0.0.0/0` → IGW | 4 | What makes a subnet public |
+| `~/.local/bin` | 5 | Where the AWS CLI is installed |
+| `~/.aws/config` | 5 | CLI region / config |
+| `infrastructure_data`, `key_data` | 5 | Script output files in the current directory |

@@ -310,3 +310,35 @@ One correct answer per question. Try all 15 before opening the key.
 15. **C.** Locals are internal and fixed by the module. Variables are inputs that callers can set or override.
 
 </details>
+
+---
+
+## Important Paths to Remember
+
+### Reference paths in HCL
+
+| Reference | Points to |
+| --------- | --------- |
+| `local.<name>` (e.g. `local.common_tags`) | A **local value** — declared in a `locals` block (plural) |
+| `var.<name>` | An **input variable** (optional reading, not on the exam) |
+| `module.<module name>.<output name>` (e.g. `module.web_server.instance_ip_addr`) | A **child module's output**, read by the parent |
+| `data.aws_ami.debian.id` | The AMI the lab instance should use |
+| `aws_instance.web.public_ip`, `.private_ip`, `.id` | The attributes the lab's output must expose |
+
+### Files
+
+| Path | What it is |
+| ---- | ---------- |
+| `terraform.tfstate` | Where outputs (and `sensitive` values, **in cleartext**) are stored — `tofu output` reads them from here without re-applying |
+| `*.tfvars` | Variable files — **gitignored** because they often hold secrets |
+| `opentofu/main.tf` | The lab configuration (locals, instance, outputs) |
+| `opentofu/short-answers.md` | The lab's short answers |
+| `README.md`, `.gitignore` | Required in the submitted Sourcehut repo |
+
+### Docs
+
+| Where | What |
+| ----- | ---- |
+| [opentofu.org/docs/language/values/locals](https://opentofu.org/docs/language/values/locals/) | Locals reading |
+| [opentofu.org/docs/language/values/outputs](https://opentofu.org/docs/language/values/outputs/) | Outputs reading |
+
