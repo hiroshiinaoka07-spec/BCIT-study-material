@@ -1,7 +1,8 @@
-# Week 12 — Amazon DynamoDB (with OpenTofu and the AWS CLI)
+# Week 12 — Amazon DynamoDB
 
 > **Flipped material (`README.md`):** all videos in **Lesson 16, Amazon DynamoDB**, from *AWS Foundations* by Chad Smith (O'Reilly). The videos aren't in this repo, so this guide is built from `dynamodb.md`, the lab, and AWS's DynamoDB docs. Sections marked **(supplementary)** go beyond the course notes. They're standard DynamoDB facts the video is likely to cover, but treat the notes and lab as the priority.
 > **Lab resource:** `dynamodb.md`. **Lab:** [GitLab: opentofu-dynamodb](https://gitlab.com/cit_3640/opentofu-dynamodb), a `ComicCollection` table built with OpenTofu and filled and searched with AWS CLI scripts.
+> **Theory-focused version:** code samples have been trimmed. The concepts are all here; the full code walkthrough is in the git history and the lab repo.
 
 ## Learning Objectives
 
@@ -11,9 +12,9 @@ By the end of this week you should be able to:
 2. **Explain tables, items and attributes**, and why DynamoDB tables are **not** like SQL tables.
 3. **Explain the primary key** (partition key, plus an optional sort key) and how the partition key is hashed to choose a partition.
 4. **Explain a Global Secondary Index (GSI)** and when you need one.
-5. **Know the data types** (`S`, `N`, `B`, `BOOL`, `NULL`, `SS`, `NS`, `BS`, `L`, `M`) and that OpenTofu `attribute` blocks only use `S`, `N` and `B`.
+5. **Know the data types** (`S`, `N`, `B`, `BOOL`, `NULL`, `SS`, `NS`, `BS`, `L`, `M`) and that OpenTofu only declares key attributes, as `S`, `N` or `B`.
 6. **Choose a billing mode** (`PROVISIONED` vs `PAY_PER_REQUEST`).
-7. **Read the lab's OpenTofu table and CLI scripts** (`put-item`, `query`, `scan`).
+7. **Explain query vs scan**, and how the lab's table design maps onto these concepts.
 
 ---
 
@@ -28,7 +29,7 @@ By the end of this week you should be able to:
 - In OpenTofu, a table is an **`aws_dynamodb_table`** resource.
 - The lab uses **one table**. In real apps you can (and often should) use several tables to organize data.
 
-**SQL vs DynamoDB in one table:**
+**SQL vs DynamoDB:**
 
 | | Relational (SQL) | **DynamoDB (NoSQL)** |
 | - | ---------------- | -------------------- |
@@ -69,7 +70,7 @@ From the notes' People example:
 
 - Fred has a `Phone`; Mary doesn't but has an `Address`. **Items in the same table can have different attributes.**
 - Mary's `Address` is a **nested map** (Street, City, State, ZIPCode). Attributes can be nested.
-- In the lab, `siktc2.json` has an extra **`Importance`** attribute that no other comic has, and it inserts fine.
+- In the lab, one comic has an extra **`Importance`** attribute that no other comic has, and it inserts fine.
 
 ### 4. The primary key
 
@@ -87,7 +88,7 @@ From the notes' People example:
 
 **Choosing a partition key:** pick an attribute with **many distinct values** that spreads requests **evenly** (user IDs, UUIDs). A low-variety key (like `Publisher` with three values) sends most traffic to a few partitions (a **hot partition**). Add a **sort key** when you want to store several related items under one partition key and **query them in order or by range** (e.g. all orders for one customer, sorted by date).
 
-> **Lab connection:** the lab uses `ComicID`, generated with **`uuidgen`**, as the partition key. Every comic gets a unique, evenly-hashed key, even two issues of the same series.
+> **Lab connection:** the lab uses `ComicID`, a randomly generated **UUID**, as the partition key. Every comic gets a unique, evenly-hashed key, even two issues of the same series.
 
 ### 5. Global Secondary Index (GSI)
 
@@ -118,9 +119,11 @@ Lab GSI:
 | - | --------- | -------- |
 | How | Uses a **key condition** on the partition key (of the table **or an index**) | Reads **every item** in the table |
 | Speed and cost | Fast, reads only matching items | Slow and expensive on big tables |
-| Lab script | `search_comic` (query on `SeriesIndex`) | `list_all_comics` |
+| Lab script | Search by series (query on `SeriesIndex`) | List all comics |
 
 This is exactly why the GSI exists: without `SeriesIndex`, finding comics by series would need a **scan**.
+
+**Queries are case sensitive:** searching for "radiant black" won't match "Radiant Black".
 
 ### 7. Data types
 
@@ -137,19 +140,9 @@ This is exactly why the GSI exists: without `SeriesIndex`, finding comics by ser
 | `L` | List | `["Chess", 2500]` |
 | `M` | Map | `{"level": 5}` |
 
-> ⚠️ **OpenTofu / Terraform note:** the table's **`attribute` blocks only support `S`, `N` and `B`**. You only declare attributes used in **keys** (the table key and index keys). Other attributes and other types (like `BOOL` for `Graded`) are written with the items, not declared in the table.
+> ⚠️ **OpenTofu / Terraform note:** the table definition **only declares key attributes** (the table key and index keys), and those can only be **`S`, `N` or `B`**. Other attributes and other types (like `BOOL` for `Graded`) are written with each item, not declared in the table. Declaring an attribute that isn't used as a key causes an error.
 
-**Low-level JSON format.** The AWS CLI sends items in **DynamoDB JSON**, where every value is wrapped in its type:
-
-```json
-{
-  "ComicID": { "S": "3f1c…" },
-  "Series":  { "S": "Radiant Black" },
-  "Graded":  { "BOOL": false }
-}
-```
-
-Numbers are sent **as strings** inside `N`: `{"N": "2500"}`.
+**DynamoDB JSON:** the AWS CLI sends items in a format where **every value is wrapped in its type** (e.g. a string is tagged `S`, a boolean `BOOL`), and **numbers are sent as strings** inside `N`. The lab's add script converts plain JSON into this format for you.
 
 ### 8. Billing mode
 
@@ -174,9 +167,7 @@ The billing mode **can be changed later**.
 | **Backups / PITR** | On-demand backups and point-in-time recovery |
 | **Encryption at rest** | Always on, with KMS keys (Week 2 listed DynamoDB among KMS-encrypted services) |
 
-### 10. The lab table in OpenTofu (`opentofu-dynamodb`)
-
-Table design from the lab README:
+### 10. The lab table design (`opentofu-dynamodb`) — concepts
 
 | Attribute | Data type | Key type |
 | --------- | --------- | -------- |
@@ -185,101 +176,26 @@ Table design from the lab README:
 | `DatePurchased`, `Volume`, `IssueNumber`, `Publisher`, `PublicationDate`, `CGC` | String | Regular |
 | `Graded` | Boolean | Regular |
 
-The starter resource and what each piece means:
+How the OpenTofu table maps onto the concepts:
 
-```hcl
-resource "aws_dynamodb_table" "comic_collection" {
-  name         = "ComicCollection"
-  billing_mode = "PAY_PER_REQUEST"
+| Table setting | Concept |
+| ------------- | ------- |
+| Name `ComicCollection`, billing `PAY_PER_REQUEST` | On-demand capacity |
+| `hash_key` | The table's **partition key** (`range_key` would be the sort key) |
+| `attribute` entries | Only the **two key attributes** (`ComicID`, `Series`), both type `S` |
+| `global_secondary_index` | The GSI's **name**, **projection** (`ALL`) and **key schema** |
+| `HASH` / `RANGE` key types | **HASH = partition key**; **RANGE = sort key** |
+| `prevent_destroy` (commented out in the lab) | In production, stops OpenTofu from **destroying** the table — and all its data — because of a config change |
+| Tags `Name`, `Environment`, `ManagedBy = OpenTofu` | A `ManagedBy` tag tells people not to edit the resource by hand |
+| Outputs | Table ARN, index name and table name (Week 11 outputs) |
 
-  hash_key = #TODO, the partition key
+The lab's three scripts use the AWS CLI with the **same credentials** as OpenTofu:
 
-  # TODO: an attribute { name = ..., type = ... } for the partition key
-  # TODO: an attribute { ... } for the GSI partition key
-
-  global_secondary_index {
-    name            = "SeriesIndex"
-    projection_type = "ALL"
-
-    key_schema {
-      attribute_name = #TODO, the GSI partition key
-      key_type       = "HASH"
-    }
-  }
-
-  # lifecycle {
-  #   prevent_destroy = true
-  # }
-
-  # TODO: tags Name / Environment / ManagedBy
-}
-```
-
-| Piece | Meaning |
-| ----- | ------- |
-| `hash_key` | The table's **partition key** attribute name (`range_key` would be the sort key) |
-| `attribute { name, type }` | Declares a **key attribute** and its type (`S`, `N` or `B`). Only the attributes used as table or index keys |
-| `global_secondary_index` | The GSI: its **name**, **projection** and **key schema** |
-| `key_type = "HASH"` | HASH = **partition key**; RANGE = **sort key** |
-| `lifecycle { prevent_destroy = true }` | Commented out in the lab. In production it stops OpenTofu from **destroying** the table (and all its data) because of a config change |
-| TODO tags | `Name = "ComicCollection"`, `Environment = "Testing"`, `ManagedBy = "OpenTofu"` (a `ManagedBy` tag tells people not to edit the resource by hand) |
-
-> ⚠️ Declaring an `attribute` that isn't used as any key or index key causes an error. Declare **only** key attributes.
-
-The lab's outputs show the table **ARN** and the index name, with a TODO to add the **table name** (Week 11 outputs).
-
-### 11. The lab scripts (AWS CLI + `jq`)
-
-All scripts use `set -euo pipefail`, `TABLE_NAME="ComicCollection"` and `REGION="us-west-2"`, and need **`jq`** (`sudo apt install jq`). They use the same credentials as OpenTofu (Week 10 `aws configure`).
-
-**`add_comic <comic.json>`** — adds one comic:
-
-```bash
-COMIC_ID=$(uuidgen)                        # unique partition key
-
-ITEM=$(jq -c --arg id "$COMIC_ID" '
-  { ComicID: {S: $id} } +
-  with_entries(
-    .value |= (
-      if type == "string" then {S: .}
-      elif type == "boolean" then {BOOL: .}
-      elif type == "number" then {N: tostring}
-      elif . == null then {NULL: true}
-      else error("Unsupported JSON attribute type")
-      end
-    )
-  )
-' "$JSON_FILE")
-
-aws dynamodb put-item --table-name "$TABLE_NAME" --region "$REGION" --item "$ITEM"
-```
-
-- Checks that there is **exactly one argument** and that it's a **file** (same `if` patterns as Week 5).
-- `jq` converts plain JSON (`"Graded": false`) into **DynamoDB JSON** (`"Graded": {"BOOL": false}`), and numbers become `{"N": "…"}` strings.
-- **`put-item`** writes the item.
-
-**`search_comic <Series>`** — query the GSI:
-
-```bash
-aws dynamodb query \
-  --table-name "$TABLE_NAME" \
-  --index-name "$INDEX_NAME" \
-  --key-condition-expression "#series = :series" \
-  --expression-attribute-names '{"#series":"Series"}' \
-  --expression-attribute-values "$(jq -n --arg series "$SERIES" '{":series": {S: $series}}')"
-```
-
-| Piece | Meaning |
-| ----- | ------- |
-| `--index-name SeriesIndex` | Query the **GSI** instead of the table's primary key |
-| `--key-condition-expression "#series = :series"` | The key condition: GSI partition key **equals** a value |
-| `#series` | An **attribute-name placeholder** (protects against names that are **reserved words**) |
-| `:series` | An **attribute-value placeholder**, typed as `{S: …}` |
-| Comment in the script | **Queries are case sensitive**: `"radiant black"` won't match `"Radiant Black"` |
-
-**`list_all_comics`** — `aws dynamodb scan` reads every item, and `jq` prints each one's attributes or `No comics found.`
-
-**Demo:** run `add_comic` and `search_comic`. **Submit** a Sourcehut repo with the given `README.md` text, `.gitignore`, `short-answers.md`, `opentofu/main.tf`, and the `scripts/` folder (all scripts and JSON files).
+| Script | DynamoDB operation | Concept |
+| ------ | ------------------ | ------- |
+| Add a comic | **put-item** | Generates a **UUID** as a unique partition key and converts the comic to DynamoDB JSON |
+| Search by series | **query** on `SeriesIndex` | Fast lookup through the GSI; uses **placeholders** for the attribute name (protects against reserved words) and value |
+| List all comics | **scan** | Reads every item — fine for a tiny table, slow on a big one |
 
 The short answers ask you to explain **primary keys** (2–3 paragraphs), **GSIs**, **attributes** (and whether all of them must be declared when you create the table), **choosing a partition key and when to use a sort key**, and which **streaming-app features** fit DynamoDB (watch-later list, storing movies, recommendations from metadata). Sections 2–5 and 7 above cover everything you need.
 
@@ -291,8 +207,7 @@ The short answers ask you to explain **primary keys** (2–3 paragraphs), **GSIs
 | ---- | ---------------- |
 | `3640-f26/dynamodb.md` | Definition, "provision tables, not a database", use cases, table/item/attribute, primary key and hashing, GSI, data types, OpenTofu `attribute` note, billing modes |
 | `3640-f26/assets/dynamodb.png` | Diagram of a table with items and attributes |
-| [GitLab: opentofu-dynamodb](https://gitlab.com/cit_3640/opentofu-dynamodb) `main.tf` | `aws_dynamodb_table`, `hash_key`, `attribute`, `global_secondary_index` + `key_schema`, `prevent_destroy` |
-| `opentofu-dynamodb/scripts/` | `add_comic` (`uuidgen`, `jq`, `put-item`), `search_comic` (`query` on the GSI), `list_all_comics` (`scan`), four comic JSON files |
+| [GitLab: opentofu-dynamodb](https://gitlab.com/cit_3640/opentofu-dynamodb) | The table definition, the GSI, `prevent_destroy`, and the add / search / list scripts |
 
 ---
 
@@ -302,7 +217,7 @@ The short answers ask you to explain **primary keys** (2–3 paragraphs), **GSIs
 - **Serverless databases change operations.** No servers to patch or resize; `PAY_PER_REQUEST` scales from zero to huge. Compare that with running your own database on EC2.
 - **Put big blobs in S3, metadata in DynamoDB.** That's how streaming services and many web apps are built.
 - **`prevent_destroy` protects data.** A careless `tofu apply` that replaces a table would delete every item in it. Production tables should be protected.
-- **Weeks 5, 10 and 12 come together.** OpenTofu builds the table, Bash + AWS CLI + `jq` read and write it, and the patterns (`$( )`, argument `if`s, `set -euo pipefail`) are the same ones from the midterm.
+- **Weeks 5, 10 and 12 come together.** OpenTofu builds the table, and the AWS CLI reads and writes it.
 
 ---
 
@@ -322,9 +237,9 @@ The short answers ask you to explain **primary keys** (2–3 paragraphs), **GSIs
 - C) Every item must have exactly the same attributes
 - D) The partition key must be a number
 
-**Q3 (Fill in the blank).** DynamoDB feeds the ________ key's value into an internal ________ function, and the result decides which ________ stores the item. In OpenTofu, the table's partition key is set with the ________ argument.
+**Q3 (Fill in the blank).** DynamoDB feeds the ________ key's value into an internal ________ function, and the result decides which ________ stores the item. The partition key is also called the ________ key.
 
-**Q4 (Code reading).** In `search_comic`, what do `#series` and `:series` stand for, and why does the script search `SeriesIndex` instead of the table itself? What happens if you search for `radiant black`?
+**Q4 (Short answer).** The lab's table uses `ComicID` as its primary key. Why does the search-by-series script use `SeriesIndex` instead of the table itself, and what would happen without that index? What happens if you search for `radiant black`?
 
 **Q5 (Scenario).** You're designing a streaming service. Which of these belong in DynamoDB and which don't, and where would the others go? (a) each user's watch-later list, (b) the movie files, (c) metadata used to generate recommendations.
 
@@ -335,9 +250,9 @@ The short answers ask you to explain **primary keys** (2–3 paragraphs), **GSIs
 
 **Q2 — B).** With a simple primary key (partition key only), each partition key value must be unique. Items **can** have different attributes, so C is wrong, and the key can be `S`, `N` or `B`.
 
-**Q3** — **partition**; **hash**; **partition** (physical storage); **`hash_key`**.
+**Q3** — **partition**; **hash**; **partition** (physical storage); **hash**.
 
-**Q4** — `#series` is an **attribute-name placeholder** for `Series`, and `:series` is an **attribute-value placeholder** for the value you typed (as `{S: …}`). The table's primary key is `ComicID`, so you can't query by series on the table itself; the **GSI `SeriesIndex`** uses `Series` as its partition key, which allows a fast **query** instead of a full **scan**. Searching `radiant black` returns **no comics**, because queries are **case sensitive** and the stored value is `Radiant Black`.
+**Q4** — You can only **query** by a key. The table's key is `ComicID`, so finding comics by series on the table itself would need a **scan** of every item. The **GSI `SeriesIndex`** uses `Series` as its partition key, which allows a fast query. Searching `radiant black` returns **no comics**, because queries are **case sensitive** and the stored value is `Radiant Black`.
 
 **Q5** — (a) **Yes**: watchlists and bookmarks are an AWS-listed streaming use case. (b) **No**: large files go in **S3** (DynamoDB items are small), and DynamoDB can store the S3 key and other metadata. (c) **Yes**: the notes list DynamoDB as a **metadata index** and as processing billions of daily events for **recommendations**.
 
@@ -391,7 +306,7 @@ One correct answer per question. Try all 15 before opening the key.
 - C) A GSI can only use the table's partition key
 - D) A GSI makes scans faster
 
-**7.** Which types can you use in an OpenTofu `aws_dynamodb_table` **`attribute`** block?
+**7.** Which types can key attributes have when you define a table in OpenTofu?
 
 - A) Any of the ten DynamoDB types
 - B) Only `S`
@@ -400,8 +315,8 @@ One correct answer per question. Try all 15 before opening the key.
 
 **8.** In the lab, `Graded` is a Boolean. How is it handled?
 
-- A) It must be declared in an `attribute` block with type `BOOL`
-- B) It's written as part of each item (`{"BOOL": false}`) and not declared in the table
+- A) It must be declared in the table definition with type `BOOL`
+- B) It's written as part of each item and not declared in the table
 - C) It must be converted to a number first
 - D) Booleans aren't supported in DynamoDB
 
@@ -419,39 +334,39 @@ One correct answer per question. Try all 15 before opening the key.
 - C) It only applies to GSIs
 - D) It must match the EC2 pricing model
 
-**11.** What does `projection_type = "ALL"` mean on the lab's GSI?
+**11.** What does a projection of `ALL` mean on the lab's GSI?
 
 - A) The index includes every table in the account
 - B) Queries on the index return the full item
 - C) The index is replicated to all Regions
-- D) All attributes must be declared in `attribute` blocks
+- D) All attributes must be declared in the table definition
 
-**12.** In the lab's `global_secondary_index`, what does `key_type = "HASH"` mean?
+**12.** In a key schema, what does the `HASH` key type mean?
 
 - A) The attribute is encrypted
-- B) The attribute is the index's sort key
-- C) The attribute is the index's partition key
+- B) The attribute is the sort key
+- C) The attribute is the partition key
 - D) The attribute is ignored
 
-**13.** Which CLI command does `list_all_comics` use, and why is it the slower option on a large table?
+**13.** Which operation reads **every item** in the table, and is therefore the slower option on a large table?
 
-- A) `query`, because it reads the whole index
-- B) `get-item`, because it reads one item at a time
-- C) `put-item`, because it rewrites every item
-- D) `scan`, because it reads every item in the table
+- A) Query
+- B) Get item
+- C) Put item
+- D) Scan
 
-**14.** What does `lifecycle { prevent_destroy = true }` do on the table resource?
+**14.** What does `prevent_destroy` do on the table resource?
 
 - A) Prevents OpenTofu from destroying the table, protecting its data
 - B) Deletes items older than a set time
 - C) Stops other users from reading the table
 - D) Makes the table read-only
 
-**15.** Why does `add_comic` run `uuidgen`?
+**15.** Why does the lab give each comic a randomly generated UUID?
 
 - A) To encrypt the comic data
 - B) To create the GSI
-- C) To generate a unique `ComicID` partition key for each comic
+- C) To generate a unique, evenly spread `ComicID` partition key for each comic
 - D) To convert JSON to DynamoDB JSON
 
 <details>
@@ -463,13 +378,13 @@ One correct answer per question. Try all 15 before opening the key.
 4. **D.** Partition key (required) plus an optional sort key.
 5. **A.** A GSI lets you query by another attribute, such as a student's name instead of their ID.
 6. **B.** The notes say GSIs are **automatically maintained**.
-7. **C.** The notes say OpenTofu's `attribute` block only supports `S`, `N` and `B`.
-8. **B.** Only key attributes are declared. Other attributes and types are written with each item; `add_comic` turns booleans into `{BOOL: …}`.
+7. **C.** The notes say OpenTofu's `attribute` definition only supports `S`, `N` and `B`.
+8. **B.** Only key attributes are declared. Other attributes and types are written with each item.
 9. **D.** AWS recommends `PAY_PER_REQUEST` for unpredictable workloads and `PROVISIONED` for predictable ones.
 10. **A.** The notes say the billing mode "can be changed later."
 11. **B.** The lab comment: "projection_type all, returns the full item when you search for the GSI."
 12. **C.** `HASH` is the partition key; `RANGE` would be the sort key.
-13. **D.** `scan` reads every item. `search_comic` uses `query` on the GSI, which only reads matching items.
+13. **D.** A scan reads every item. A query on the GSI only reads matching items.
 14. **A.** `prevent_destroy` makes OpenTofu refuse any plan that would destroy the table. The lab notes it as a production safeguard.
 15. **C.** The partition key must be unique for each item, and a UUID gives a unique, evenly spread key.
 

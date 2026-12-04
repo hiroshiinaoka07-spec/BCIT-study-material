@@ -2,6 +2,7 @@
 
 > **Flipped material (`README.md`):** all videos in **Lesson 8, AWS DNS Solutions**, from *AWS Foundations* by Chad Smith (O'Reilly).
 > **Lab resource:** `README.md` links **`dns.md` ("What is DNS")**, but that file **hasn't been published yet** (latest pull: Nov 28). This guide is built from the **Route 53 section of `chpater10`** (Ch 10, *The Core Networking Services*, already in this repo) plus standard DNS fundamentals marked **(supplementary)**. When `dns.md` appears, `git pull` in `3640-f26/` and check it against this guide.
+> **Theory-focused version:** command examples have been trimmed. The concepts are all here; the full version is in the git history.
 
 ## Learning Objectives
 
@@ -12,7 +13,7 @@ By the end of this week you should be able to:
 3. **Separate domain registration from DNS hosting**, and know Route 53 does both.
 4. **Choose between public and private hosted zones.**
 5. **Pick the right Route 53 routing policy** (Simple, Weighted, Latency, Failover, Geolocation, Multivalue Answer, Geoproximity) and the right **health check** type.
-6. **Query DNS** from your Linux environment with `dig` / `nslookup`.
+6. **Explain the Route 53 Resolver** and how DNS works between a VPC and an on-premises network.
 
 ---
 
@@ -150,22 +151,9 @@ For complex public-zone routing, managing many records with different policies b
 - Cost: **$50 USD per month per policy record**.
 - Supports all the normal policies **plus Geoproximity**.
 
-### 8. DNS tools in your Linux environment (supplementary)
+### 8. DNS lookup tools (supplementary)
 
-```bash
-sudo apt install dnsutils            # Debian: provides dig and nslookup
-
-dig example.com                      # A record (IPv4)
-dig example.com AAAA                 # IPv6
-dig example.com MX                   # mail servers
-dig example.com NS                   # authoritative name servers
-dig +short www.example.com           # just the answer
-dig +trace example.com               # follow root → TLD → authoritative
-dig @8.8.8.8 example.com             # ask a specific resolver
-nslookup example.com                 # older, simpler tool
-```
-
-In `dig` output, the number in each answer line is the **remaining TTL** in seconds.
+**`dig`** and **`nslookup`** are the standard Linux tools for querying DNS. They can ask for a specific record type (A, AAAA, MX, NS), ask a specific resolver instead of your default one, or **trace** a lookup through root → TLD → authoritative servers. In their answers, the number shown next to each record is the **remaining TTL** in seconds — a quick way to see caching in action.
 
 ### 9. Route 53 Resolver (supplementary)
 
@@ -212,14 +200,14 @@ Every VPC has a built-in **Route 53 Resolver** at the **VPC base address + 2** (
 
 **Q3 (Fill in the blank).** Registering a domain with Route 53 is a lease of ________ to ________ years, and Route 53 automatically creates a ________ hosted zone for it. Health checks run every ________ or ________ seconds.
 
-**Q4 (Code reading).** What does each record do?
+**Q4 (Record reading).** What does each record do?
 
-```
-example.com        A      52.89.72.172
-www.example.com    CNAME  example.com
-example.com        MX     10 mail.example.com
-example.com        TXT    "v=spf1 include:_spf.example.net ~all"
-```
+| Name | Type | Value |
+| ---- | ---- | ----- |
+| `example.com` | A | `52.89.72.172` |
+| `www.example.com` | CNAME | `example.com` |
+| `example.com` | MX | `10 mail.example.com` |
+| `example.com` | TXT | an SPF rule listing which servers may send mail for the domain |
 
 **Q5 (Scenario).** Your app runs in `us-west-2` (primary) and `eu-west-1` (standby). You want users sent to `us-west-2` normally, and to `eu-west-1` **only** if `us-west-2` fails. Which routing policy and which health check type would you use? Why wouldn't Simple routing work?
 

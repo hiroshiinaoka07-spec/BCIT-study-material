@@ -17,9 +17,9 @@
 | Week | Guide | Topics |
 | ---- | ----- | ------ |
 | 9 | [Load balancing & Auto Scaling](week-09-load-balancing-auto-scaling.md) | Horizontal vs vertical; LB benefits and algorithms; ELB types; ALB vs NLB; listeners, rules, target groups, health checks; ASG min/desired/max; launch template; the ALB lab |
-| 10 | [OpenTofu intro](week-10-opentofu-intro.md) | IaC; declarative + idempotent; install; IAM user with access keys; `aws configure`; providers; `~>`; `init`/`fmt`/`validate`/`plan`/`apply`/`destroy`; HCL; `data` vs `resource`; state file; the S3 + EC2 lab |
-| 11 | [Locals & outputs](week-11-opentofu-locals-outputs.md) | `locals` vs `local.`; when to use locals; `output` + `value`; `description` / `sensitive` / `depends_on`; outputs render on apply; `module.<name>.<output>` |
-| 12 | [DynamoDB](week-12-dynamodb.md) | Serverless NoSQL; tables / items / attributes; partition + sort key; hashing; GSI; data types; `S`/`N`/`B` in OpenTofu; billing modes; query vs scan; the comic lab |
+| 10 | [OpenTofu intro](week-10-opentofu-intro.md) | IaC; declarative + idempotent; IAM user with access keys; credential methods; providers; `~>`; `init`/`fmt`/`validate`/`plan`/`apply`/`destroy`; HCL structure; `data` vs `resource`; state file; lab concepts |
+| 11 | [Locals & outputs](week-11-opentofu-locals-outputs.md) | `locals` vs `local.`; when to use locals; outputs and `value`; `description` / `sensitive` / `depends_on`; outputs render on apply; `module.<name>.<output>` |
+| 12 | [DynamoDB](week-12-dynamodb.md) | Serverless NoSQL; tables / items / attributes; partition + sort key; hashing; GSI; data types; key attributes in OpenTofu; billing modes; query vs scan; lab table design |
 | 13 | [DNS & Route 53](week-13-dns-route53.md) | Name resolution; records (A, AAAA, CNAME, MX, TXT, NS, alias); TTL; registration vs hosting; public vs private hosted zones; routing policies; health checks; Traffic Flow |
 
 ## Cram sheet — Weeks 9–13
@@ -54,11 +54,12 @@
 
 - **Declarative** = describe the end state. **Idempotent** = re-running gives the same result.
 - `~> 6.0` = ≥ 6.0 and < 7.0.
-- `resource "TYPE" "NAME"` — TYPE is fixed by the provider; NAME is yours. Reference: `TYPE.NAME.attr`. Data: `data.TYPE.NAME.attr`.
+- A resource has two labels: the **type** (fixed by the provider) and the **given name** (yours). `data` blocks **read** existing things and aren't destroyed; `resource` blocks **create and manage** things.
+- References between resources create dependencies, so OpenTofu works out the creation order itself.
 - Credentials: **not** in the provider block. Class = `aws configure` → `~/.aws/credentials`.
-- State = JSON; don't edit or delete it; keep it out of Git.
-- `tofu apply "plan-file"` → no prompt.
-- An OpenTofu-made security group has **no egress** until you add `aws_vpc_security_group_egress_rule` (`ip_protocol = "-1"`).
+- State = JSON that tracks managed resources; don't edit or delete it; keep it out of Git.
+- Applying a **saved plan** → no `yes` prompt.
+- An OpenTofu-made security group has **no egress** rule until you add one (console SGs get allow-all outbound by default).
 
 ### Week 11
 
@@ -72,7 +73,7 @@
 - Provision **tables**, not a database. Table = items; item = attributes; attribute = key-value pair.
 - Primary key = **partition key** (required, hashed → partition) + optional **sort key**.
 - GSI = query by a non-key attribute; maintained automatically.
-- OpenTofu `attribute` types: **`S`, `N`, `B` only**; declare key attributes only. `hash_key` = partition key; `key_type = "HASH"`.
+- OpenTofu declares **key attributes only**, typed **`S`, `N` or `B`**. HASH = partition key; RANGE = sort key.
 - `PROVISIONED` = predictable; `PAY_PER_REQUEST` = unpredictable; changeable later.
 - `query` (by key / index) beats `scan` (reads everything). Queries are case sensitive.
 

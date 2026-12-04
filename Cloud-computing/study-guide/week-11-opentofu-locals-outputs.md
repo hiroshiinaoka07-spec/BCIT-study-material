@@ -3,14 +3,15 @@
 > **Flipped reading (`README.md`):** [Local Values in OpenTofu HCL](https://opentofu.org/docs/language/values/locals/) and [Output Values in OpenTofu HCL](https://opentofu.org/docs/language/values/outputs/).
 > **Optional:** [Input Variables](https://opentofu.org/docs/language/values/variables/). The README says these **won't be on the exam**; you'll cover them next term with modules.
 > **Lab:** [GitLab: opentofu-locals-output-exercise](https://gitlab.com/cit_3640/opentofu-locals-output-exercise). An EC2 instance whose type and tags come from locals, plus outputs for its IPs and ID.
+> **Theory-focused version:** code samples have been trimmed. The concepts are all here; the full code walkthrough is in the git history and the OpenTofu docs.
 
 ## Learning Objectives
 
 By the end of this week you should be able to:
 
-1. **Declare locals** in a `locals` block and **reference** them as `local.<name>` (singular).
+1. **Explain local values**: declared in a `locals` block, referenced as `local.<name>` (singular).
 2. **Explain when to use locals** (one value used in many places that may change) and when **not** to.
-3. **Declare outputs** with `value`, and know the optional `description`, `sensitive` and `depends_on` arguments.
+3. **Explain output values**: the required `value`, and the optional `description`, `sensitive` and `depends_on` arguments.
 4. **Explain what outputs are for** — printing values after `apply`, and passing values out of a child module.
 5. **Relate locals, variables and outputs** to a function's local variables, arguments and return values.
 
@@ -24,9 +25,9 @@ If an OpenTofu **module** (a folder of `.tf` files) were a **function**:
 
 | OpenTofu | Function equivalent | This term? |
 | -------- | ------------------- | ---------- |
-| **Input variables** (`variable`, `var.x`) | Function **arguments** | Optional reading, **not on the exam** |
+| **Input variables** (`var.x`) | Function **arguments** | Optional reading, **not on the exam** |
 | **Output values** (`output`) | Function **return values** | ✅ Yes |
-| **Local values** (`locals`, `local.x`) | Function's **temporary local variables** | ✅ Yes |
+| **Local values** (`local.x`) | Function's **temporary local variables** | ✅ Yes |
 
 Your `wk10`/`wk11` project directory is the **root module**.
 
@@ -34,41 +35,15 @@ Your `wk10`/`wk11` project directory is the **root module**.
 
 A **local value** gives a **name to an expression** so you can use the name many times instead of repeating the expression.
 
-**Declare** related locals together in one `locals` block (plural):
+- **Declare** related locals together in one **`locals`** block (plural) — e.g. a service name and an owner.
+- Locals **don't have to be constants.** They can **reference other values** — variables, resource attributes, other locals — and transform or combine them. A classic example is a **map of common tags** built from other locals.
+- **Use** them as **`local.<name>`** (singular), e.g. setting every resource's tags to the common-tags local.
 
-```hcl
-locals {
-  service_name = "forum"
-  owner        = "Community Team"
-}
-```
-
-Local values don't have to be constants. They can **reference other values** — variables, resource attributes, other locals — and transform or combine them:
-
-```hcl
-locals {
-  # Common tags to be assigned to all resources
-  common_tags = {
-    Service = local.service_name
-    Owner   = local.owner
-  }
-}
-```
-
-**Use** them as `local.<name>` (singular):
-
-```hcl
-resource "aws_instance" "example" {
-  # ...
-  tags = local.common_tags
-}
-```
-
-> ⚠️ **The #1 locals mistake:** the block is **`locals`** (with an **s**), the reference is **`local.`** (no **s**). Writing `local { … }` for the block, or `locals.tag_name` for the reference, fails `tofu validate`.
+> ⚠️ **The #1 locals mistake:** the block is **`locals`** (with an **s**), the reference is **`local.`** (no **s**). Mixing them up fails `tofu validate`.
 
 **Scope:** a local can only be used **inside the module where it's declared**.
 
-**You can have several `locals` blocks** in the same module (the docs example uses two). All the names share one namespace, so each name must be unique.
+**You can have several `locals` blocks** in the same module. All the names share one namespace, so each name must be unique.
 
 #### When to use locals (OpenTofu docs)
 
@@ -79,10 +54,10 @@ Course examples:
 
 | Local | Why it's a good local |
 | ----- | --------------------- |
-| `tag_name = "lab_week_10"` (Week 10) | The same tag on many resources |
-| `bucket_name` (Week 10 lab) | Used by the bucket, the policy, the outputs **and** passed into `templatefile()` for cloud-init |
-| An instance type like `"t3.micro"` (Week 11 lab) | Change the size of every instance in one place |
-| A map of tags (Week 11 lab) | One map reused as `tags = local.<name>` on every resource |
+| A tag name (Week 10) | The same tag on many resources |
+| A bucket name (Week 10 lab) | Used by the bucket, the policy, the outputs **and** the cloud-init template |
+| An instance type like `t3.micro` (Week 11 lab) | Change the size of every instance in one place |
+| A map of tags (Week 11 lab) | One map reused on every resource |
 
 ### 3. Output values
 
@@ -92,116 +67,55 @@ Outputs **make information about your infrastructure available on the command li
 
 1. A **child module** uses outputs to expose some of its resource attributes to its **parent module**.
 2. A **root module** uses outputs to **print values in the CLI after `tofu apply`** — this is what the course does.
-3. With **remote state**, other configurations can read root-module outputs (via a `terraform_remote_state` data source). That's next term.
+3. With **remote state**, other configurations can read root-module outputs. That's next term.
 
-**Declare** one `output` block per value:
+Key facts:
 
-```hcl
-output "instance_ip_addr" {
-  value = aws_instance.server.private_ip
-}
-```
-
-- The **label** (`"instance_ip_addr"`) is the output's **name**. In a root module it's shown to the user.
-- **`value`** is required. It can be **any valid expression** — a single attribute, a string, or a whole **map**.
+- You declare **one `output` block per value**. Its **label** is the output's **name**; in a root module it's shown to the user.
+- **`value`** is required. It can be **any valid expression** — a single attribute (like an instance's IP), a built-up string (like the S3 image URL in the Week 10 lab), or a whole **map** (like public IP + DNS name together).
 - **Outputs are only rendered when OpenTofu applies your plan. `tofu plan` doesn't render them.**
-
-A map output, from Week 10:
-
-```hcl
-output "instance_ip_addr" {
-  description = "The public IP and dns of the web ec2 instance."
-  value = {
-    "public_ip" = aws_instance.web.public_ip
-    "dns_name"  = aws_instance.web.public_dns
-  }
-}
-```
-
-A string-interpolation output, from the Week 10 lab:
-
-```hcl
-output "s3_image_url" {
-  description = "The public URL of the cat image."
-  value       = "https://${aws_s3_bucket.website_images.bucket}.s3.us-west-2.amazonaws.com/cat.webp"
-}
-```
-
-**Child module outputs** are read as `module.<module name>.<output name>`, e.g. `module.web_server.instance_ip_addr`.
+- A parent module reads a child module's output as **`module.<module name>.<output name>`**.
 
 #### Optional output arguments
 
 | Argument | What it does | Key fact |
 | -------- | ------------ | -------- |
-| **`description`** | Documents the output's purpose | Write it for the **user** of the module, not the maintainer (use `#` comments for maintainers) |
+| **`description`** | Documents the output's purpose | Write it for the **user** of the module, not the maintainer (use comments for maintainers) |
 | **`sensitive = true`** | Hides the value in `plan` / `apply` messages, showing `(sensitive value)` | ⚠️ The value is **still stored in the state file in cleartext** |
-| **`depends_on = [ … ]`** | Adds an **explicit** dependency | Rarely needed — OpenTofu works out dependencies from the `value` expression. Use as a **last resort**, with a comment explaining why |
-| `precondition { … }` | A custom check, e.g. "the root volume must be encrypted" | Fails early with a clear `error_message` |
+| **`depends_on`** | Adds an **explicit** dependency | Rarely needed — OpenTofu works out dependencies from the `value` expression. Use as a **last resort**, with a comment explaining why |
+| `precondition` | A custom check, e.g. "the root volume must be encrypted" | Fails early with a clear error message |
 | `ephemeral`, `deprecated` | Advanced options for child modules | Not needed this term |
 
-```hcl
-output "db_password" {
-  value       = aws_db_instance.db.password
-  description = "The password for logging in to the database."
-  sensitive   = true
-}
-```
+The docs' `sensitive` example is a **database password** output: it's hidden on screen, but anyone who can read the state file can still read it.
 
-### 4. Reading outputs from the CLI
+### 4. Reading outputs later
 
-After `tofu apply`, outputs print at the end under `Outputs:`. You can read them again later, without re-applying, from the state file:
+Outputs print at the end of `apply` under `Outputs:`. You can read them again later **without re-applying** (they're read from the state file), either all at once, one by name, as a plain string, or as JSON.
 
-```bash
-tofu output                     # all outputs
-tofu output instance_ip_addr    # one output
-tofu output -raw s3_bucket_name # a plain string, handy in Bash: name=$(tofu output -raw s3_bucket_name)
-tofu output -json               # everything as JSON (pipe into jq)
-```
-
-> These `tofu output` sub-commands come from the general OpenTofu CLI docs, not the course notes. They connect Weeks 5 and 11: OpenTofu builds the infrastructure, and a Bash script can grab an ID with `$(tofu output -raw …)`.
+> This connects Weeks 5 and 11: OpenTofu builds the infrastructure, and a Bash script can grab an ID or IP from the outputs instead of looking it up in the console.
 
 ### 5. Input variables (optional, not on the exam)
 
-Just enough to recognize them:
-
-```hcl
-variable "instance_type" {
-  type        = string
-  default     = "t3.micro"
-  description = "EC2 instance size"
-}
-
-resource "aws_instance" "web" {
-  instance_type = var.instance_type
-  # ...
-}
-```
+Just enough to recognize them: a `variable` block declares an input with a type, a default and a description, and code references it as `var.<name>`.
 
 | | **Local** | **Input variable** |
 | - | --------- | ------------------ |
-| Set by | The module's own code | The **caller** — `-var`, a `.tfvars` file, `TF_VAR_name` env var, or a parent module |
+| Set by | The module's own code | The **caller** — the command line, a `.tfvars` file, an environment variable, or a parent module |
 | Reference | `local.x` | `var.x` |
 | Can be overridden from outside? | **No** | **Yes** |
 
-The lab `.gitignore` ignores `*.tfvars` because variable files often contain secrets.
+The lab `.gitignore` ignores `.tfvars` files because variable files often contain secrets.
 
-### 6. The Week 11 lab (`opentofu-locals-output-exercise`)
+### 6. The Week 11 lab (`opentofu-locals-output-exercise`) — concepts
 
-The starter `main.tf` is the Week 10 example with these changes:
+The starter is the Week 10 example with the instance's AMI, type and tags left blank, and an **egress rule** already added to the security group (the fix you had to write yourself in the Week 10 lab).
 
-- The security group now has an **egress** rule (`aws_vpc_security_group_egress_rule` with `ip_protocol = "-1"`, meaning all protocols) — the fix you had to write yourself in the Week 10 lab.
-- The `aws_instance` block has empty `ami` and `instance_type`, and no `tags`.
-
-**TODOs and the idea behind each** (work them out yourself — the lab rule is no AI tools):
-
-| TODO | Idea |
-| ---- | ---- |
-| Locals for tags: a **name** tag `"week11"` and a **project** tag `"exercise-3640"` | A local whose value is a **map**, like `common_tags` above |
-| A local for the instance type `"t3.micro"` | A simple string local |
-| Complete `aws_instance.web` | `ami` comes from the **data block** (`data.<type>.<name>.id`); `instance_type` and `tags` come from **locals** (`local.<name>`) |
-| An output for the instance's **public IP, private IP and ID** | One output whose `value` is a map, or three separate outputs. The attributes are `public_ip`, `private_ip` and `id` (see the provider docs for `aws_instance`) |
-
-**Demo:** show the output of `tofu show -state`. **Submit** a Sourcehut repo with `README.md`, the provided `.gitignore`, and `opentofu/main.tf` + `opentofu/short-answers.md`.
+| TODO | Concept |
+| ---- | ------- |
+| Locals for a **name** tag and a **project** tag | A local whose value is a **map** of tags |
+| A local for the instance type | A simple string local |
+| Complete the instance | The AMI comes from the **data block** (a lookup); the instance type and tags come from **locals** |
+| An output for the instance's **public IP, private IP and ID** | One output whose value is a map, or three separate outputs |
 
 The short answers ask again about the six commands, **why `tofu plan` matters even though it builds nothing** (it shows exactly what will be created, changed or **destroyed** before you commit, so you catch mistakes before they cost money or delete data), what **locals** and **outputs** are for, and what **`~>`** means (Week 10).
 
@@ -214,8 +128,8 @@ The short answers ask again about the six commands, **why `tofu plan` matters ev
 | `3640-f26/README.md` | Week 11 links; note that input variables are optional and **not on the exam** |
 | [OpenTofu docs: Locals](https://opentofu.org/docs/language/values/locals/) | Function analogy, `locals` vs `local.`, references to other values, module scope, use in moderation |
 | [OpenTofu docs: Outputs](https://opentofu.org/docs/language/values/outputs/) | Three uses, outputs render only on apply, `module.<name>.<output>`, `description` / `sensitive` / `depends_on` / `precondition` |
-| `3640-f26/opentofu-cli-commands.md` | The Week 10 example already uses a `locals` block and a map `output` |
-| [GitLab: opentofu-locals-output-exercise](https://gitlab.com/cit_3640/opentofu-locals-output-exercise) | The TODOs, the egress rule, and the short answers |
+| `3640-f26/opentofu-cli-commands.md` | The Week 10 example already uses a `locals` block and a map output |
+| [GitLab: opentofu-locals-output-exercise](https://gitlab.com/cit_3640/opentofu-locals-output-exercise) | The TODOs and the short answers |
 
 ---
 
@@ -232,10 +146,10 @@ The short answers ask again about the six commands, **why `tofu plan` matters ev
 
 **Q1 (Multiple choice).** Which pair is correct?
 
-- A) Declare with `local { }`, reference with `locals.name`
-- B) Declare with `locals { }`, reference with `local.name`
-- C) Declare with `locals { }`, reference with `locals.name`
-- D) Declare with `variable { }`, reference with `local.name`
+- A) Declare with `local`, reference with `locals.name`
+- B) Declare with `locals`, reference with `local.name`
+- C) Declare with `locals`, reference with `locals.name`
+- D) Declare with `variable`, reference with `local.name`
 
 **Q2 (Multiple choice).** When are output values shown on the command line?
 
@@ -246,29 +160,22 @@ The short answers ask again about the six commands, **why `tofu plan` matters ev
 
 **Q3 (Fill in the blank).** In the function analogy, input variables are like function ________ , outputs are like ________ values, and locals are like temporary ________ variables.
 
-**Q4 (Code reading).** What does this print after `apply`, and what does `sensitive = true` actually protect?
+**Q4 (Short answer).** An output exposes a database password and is marked `sensitive = true`. What appears after `apply`, and what does `sensitive` actually protect — and not protect?
 
-```hcl
-output "db_password" {
-  value     = aws_db_instance.db.password
-  sensitive = true
-}
-```
-
-**Q5 (Scenario).** Your configuration has five resources, and each has the same three tags typed out by hand. Your manager wants the `Project` tag changed on all of them. How would you restructure the code so the next change happens in one place, and what's the trade-off of doing this too much?
+**Q5 (Scenario).** Your configuration has five resources, and each has the same three tags typed out by hand. Your manager wants the `Project` tag changed on all of them. How would you restructure the configuration so the next change happens in one place, and what's the trade-off of doing this too much?
 
 <details>
 <summary><strong>Answer Key (click to expand)</strong></summary>
 
 **Q1 — B).** The block is `locals` (plural); references use `local.` (singular).
 
-**Q2 — C).** The docs say outputs are **only rendered when OpenTofu applies your plan**; `tofu plan` doesn't render them. You can read them later with `tofu output`.
+**Q2 — C).** The docs say outputs are **only rendered when OpenTofu applies your plan**; `tofu plan` doesn't render them. You can read them again later from the state.
 
 **Q3** — **arguments**; **return**; **local**.
 
-**Q4** — The output appears as `db_password = <sensitive>` (shown as `(sensitive value)` in plan/apply messages). It only hides the value from **CLI messages**. The password is **still stored in cleartext in the state file**, so anyone who can read the state can read it.
+**Q4** — The output shows as `(sensitive value)` instead of the password. It only hides the value from **CLI messages**. The password is **still stored in cleartext in the state file**, so anyone who can read the state can read it.
 
-**Q5** — Put the tags in a `locals` block as a map (for example `common_tags = { Name = …, Project = …, Owner = … }`) and set `tags = local.common_tags` on each resource. Changing `Project` then means editing one line. The trade-off: the docs warn that **overusing** locals hides the real values and makes configuration **harder to read**, so use them for values that are repeated and likely to change.
+**Q5** — Put the tags in a `locals` block as one map of common tags and have every resource use that local for its tags. Changing `Project` then means editing one line. The trade-off: the docs warn that **overusing** locals hides the real values and makes configuration **harder to read**, so use them for values that are repeated and likely to change.
 
 </details>
 
@@ -292,12 +199,12 @@ One correct answer per question. Try all 15 before opening the key.
 - C) Only in `output` blocks
 - D) Only in the `terraform` block
 
-**3.** Which of these is a valid local definition?
+**3.** Which of these is the best candidate for a local value?
 
-- A) `locals { tag_name = "lab_week_10" }`
-- B) `local "tag_name" { value = "lab_week_10" }`
-- C) `locals = { tag_name: "lab_week_10" }`
-- D) `variable locals { tag_name = "lab_week_10" }`
+- A) A value used once and never changed
+- B) An instance type used by every instance, which may change later
+- C) An AWS access key
+- D) The provider's version constraint
 
 **4.** According to the docs, what is the **key advantage** of local values?
 
@@ -355,18 +262,18 @@ One correct answer per question. Try all 15 before opening the key.
 - C) Whenever an output references a resource
 - D) Never — it's not allowed in outputs
 
-**12.** Which of these outputs is valid?
+**12.** What is the main risk of **overusing** local values?
 
-- A) `output { value = aws_instance.web.id }`
-- B) `output "id" = aws_instance.web.id`
-- C) `output "id" { aws_instance.web.id }`
-- D) `output "instance_id" { value = aws_instance.web.id }`
+- A) Higher AWS costs
+- B) The configuration becomes hard to read because real values are hidden behind names
+- C) `tofu plan` stops working
+- D) Locals leak into other modules
 
-**13.** In the Week 11 lab, where should the instance's `ami` value come from?
+**13.** In the Week 11 lab, where should the instance's AMI come from?
 
 - A) A hard-coded AMI ID copied from the console
 - B) A local called `ami`
-- C) The `data "aws_ami" "debian"` block's `id`
+- C) The Debian `data` block's lookup result
 - D) The output block
 
 **14.** Why does the README say input variables won't be on the exam?
@@ -388,7 +295,7 @@ One correct answer per question. Try all 15 before opening the key.
 
 1. **A.** A local names an expression for reuse. Option B describes input variables and option C describes outputs.
 2. **B.** The docs say a local can only be accessed **within the module where it was declared**.
-3. **A.** Locals are declared as arguments inside a `locals` block. The other options aren't valid HCL for locals.
+3. **B.** Locals fit values that are **repeated** and **likely to change**. Secrets (C) don't belong in code at all.
 4. **C.** The docs: "The ability to easily change the value in a central place is the key advantage of local values."
 5. **D.** Locals can transform or combine variables, resource attributes and other locals.
 6. **B.** `output "name"` has one label. `resource` has two; `locals` and `terraform` have none.
@@ -397,8 +304,8 @@ One correct answer per question. Try all 15 before opening the key.
 9. **C.** It hides the value in CLI messages, but the docs warn sensitive values are still recorded in state in cleartext.
 10. **A.** Descriptions are part of the module's interface, so write them for the module's **users**; use comments for maintainers.
 11. **B.** OpenTofu normally infers dependencies from the `value` expression, so `depends_on` is a last resort and should come with an explanatory comment.
-12. **D.** An output needs a name label and a body with a `value` argument.
-13. **C.** The TODO says to use the AMI from the data block: `data.aws_ami.debian.id`.
+12. **B.** The docs warn that overuse makes configuration hard to read.
+13. **C.** The TODO says to use the AMI found by the data block.
 14. **B.** The README marks variables optional because modules (and variables) are covered next term.
 15. **C.** Locals are internal and fixed by the module. Variables are inputs that callers can set or override.
 
