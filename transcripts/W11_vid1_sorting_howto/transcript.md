@@ -1,6 +1,6 @@
 # Transcript: W11_vid1_sorting_howto.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\wk09 quiz\W11_vid1_sorting_howto.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week11\W11_vid1_sorting_howto.mp4`
 - Duration: 00:15:28
 - Segments: 228, screenshots: 21
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

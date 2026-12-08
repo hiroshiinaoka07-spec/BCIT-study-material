@@ -1,6 +1,6 @@
 # Transcript: 202630_w03_mathwords.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\202630_w03_mathwords.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week03\202630_w03_mathwords.mp4`
 - Duration: 00:13:45
 - Segments: 118, screenshots: 19
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

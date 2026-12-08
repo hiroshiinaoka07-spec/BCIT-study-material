@@ -1,6 +1,6 @@
 # Transcript: midterm_debriefing.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\midterm_debriefing.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\no-week\midterm_debriefing.mp4`
 - Duration: 00:48:44
 - Segments: 476, screenshots: 66
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

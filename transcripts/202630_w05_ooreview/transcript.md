@@ -1,6 +1,6 @@
 # Transcript: 202630_w05_ooreview.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\202630_w05_ooreview.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week05\202630_w05_ooreview.mp4`
 - Duration: 00:16:52
 - Segments: 225, screenshots: 24
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

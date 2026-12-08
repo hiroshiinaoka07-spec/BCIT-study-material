@@ -1,6 +1,6 @@
 # Transcript: 202630_wk02_binary_search.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\202630_wk02_binary_search.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week02\202630_wk02_binary_search.mp4`
 - Duration: 00:26:04
 - Segments: 304, screenshots: 36
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

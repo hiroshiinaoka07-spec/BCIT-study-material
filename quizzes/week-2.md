@@ -6,7 +6,7 @@ Loosely based on the class quizzes in `Algorithms/five_quizzes.pdf`. Same **skil
 
 Show enough work that someone else could follow it. Answers: [answer-key.md](answer-key.md#week-2).
 
-Topics live in `Algorithms/weekly-guides/week2_timing_and_binary_search.md`.
+Topics live in `Algorithms/week02/week2_timing_and_binary_search.md`.
 
 ---
 

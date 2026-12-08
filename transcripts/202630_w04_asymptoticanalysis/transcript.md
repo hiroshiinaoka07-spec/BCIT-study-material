@@ -1,6 +1,6 @@
 # Transcript: 202630_w04_asymptoticanalysis.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\202630_w04_asymptoticanalysis.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week04\202630_w04_asymptoticanalysis.mp4`
 - Duration: 00:17:51
 - Segments: 166, screenshots: 24
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

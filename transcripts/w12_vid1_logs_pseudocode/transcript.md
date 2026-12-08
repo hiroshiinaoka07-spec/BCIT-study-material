@@ -1,6 +1,6 @@
 # Transcript: w12_vid1_logs_pseudocode.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week 12 quiz\w12_vid1_logs_pseudocode.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week12\w12_vid1_logs_pseudocode.mp4`
 - Duration: 00:21:18
 - Segments: 188, screenshots: 29
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

@@ -1,6 +1,6 @@
 # Transcript: 202630_w04_ratesofgrowth.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\202630_w04_ratesofgrowth.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week04\202630_w04_ratesofgrowth.mp4`
 - Duration: 00:18:47
 - Segments: 205, screenshots: 26
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

@@ -1,6 +1,6 @@
 # Transcript: 202630_w03_logs (1).mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\202630_w03_logs (1).mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week03\202630_w03_logs (1).mp4`
 - Duration: 00:18:05
 - Segments: 148, screenshots: 25
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

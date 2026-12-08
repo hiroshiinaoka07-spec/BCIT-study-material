@@ -6,7 +6,7 @@ Loosely based on the class quizzes in `Algorithms/five_quizzes.pdf`. Same **skil
 
 Show enough work that someone else could follow it. Answers: [answer-key.md](answer-key.md#week-6).
 
-Topics live in `Algorithms/weekly-guides/week6_stacks_queues_trees.md`.
+Topics live in `Algorithms/week06/week6_stacks_queues_trees.md`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Transcript: W11_vid2_bubblesort.mp4
 
-- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\wk09 quiz\W11_vid2_bubblesort.mp4`
+- Source: `C:\Users\hiros\BCIT-study-material\Algorithms\week11\W11_vid2_bubblesort.mp4`
 - Duration: 00:23:50
 - Segments: 276, screenshots: 36
 - Whisper model: `large-v3` (auto-generated; may contain recognition errors)

@@ -1,6 +1,6 @@
 # Transcript: 202630_w09_recursion_more.mp4
 
-- Source: `C:\Users\hiros\BCIT Study stuff for cursor\Algorithms\202630_w09_recursion_more.mp4`
+- Source: `C:\Users\hiros\BCIT Study stuff for cursor\Algorithms\week09\202630_w09_recursion_more.mp4`
 - Duration: 00:32:01
 - Segments: 650, screenshots: 51
 - Whisper model: `small` (auto-generated; may contain recognition errors)
