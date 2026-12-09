@@ -92,13 +92,15 @@ Expected: `type` = `ref`, `possible_keys` and `key` = `email_idx`, `rows` = 1 (o
 
 Use **two PuTTY windows**, both logged in with `mysql -u root -p`. Put them **side by side**, because the screenshot must show the commands from both windows plus the error.
 
-First, in either window, look at the tables:
+First, in either window, check which tables are InnoDB. MyISAM tables have no row locks or transactions, so they can never deadlock. In the practice run only `tx_3` was InnoDB, and the columns were `tx_id`, `value`, `text`.
 
 ```sql
 USE deadlock;
-DESCRIBE tx_1;
-SELECT * FROM tx_1;
+SELECT table_name, engine FROM information_schema.tables WHERE table_schema = 'deadlock';
+SELECT * FROM tx_3;
 ```
+
+Use the InnoDB table in the steps below: replace `tx_1` with it, and `id` with its real id column (e.g. `tx_id`). Remember `START TRANSACTION;` in both windows, because without it nothing stays locked.
 
 ### Option A: if `tx_1` has `id` and `value` columns with rows id=1 and id=2 (same layout as the Transactions lab)
 
