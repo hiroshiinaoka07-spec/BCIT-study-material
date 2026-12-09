@@ -433,13 +433,27 @@ At the **Linux** prompt (`exit` mysql if needed):
 ```text
 head -n 5 ~/guests.txt
 wc -l ~/guests.txt
+grep -c '^#' ~/guests.txt
+file ~/guests.txt
 ```
 
-Look for four things:
-1. **Separator**: commas, or tabs (wide gaps)?
-2. **Header line**: is the first line column names?
-3. **Columns**: is there an id column first, or just first_name, last_name, email, birth_date?
-4. **Date format**: `YYYY-MM-DD`, or something like `MM/DD/YYYY`?
+What the practice run's file looked like:
+
+```text
+# Data generated randomly from Mockaroo.com
+# The data presented is entirely fictional. Any resemblance ... (one long line)
+# email, first_name, last_name, ip_address, birth_date
+"kbowater0@yelp.com","Kass","Bowater","119.120.86.222","2004-11-28"
+"dpren1@hud.gov","Danny","Pren","146.32.176.84","2010-03-18"
+```
+
+There are four things to notice:
+1. **3 comment lines at the top** that start with `#`, so you need `IGNORE 3 LINES`. `grep -c '^#'` should print `3`, which confirms there are no other comment lines further down.
+2. **Column order is different from the table**: `email` comes first, and there's an extra `ip_address` column that the table doesn't have. You read it into a throwaway variable, `@ip_address`.
+3. **Comma-separated, with every value in double quotes**, so you need `OPTIONALLY ENCLOSED BY '"'`.
+4. **Dates are already `YYYY-MM-DD`**, so no `STR_TO_DATE` is needed.
+
+`wc -l` printed `2843`. Take away the 3 comment lines and you should import **2840 rows**. If `file` prints `with CRLF line terminators`, the file has Windows line endings, so use `LINES TERMINATED BY '\r\n'` instead of `'\n'`.
 
 ### Steps 1 and 2
 
@@ -473,36 +487,45 @@ Enable on the **server** side as well:
 SET GLOBAL local_infile = 1;
 ```
 
-Base version (comma-separated, header line, 4 columns, dates as `YYYY-MM-DD`):
+For the practice run's file:
 
 ```sql
 LOAD DATA LOCAL INFILE '/home/ubuntu/guests.txt'
 INTO TABLE guest
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
-IGNORE 1 LINES
-(first_name, last_name, email, birth_date);
+IGNORE 3 LINES
+(email, first_name, last_name, @ip_address, birth_date);
 ```
 
-Adjust it to match what `head` showed:
+The list in brackets maps the file's columns to the table **in the file's order**. `@ip_address` is a user variable that's never used, so the IP address is simply thrown away. `guest_id` isn't in the list, so AUTO_INCREMENT fills it in.
+
+Expected output: `Query OK, 2840 rows affected` and `Records: 2840  Deleted: 0  Skipped: 0  Warnings: 0`.
+
+If the real final's file is different, adjust it:
 - **Tab-separated:** `FIELDS TERMINATED BY '\t'`
-- **No header line:** delete `IGNORE 1 LINES`
-- **File has an id column first:** use `(guest_id, first_name, last_name, email, birth_date)`
-- **Different date format**, e.g. `03/25/1990`: change the column list and add a SET clause:
+- **Different number of comment or header lines:** change the number in `IGNORE n LINES`
+- **Different column order:** list the columns in the order they appear in the file. Use an `@variable` for any column that isn't in the table.
+- **Different date format**, e.g. `03/25/1990`: read it into a variable and convert it:
   ```sql
-  (first_name, last_name, email, @bd)
+  (email, first_name, last_name, @ip_address, @bd)
   SET birth_date = STR_TO_DATE(@bd, '%m/%d/%Y');
   ```
-- **Windows line endings** (the last column looks wrong, or you get a lot of warnings): `LINES TERMINATED BY '\r\n'`
+- **Windows line endings:** `LINES TERMINATED BY '\r\n'`
 
-Check that it worked:
+Check that it worked, then turn local_infile back off:
 
 ```sql
 SHOW WARNINGS;
+SELECT * FROM guest LIMIT 3;
 SET GLOBAL local_infile = 0;
 ```
 
-The number of rows imported should be the `wc -l` count, minus 1 if the file has a header. If it went wrong, run `TRUNCATE TABLE guest;`, fix the statement, and run it again.
+Check that `email`, `first_name` and `last_name` landed in the right columns, and that `birth_date` isn't `0000-00-00`. If anything went wrong, run `TRUNCATE TABLE guest;`, fix the statement, and run it again. TRUNCATE also resets `guest_id` back to 1.
+
+Possible errors:
+- `ERROR 3948 Loading local data is disabled`: either `SET GLOBAL local_infile = 1;` wasn't run, or mysql wasn't started with `--local-infile=1`. Exit and restart it with `mysql --local-infile=1 -u root -p`.
+- `ERROR 1406 Data too long` or `Incorrect date value`: the column list is in the wrong order.
 
 ### Step 4
 
