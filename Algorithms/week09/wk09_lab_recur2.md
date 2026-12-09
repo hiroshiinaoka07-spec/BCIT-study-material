@@ -63,7 +63,7 @@ You may not use loops or list comprehensions. Make only one recursive call per i
 ```python
 assert remove_all([2, 5, 2, 7, 2], 2) == [5, 7]
 assert remove_all([4, 9, 3], 2) == [4, 9, 3]
-assert remove_all([], 2) == []
+assert remove_all([], 2) == []  
 ```
 
 ## 1. Count the leaves
