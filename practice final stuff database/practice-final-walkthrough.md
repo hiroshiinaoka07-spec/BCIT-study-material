@@ -100,35 +100,26 @@ SELECT table_name, engine FROM information_schema.tables WHERE table_schema = 'd
 SELECT * FROM tx_3;
 ```
 
-Use the InnoDB table in the steps below: replace `tx_1` with it, and `id` with its real id column (e.g. `tx_id`). Remember `START TRANSACTION;` in both windows, because without it nothing stays locked.
+Two mistakes to avoid. Both happened in the practice run:
+- **Using a MyISAM table** (`tx_1`, `tx_2`, …): it never hangs and never deadlocks.
+- **Skipping `START TRANSACTION;`**: each statement commits immediately (autocommit), so its locks are released right away and nothing hangs.
 
-### Option A: if `tx_1` has `id` and `value` columns with rows id=1 and id=2 (same layout as the Transactions lab)
+Also note that the id column is `tx_id`, not `id`. `WHERE id = 1` gives `ERROR 1054 Unknown column 'id'`.
 
-Run these **in this exact order**, switching windows as labeled:
-
-| # | Window | Command |
-|---|---|---|
-| 1 | Window 1 | `USE deadlock;` |
-| 2 | Window 2 | `USE deadlock;` |
-| 3 | Window 1 | `START TRANSACTION;` |
-| 4 | Window 1 | `UPDATE tx_1 SET value = 1111 WHERE id = 1;` |
-| 5 | Window 2 | `START TRANSACTION;` |
-| 6 | Window 2 | `UPDATE tx_1 SET value = 2222 WHERE id = 2;` |
-| 7 | Window 1 | `UPDATE tx_1 SET value = 1112 WHERE id = 2;` ← **hangs** (waiting on Window 2) |
-| 8 | Window 2 | `UPDATE tx_1 SET value = 2223 WHERE id = 1;` ← **deadlock** |
-
-### Option B: works with any columns, as long as `tx_1` and `tx_2` both have rows
+Run `system clear` in both windows so the screenshot only shows the deadlock. Then run these **in this exact order**, switching windows as labeled:
 
 | # | Window | Command |
 |---|---|---|
 | 1 | Window 1 | `USE deadlock;` |
 | 2 | Window 2 | `USE deadlock;` |
 | 3 | Window 1 | `START TRANSACTION;` |
-| 4 | Window 1 | `SELECT * FROM tx_1 FOR UPDATE;` |
+| 4 | Window 1 | `UPDATE tx_3 SET value = 1111 WHERE tx_id = 1;` |
 | 5 | Window 2 | `START TRANSACTION;` |
-| 6 | Window 2 | `SELECT * FROM tx_2 FOR UPDATE;` |
-| 7 | Window 1 | `SELECT * FROM tx_2 FOR UPDATE;` ← **hangs** |
-| 8 | Window 2 | `SELECT * FROM tx_1 FOR UPDATE;` ← **deadlock** |
+| 6 | Window 2 | `UPDATE tx_3 SET value = 2222 WHERE tx_id = 2;` |
+| 7 | Window 1 | `UPDATE tx_3 SET value = 1112 WHERE tx_id = 2;` ← **hangs** (waiting on Window 2) |
+| 8 | Window 2 | `UPDATE tx_3 SET value = 2223 WHERE tx_id = 1;` ← **deadlock** |
+
+If the real final has a different InnoDB table, or a different id column name, substitute those names. The pattern stays the same: each window locks one row, then tries to lock the other window's row.
 
 Do step 8 **within about 30 seconds** of step 7. If you wait more than 50 seconds you get `ERROR 1205 ... Lock wait timeout exceeded`, which is **not** a deadlock. If that happens, run `ROLLBACK;` in both windows and start over.
 
