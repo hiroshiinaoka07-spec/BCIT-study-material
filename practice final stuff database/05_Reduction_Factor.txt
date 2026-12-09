@@ -1,0 +1,4 @@
+Summary Table Name: car_sale_by_make_model
+Base Table/Query Rows: 359,744 rows
+Summary Table Rows: 4,091 rows
+Reduction Factor: 359,744 / 4,091 = 87.9:1

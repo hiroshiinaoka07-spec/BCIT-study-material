@@ -218,16 +218,18 @@ SELECT COUNT(*) FROM car_sale;
 SELECT COUNT(*) FROM car_sale_by_make_model;
 ```
 
-Create `05_Reduction_Factor.txt` on your PC (Notepad) using the template. Base ÷ summary, rounded to 1 decimal:
+Practice-run results: `car_sale` = 359,744 rows and `car_sale_by_make_model` = 4,091 rows.
+
+Create `05_Reduction_Factor.txt` on your PC (Notepad) using the template. Base ÷ summary, rounded to 1 decimal (359,744 ÷ 4,091 = 87.9355…):
 
 ```text
 Summary Table Name: car_sale_by_make_model
-Base Table/Query Rows: <car_sale count> rows
-Summary Table Rows: <summary count> rows
-Reduction Factor: <car_sale count> / <summary count> = <result>:1
+Base Table/Query Rows: 359,744 rows
+Summary Table Rows: 4,091 rows
+Reduction Factor: 359,744 / 4,091 = 87.9:1
 ```
 
-Format example from your Assignment 3: `380,164 / 1,600 = 237.6:1`
+If your counts on the real final are different, use them in the same format. Format example from your Assignment 3: `380,164 / 1,600 = 237.6:1`
 
 **SUBMIT FILE:** `05_Reduction_Factor.txt`
 
