@@ -74,7 +74,44 @@ head = previous
 
 `G → F → K → B → M` becomes `head → M → B → K → F → G → None`. At the end, `previous` → M, while `current` and `following` are `None`.
 
-Every pass flips **one** arrow. You need all five passes.
+Every pass flips **one** arrow. You need all five passes. Draw each node as a box with a `value` slot and a `next` slot. Start:
+
+```mermaid
+flowchart LR
+  head --> G
+  G["G<br/>value: G"] -->|"next"| F["F<br/>value: F"]
+  F -->|"next"| K["K<br/>value: K"]
+  K -->|"next"| B["B<br/>value: B"]
+  B -->|"next"| M["M<br/>value: M"]
+  M -->|"next"| none0["None"]
+```
+
+After one pass, only G's `next` has flipped. `previous` is on G, `current` is on F, `following` is on K.
+
+```mermaid
+flowchart LR
+  prev1["previous"] --> G1["G<br/>value: G"]
+  cur1["current"] --> F1["F<br/>value: F"]
+  fol1["following"] --> K1["K<br/>value: K"]
+  G1 -->|"next"| none1["None"]
+  F1 -->|"next"| K1
+  K1 -->|"next"| B1["B<br/>value: B"]
+  B1 -->|"next"| M1["M<br/>value: M"]
+  M1 -->|"next"| none2["None"]
+```
+
+End. `head` and `previous` both point at M. `current` and `following` are `None`, so they are names with `None` in the slot, not arrows.
+
+```mermaid
+flowchart LR
+  head2["head"] --> M2["M<br/>value: M"]
+  prev2["previous"] --> M2
+  M2 -->|"next"| B2["B<br/>value: B"]
+  B2 -->|"next"| K2["K<br/>value: K"]
+  K2 -->|"next"| F2["F<br/>value: F"]
+  F2 -->|"next"| G2["G<br/>value: G"]
+  G2 -->|"next"| none3["None"]
+```
 
 ## Midterm-style practice
 
@@ -118,5 +155,17 @@ def count_drops(head):
 
 - The final list is `D → A → B → C → None`. The last node moved to the front.
 - `a` → A, `p` → C, `q` → D, `head` → D.
+
+```mermaid
+flowchart LR
+  head --> D["D<br/>value: D"]
+  q --> D
+  a --> A["A<br/>value: A"]
+  p --> C["C<br/>value: C"]
+  D -->|"next"| A
+  A -->|"next"| B["B<br/>value: B"]
+  B -->|"next"| C
+  C -->|"next"| none["None"]
+```
 
 </details>

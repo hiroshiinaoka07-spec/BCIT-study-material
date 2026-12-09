@@ -27,6 +27,24 @@ He gives zero for any of these:
 
 When you change a slot, **erase** the old arrow.
 
+## What the picture looks like
+
+Numbers sit **inside** the box. A slot that holds another list has an **arrow** out of that slot. Two names can point at one box. This is `b = a` then `a.append(9)`: one list, and both names see the 9.
+
+```mermaid
+flowchart LR
+  a --> L["list<br/>0: 1<br/>1: 2<br/>2: 9"]
+  b --> L
+```
+
+`a = [7]` afterwards only moves `a`. `b` stays on the old list. That is reassignment, not a change to the box.
+
+```mermaid
+flowchart LR
+  a --> N["new list<br/>0: 7"]
+  b --> L["old list<br/>0: 1<br/>1: 2<br/>2: 9"]
+```
+
 ## How to work a Q5-style problem
 
 1. Read the lines that create lists. Draw each list once, and name it for yourself (L1, L2, …).
@@ -76,4 +94,42 @@ Final:
 
 Printed: `[7] [[1, [3, 1]], [7]] [3, 1]`.
 
+`b`'s box is not drawn inside another box. Slot 0 and slot 1 are arrows. `a` and `b`'s slot 1 share L4. `c` and L1's slot 1 share L2.
+
+```mermaid
+flowchart LR
+  a --> L4["L4<br/>0: 7"]
+  b --> L3["L3"]
+  c --> L2["L2<br/>0: 3<br/>1: 1"]
+  L3 -->|"slot 0"| L1["L1<br/>0: 1"]
+  L3 -->|"slot 1"| L4
+  L1 -->|"slot 1"| L2
+```
+
 </details>
+
+## Midterm Q5, drawn
+
+Five lists, and no sixth. `data[1]` and `data[2]` are the same arrow.
+
+```python
+data = [[2, 5], [9], [14, 20, 27]]
+left = [data[2], data[0]]
+right = data[1]
+left[1][0] = right[0]
+data[1] = left[0]
+right.append(left[0][2])
+data[2][1] = right[1]
+```
+
+```mermaid
+flowchart LR
+  data --> D["data's list"]
+  left --> LF["left's list"]
+  right --> R["R<br/>0: 9<br/>1: 27"]
+  D -->|"0"| X["X<br/>0: 9<br/>1: 5"]
+  D -->|"1"| Y["Y<br/>0: 14<br/>1: 27<br/>2: 27"]
+  D -->|"2"| Y
+  LF -->|"0"| Y
+  LF -->|"1"| X
+```
