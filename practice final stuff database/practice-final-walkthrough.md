@@ -453,7 +453,7 @@ There are four things to notice:
 3. **Comma-separated, with every value in double quotes**, so you need `OPTIONALLY ENCLOSED BY '"'`.
 4. **Dates are already `YYYY-MM-DD`**, so no `STR_TO_DATE` is needed.
 
-`wc -l` printed `2843`. Take away the 3 comment lines and you should import **2840 rows**. If `file` prints `with CRLF line terminators`, the file has Windows line endings, so use `LINES TERMINATED BY '\r\n'` instead of `'\n'`.
+`wc -l` printed `2843`. Take away the 3 comment lines and you should import **2840 rows**. `grep -c '^#'` printed `3`. `file` printed `ASCII text, with CRLF line terminators`, so the file has **Windows line endings** and you must use `LINES TERMINATED BY '\r\n'`. With plain `'\n'`, a hidden `\r` stays stuck to the end of every `birth_date` value, which causes date warnings or errors.
 
 ### Steps 1 and 2
 
@@ -493,7 +493,7 @@ For the practice run's file:
 LOAD DATA LOCAL INFILE '/home/ubuntu/guests.txt'
 INTO TABLE guest
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
+LINES TERMINATED BY '\r\n'
 IGNORE 3 LINES
 (email, first_name, last_name, @ip_address, birth_date);
 ```
@@ -511,7 +511,7 @@ If the real final's file is different, adjust it:
   (email, first_name, last_name, @ip_address, @bd)
   SET birth_date = STR_TO_DATE(@bd, '%m/%d/%Y');
   ```
-- **Windows line endings:** `LINES TERMINATED BY '\r\n'`
+- **Unix line endings** (`file` doesn't say CRLF): `LINES TERMINATED BY '\n'`
 
 Check that it worked, then turn local_infile back off:
 
