@@ -11,13 +11,13 @@ Every answer below was checked by running the code in Python. More practice in t
 
 | Skill | Questions | Weekly guide |
 | --- | --- | --- |
-| Memory diagrams: lists, nodes, frames | PF Q1, PF Q2, PF Q4, W7 Q3 | [week 3](../week03/week03_logs_mathwords_memory.md), [week 5](../week05/week05_oo_review_linked_lists.md), [week 7](../week07/week07_recursion_stack_frames.md) |
-| Linked-list method that changes the list in place | PF Q3 | [week 5](../week05/week05_oo_review_linked_lists.md) |
-| Worklist (stack) loops over a tree: "what does it return, and what does it compute?" | W7 Q1, W7 Q2 | [week 6](../week06/week06_stacks_queues_trees.md) |
-| Tracing recursion that builds a string, a number, or printed output | W7 Q4, W9 Q1, W9 Q2 | [week 7](../week07/week07_recursion_stack_frames.md), [week 9](../week09/week09_more_recursion.md) |
-| Recursive tree methods: trace and design | W9 Q3, W9 Q4, W11 Q3, W11 Q4 | [week 9](../week09/week09_more_recursion.md) |
+| Memory diagrams: lists, nodes, frames | PF Q1, PF Q2, PF Q4, W7 Q3 | [week 3](../week03/week3_logs_mathwords_memory.md), [week 5](../week05/week5_linked_lists.md), [week 7](../week07/week7_recursion_and_stack_frames.md) |
+| Linked-list method that changes the list in place | PF Q3 | [week 5](../week05/week5_linked_lists.md) |
+| Worklist (stack) loops over a tree: "what does it return, and what does it compute?" | W7 Q1, W7 Q2 | [week 6](../week06/week6_stacks_queues_trees.md) |
+| Tracing recursion that builds a string, a number, or printed output | W7 Q4, W9 Q1, W9 Q2 | [week 7](../week07/week7_recursion_and_stack_frames.md), [week 9](../week09/week9_more_recursion.md) |
+| Recursive tree methods: trace and design | W9 Q3, W9 Q4, W11 Q3, W11 Q4 | [week 9](../week09/week9_more_recursion.md) |
 | Sorting: `key=`, a bubble pass, insertion sort, mergesort | W11 Q1, W11 Q2, W12 Q2, W12 Q4 | [week 10](../week10/week10_lab10_simple_sorts.md), [week 11](../week11/week11_python_sorting_bubble_sort.md), [week 12](../week12/week12_logs_in_code_mergesort.md) |
-| Big O: best and worst case, recursion that halves | W12 Q1, W12 Q3 | [week 4](../week04/week04_big_o.md), [week 12](../week12/week12_logs_in_code_mergesort.md) |
+| Big O: best and worst case, recursion that halves | W12 Q1, W12 Q3 | [week 4](../week04/week4_big_o_and_asymptotic_analysis.md), [week 12](../week12/week12_logs_in_code_mergesort.md) |
 
 Diagrams are the biggest theme: three of the four practice-final questions are drawings. Practise them in [Python Tutor](https://pythontutor.com/) until yours match every time.
 

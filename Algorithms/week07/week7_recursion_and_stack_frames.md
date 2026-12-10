@@ -279,6 +279,89 @@ Reassigning a dict name is like reassigning a list name. Mutating **inside** the
 
 ---
 
+## Exam focus (from the midterm)
+
+**Midterm depth:** the midterm had no recursion question (Q7 even said "no recursion"). The diagram skill from Q5 and Q6 applies here, now with **frames**. Expect the final to ask the same level: trace a short recursive function, and draw the frames at a marked line.
+
+### Midterm-style practice
+
+**1. Trace and frames.**
+
+```python
+def tally(items):
+    if items == []:
+        return 0
+    rest = tally(items[1:])
+    # STOP HERE (the first time this line runs)
+    return rest + items[0] * 2
+
+nums = [3, 1, 4]
+answer = tally(nums)
+```
+
+(a) Draw every frame and list that exists at the first `STOP HERE`. (b) What is `answer`?
+
+**2.** After this runs, what are `a` and `b`, and how many lists exist?
+
+```python
+def grow(items, n):
+    items.append(n)
+    items = items + [n]
+    items.append(0)
+    return items
+
+a = [1]
+b = grow(a, 5)
+```
+
+<details><summary>Answers</summary>
+
+1. (a) The frames are:
+   - Global: `nums` → `[3, 1, 4]`.
+   - `tally`: `items` → `[3, 1, 4]`.
+   - `tally`: `items` → `[1, 4]`.
+   - `tally`: `items` → `[4]`, `rest = 0`.
+
+   The `tally([])` frame has already returned, so leave it out. `answer` doesn't exist yet.
+
+   `nums` and the oldest `items` are two arrows to **one** list. Each `items[1:]` made a new list. The empty list died with the frame that returned.
+
+```mermaid
+flowchart TB
+  subgraph Global
+    nums["nums"]
+  end
+  subgraph t1["tally — waiting on the call"]
+    i1["items"]
+  end
+  subgraph t2["tally — waiting"]
+    i2["items"]
+  end
+  subgraph t3["tally — stopped here"]
+    i3["items"]
+    r3["rest = 0"]
+  end
+  nums --> L1["[3, 1, 4]"]
+  i1 --> L1
+  i2 --> L2["[1, 4]"]
+  i3 --> L3["[4]"]
+  Global --> t1 --> t2 --> t3
+```
+
+   (b) 0 + 8 = 8, then 8 + 2 = 10, then 10 + 6 = **16**.
+
+2. `a` is `[1, 5]`, because `append` mutated it. `b` is `[1, 5, 5, 0]`, because `items + [n]` built a new list and the local arrow moved to it. Two lists are still referenced. The temporary `[5]` from `[n]` is garbage, so leave it out.
+
+```mermaid
+flowchart LR
+  a --> A["list<br/>0: 1<br/>1: 5"]
+  b --> B["list<br/>0: 1<br/>1: 5<br/>2: 5<br/>3: 0"]
+```
+
+</details>
+
+---
+
 ## Knowledge Check
 
 **1.** In `countdown` as written, why is `"Counting down from 0"` **not** printed?
