@@ -5,7 +5,7 @@
 
 ## How to study (one week out)
 
-1. Re-read the **Practical Takeaways** and **Key Concepts** of the Week 9–13 guides.
+1. Take [the week-by-week practice final](practice-final-by-week.md) and score each week. Study any week under 7/8 before you do a timed mixed paper.
 2. Take [Practice Final 1](practice-final-1.md) **closed-book, 60 minutes**. Mark it with the key.
 3. Revisit the guide sections behind every question you missed.
 4. Take [Practice Final 2](practice-final-2.md) two or three days later, again timed.
