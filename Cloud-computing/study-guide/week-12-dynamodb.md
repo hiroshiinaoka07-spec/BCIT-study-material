@@ -3,6 +3,8 @@
 > **Flipped material (`README.md`):** all videos in **Lesson 16, Amazon DynamoDB**, from *AWS Foundations* by Chad Smith (O'Reilly). The videos aren't in this repo, so this guide is built from `dynamodb.md`, the lab, and AWS's DynamoDB docs. Sections marked **(supplementary)** go beyond the course notes. They're standard DynamoDB facts the video is likely to cover, but treat the notes and lab as the priority.
 > **Lab resource:** `dynamodb.md`. **Lab:** [GitLab: opentofu-dynamodb](https://gitlab.com/cit_3640/opentofu-dynamodb), a `ComicCollection` table built with OpenTofu and filled and searched with AWS CLI scripts.
 > **Theory-focused version:** code samples have been trimmed. The concepts are all here; the full code walkthrough is in the git history and the lab repo.
+>
+> **Exam format (week 10 onward):** same style as the AWS CLI weeks. Expect **“what does the code below do?”** or, at most, **fill in the blanks**. You will **not** have to write a configuration that creates a security group, an EC2 instance, or a DynamoDB table from scratch.
 
 ## Learning Objectives
 

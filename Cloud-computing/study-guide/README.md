@@ -21,7 +21,7 @@ Standalone practice quizzes (MC / short answer / scenario, with answer keys) liv
 | [Week 13](week-13-dns-route53.md) | DNS & Route 53 | `chpater10` (Route 53 section) — `dns.md` not yet published |
 | [Week 14](week-14-final-exam-review.md) | Final exam review | Fri Dec 11, 10:00–11:00, DTC 825 (1 hour, 40%) |
 
-**Practice finals** (multiple choice, multi-select, short answer, with answer keys): [Practice Final 1](practice-final-1.md) · [Practice Final 2](practice-final-2.md) · [By week](practice-final-by-week.md) (score each week, then study the low ones)
+**Practice finals** (multiple choice, multi-select, short answer, with answer keys): [Practice Final 1](practice-final-1.md) · [Practice Final 2](practice-final-2.md) · [By week](practice-final-by-week.md) (score each week, then study the low ones). From week 10 on, the exam style is “what does this code do?” or fill-in-the-blank, not writing a security group or EC2 instance.
 
 ## How to use this guide
 

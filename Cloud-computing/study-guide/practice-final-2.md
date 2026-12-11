@@ -2,7 +2,7 @@
 
 **Time:** 60 minutes (matches the real final: Fri Dec 11, 10:00–11:00, DTC 825).
 **Format:** Part A — 25 multiple choice (1 mark each). Part B — 10 multi-select (2 marks each, all-or-nothing). Part C — 6 short answer (5 marks each). **Total: 75 marks.**
-**Scope:** cumulative, weighted toward Weeks 9–13. No question repeats [Practice Final 1](practice-final-1.md).
+**Scope:** cumulative, weighted toward Weeks 9–13. No question repeats [Practice Final 1](practice-final-1.md). From week 10 on, OpenTofu and DynamoDB questions are **“what does this code do?”** or **fill in the blanks**. You do not have to write a security group or an EC2 instance from scratch.
 
 Do it closed-book, ideally a few days after Practice Final 1. The answer key is at the bottom, hidden.
 
@@ -280,9 +280,60 @@ aws ec2 describe-instances --instance-ids "$instance_id" \
 
 **C1. The state file.** What is `terraform.tfstate`, what format is it in, and why does OpenTofu need it? What happens if you delete it, and give two reasons it shouldn't be committed to a public Git repo.
 
-**C2. Locals and outputs.** Write HCL that (a) defines a local map of tags with `Name = "final-demo"` and `Project = "3640"`, (b) applies those tags to an `aws_instance` named `app`, and (c) outputs the instance's public IP and ID together as a map. Then explain in one sentence each why you'd use a local here and what the output is for.
+**C2. Locals and outputs.** What does the code below do? Then fill the three blanks, and say in one sentence each why a local is used here and when the output appears.
 
-**C3. Build a DynamoDB table in OpenTofu.** Write an `aws_dynamodb_table` resource for a table `Students` with partition key `StudentID` (String), on-demand billing, and a GSI `NameIndex` on `LastName` (String) that returns full items. Explain why `FirstName` is **not** declared as an `attribute`.
+```hcl
+locals {
+  common_tags = {
+    Name    = "final-demo"
+    Project = "3640"
+  }
+}
+
+resource "aws_instance" "app" {
+  ami           = data.aws_ami.debian.id
+  instance_type = "t3.micro"
+  tags          = ____________
+}
+
+output "app_info" {
+  value = {
+    public_ip = aws_instance.app.public_ip
+    id        = aws_instance.app.____________
+  }
+}
+```
+
+Blanks: the tags argument, the attribute that is the instance ID, and the command that actually prints `app_info`.
+
+**C3. Read a DynamoDB table.** What does this resource create? Fill the blanks. Explain why `FirstName` is **not** declared as an `attribute`.
+
+```hcl
+resource "aws_dynamodb_table" "students" {
+  name         = "Students"
+  billing_mode = "____________"
+  hash_key     = "StudentID"
+
+  attribute {
+    name = "StudentID"
+    type = "S"
+  }
+
+  attribute {
+    name = "LastName"
+    type = "____________"
+  }
+
+  global_secondary_index {
+    name            = "NameIndex"
+    projection_type = "ALL"
+    key_schema {
+      attribute_name = "LastName"
+      key_type       = "____________"
+    }
+  }
+}
+```
 
 **C4. Explain the cloud-init.** In the ALB lab, explain what these lines do and why the page ends up showing each server's real IP:
 
@@ -358,64 +409,9 @@ EOF
 
 **C1 (5).** `terraform.tfstate` is a **JSON** document that **tracks which real resources OpenTofu manages** and their attributes (1). OpenTofu compares it with your configuration to work out what to create, change or destroy, which is how it stays idempotent (1). If you delete it, OpenTofu **forgets** the resources: they keep running and billing, and you may have to delete them by hand in the console (1). Don't commit it because (any two, 2): it can contain **secrets in cleartext** (including `sensitive` outputs); teammates editing local copies cause **conflicts and drift**; and it exposes your infrastructure's IDs and IPs publicly. (Next term: **remote backends**.)
 
-**C2 (5).**
+**C2 (5).** The local map names two tags. The instance uses that map for its tags, so both tags are applied without repeating them. The output packs the instance's public IP and ID into one map. Blanks: **`local.common_tags`**, **`id`**, and **`tofu apply`** (a plan does not render outputs). **Why a local** (1): the tags are reused and likely to change, so they live in one place. **When the output shows** (1): after `apply`, not after `plan`. You are not asked to invent the `aws_instance` block.
 
-```hcl
-locals {
-  common_tags = {
-    Name    = "final-demo"
-    Project = "3640"
-  }
-}
-
-resource "aws_instance" "app" {
-  ami           = data.aws_ami.debian.id
-  instance_type = "t3.micro"
-  tags          = local.common_tags
-}
-
-output "app_info" {
-  description = "Public IP and ID of the app instance."
-  value = {
-    public_ip = aws_instance.app.public_ip
-    id        = aws_instance.app.id
-  }
-}
-```
-
-Marks: correct `locals` block with a map (1), `tags = local.common_tags` (1), output with a map `value` and the right attributes (1). **Why a local** (1): the tags are reused and likely to change, so they're defined in one central place. **Why an output** (1): it prints the IP and ID after `apply` so a person or script can use them without opening the console.
-
-**C3 (5).**
-
-```hcl
-resource "aws_dynamodb_table" "students" {
-  name         = "Students"
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "StudentID"
-
-  attribute {
-    name = "StudentID"
-    type = "S"
-  }
-
-  attribute {
-    name = "LastName"
-    type = "S"
-  }
-
-  global_secondary_index {
-    name            = "NameIndex"
-    projection_type = "ALL"
-
-    key_schema {
-      attribute_name = "LastName"
-      key_type       = "HASH"
-    }
-  }
-}
-```
-
-Marks: `billing_mode = "PAY_PER_REQUEST"` (1), `hash_key = "StudentID"` (1), two `attribute` blocks with type `S` (1), the GSI with `projection_type = "ALL"` and `LastName` as HASH (1). (Older provider versions write the GSI key as `hash_key = "LastName"` instead of a `key_schema` block; either is accepted.) **Why not `FirstName`** (1): only attributes used as **table or index keys** are declared. Other attributes are written with each item, and DynamoDB is schemaless beyond the keys.
+**C3 (5).** This creates a table named **Students**. Blanks: **`PAY_PER_REQUEST`** (on-demand) (1), type **`S`** (1), GSI key type **`HASH`** (1). `hash_key = "StudentID"` is the partition key (1). **Why not `FirstName`** (1): only attributes used as **table or index keys** are declared. Other attributes are written with each item. You are not asked to write this resource from a blank page.
 
 **C4 (5).**
 - The first `curl` sends a **`PUT`** to the **instance metadata service** (link-local `169.254.169.254`) to get an **IMDSv2 session token**, valid for 21,600 s (6 h). `$( )` stores it in `TOKEN` (2).

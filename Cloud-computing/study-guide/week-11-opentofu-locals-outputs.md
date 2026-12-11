@@ -4,6 +4,8 @@
 > **Optional:** [Input Variables](https://opentofu.org/docs/language/values/variables/). The README says these **won't be on the exam**; you'll cover them next term with modules.
 > **Lab:** [GitLab: opentofu-locals-output-exercise](https://gitlab.com/cit_3640/opentofu-locals-output-exercise). An EC2 instance whose type and tags come from locals, plus outputs for its IPs and ID.
 > **Theory-focused version:** code samples have been trimmed. The concepts are all here; the full code walkthrough is in the git history and the OpenTofu docs.
+>
+> **Exam format (week 10 onward):** same style as the AWS CLI weeks. Expect **“what does the code below do?”** or, at most, **fill in the blanks**. You will **not** have to write a configuration that creates a security group or an EC2 instance. Input variables stay off the exam.
 
 ## Learning Objectives
 

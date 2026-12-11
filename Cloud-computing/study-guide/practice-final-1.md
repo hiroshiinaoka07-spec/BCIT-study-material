@@ -2,7 +2,7 @@
 
 **Time:** 60 minutes (matches the real final: Fri Dec 11, 10:00–11:00, DTC 825).
 **Format:** Part A — 25 multiple choice (1 mark each). Part B — 10 multi-select (2 marks each, all-or-nothing). Part C — 6 short answer (5 marks each). **Total: 75 marks.**
-**Scope:** cumulative, weighted toward Weeks 9–13 (load balancing & Auto Scaling, OpenTofu, locals & outputs, DynamoDB, DNS). Input variables aren't tested (per `README.md`).
+**Scope:** cumulative, weighted toward Weeks 9–13 (load balancing & Auto Scaling, OpenTofu, locals & outputs, DynamoDB, DNS). Input variables aren't tested (per `README.md`). From week 10 on, OpenTofu and DynamoDB questions are **“what does this code do?”** or **fill in the blanks**. You do not have to write a security group or an EC2 instance from scratch. Part C3 is the find-the-errors version of that.
 
 Do it closed-book. The answer key is at the bottom, hidden.
 

@@ -2,6 +2,7 @@
 
 > **From `README.md`:** Fri **Dec 11, 10:00–11:00**, room **DTC 825**, **1 hour**. Worth **40%** of the course grade, the biggest single item.
 > **Scope:** the README doesn't say whether the final is cumulative. Expect **Weeks 9–13** (everything since the midterm) to be the focus, with Weeks 1–7 fair game. **Input variables (Week 11 optional reading) are explicitly not on the exam.**
+> **Week 10 onward, question style:** more like the AWS CLI. A question can be **“what does the code below do?”** or, at most, **fill in the blanks**. You will **not** have to write a configuration that creates a security group or an EC2 instance.
 
 ## How to study (one week out)
 

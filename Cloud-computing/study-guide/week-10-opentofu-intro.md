@@ -3,6 +3,8 @@
 > **Flipped material (`README.md`):** `what-is-opentofu.md`, `install-opentofu.md`, `opentofu-iam-user.md`, `opentofu-providers.md`, `opentofu-cli-commands.md`.
 > **Lab:** [GitLab: lab-opentofu](https://gitlab.com/cit_3640/lab-opentofu) (your copy is in `Cloud-computing/lab-opentofu/`). EC2 + S3 website with a cat picture, submitted as a Sourcehut repo.
 > **Theory-focused version:** code samples have been trimmed. The concepts are all here; the full code walkthrough is in the git history and the course notes.
+>
+> **Exam format (week 10 onward):** same style as the AWS CLI weeks. Expect **“what does the code below do?”** or, at most, **fill in the blanks**. You will **not** have to write a configuration that creates a security group or an EC2 instance.
 
 ## Learning Objectives
 

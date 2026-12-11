@@ -3,6 +3,8 @@
 > **Flipped material (`README.md`):** all videos in **Lesson 8, AWS DNS Solutions**, from *AWS Foundations* by Chad Smith (O'Reilly).
 > **Lab resource:** `README.md` links **`dns.md` ("What is DNS")**, but that file **hasn't been published yet** (latest pull: Nov 28). This guide is built from the **Route 53 section of `chpater10`** (Ch 10, *The Core Networking Services*, already in this repo) plus standard DNS fundamentals marked **(supplementary)**. When `dns.md` appears, `git pull` in `3640-f26/` and check it against this guide.
 > **Theory-focused version:** command examples have been trimmed. The concepts are all here; the full version is in the git history.
+>
+> **Exam format (week 10 onward):** same style as the AWS CLI weeks. Expect **“what does this record / policy do?”** or, at most, **fill in the blanks**. You will **not** have to write a configuration that creates a security group or an EC2 instance.
 
 ## Learning Objectives
 

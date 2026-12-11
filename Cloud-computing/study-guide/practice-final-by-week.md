@@ -2,6 +2,8 @@
 
 Do a week, score it, then decide. The real final is **1 hour, Fri Dec 11, 10:00–11:00, DTC 825, 40%**. It leans on **weeks 9–13**. Weeks 1–7 are still fair game. **Input variables are not on the exam** (week 11 optional reading), so they are not in here.
 
+From **week 10 on**, questions are like the AWS CLI weeks: **what does this code do**, or **fill in the blanks**. You will not be asked to write a configuration that creates a security group or an EC2 instance. The week 10–13 questions below are already in that style.
+
 Weeks 6 and 8 were review weeks. They have no new topics. If weeks 1–5 and 7 are solid, those two are solid.
 
 Each week is **8 questions**. Mark it before you open the key.
